@@ -59,12 +59,10 @@ class StartExamView(APIView):
                 started_at=timezone.now(),
                 ip_address=client_ip
             )
-            for section in exam.sections.all().order_by('order'):
-                SectionAttempt.objects.create(
-                    exam_attempt=attempt,
-                    section=section,
-                    status='not_started'
-                )
+            SectionAttempt.objects.bulk_create([
+                SectionAttempt(exam_attempt=attempt, section=section, status='not_started')
+                for section in exam.sections.all().order_by('order')
+            ])
         else:
             attempt.ip_address = client_ip
             if force_reset:
@@ -80,12 +78,10 @@ class StartExamView(APIView):
                 attempt.total_score = 0
                 attempt.violations_count = 0
 
-                for section in exam.sections.all().order_by('order'):
-                    SectionAttempt.objects.create(
-                        exam_attempt=attempt,
-                        section=section,
-                        status='not_started'
-                    )
+                SectionAttempt.objects.bulk_create([
+                    SectionAttempt(exam_attempt=attempt, section=section, status='not_started')
+                    for section in exam.sections.all().order_by('order')
+                ])
             attempt.save()
 
         return Response(ExamAttemptSerializer(attempt).data, status=status.HTTP_200_OK)
@@ -128,15 +124,29 @@ class StartSectionView(APIView):
 
             if all_available:
                 import random
-                random.shuffle(all_available)
-                selected = all_available[:count] if (count > 0 and len(all_available) >= count) else all_available
-                
-                for i, q in enumerate(selected):
-                    SectionQuestionAssignment.objects.get_or_create(
-                        section_attempt=section_attempt,
-                        question=q,
-                        defaults={'order': i + 1}
-                    )
+                seen_ids = set(
+                    SectionQuestionAssignment.objects
+                    .filter(section_attempt__exam_attempt__user=request.user)
+                    .values_list('question_id', flat=True)
+                )
+                unseen = [q for q in all_available if q.id not in seen_ids]
+                seen = [q for q in all_available if q.id in seen_ids]
+                random.shuffle(unseen)
+                random.shuffle(seen)
+                ordered_pool = unseen + seen
+                selected = ordered_pool[:count] if (count > 0 and len(ordered_pool) >= count) else ordered_pool
+
+                SectionQuestionAssignment.objects.bulk_create(
+                    [
+                        SectionQuestionAssignment(
+                            section_attempt=section_attempt,
+                            question=q,
+                            order=i + 1,
+                        )
+                        for i, q in enumerate(selected)
+                    ],
+                    ignore_conflicts=True,
+                )
 
         # Get assigned questions for this section attempt
         assignments = section_attempt.question_assignments.select_related('question').order_by('order')

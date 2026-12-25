@@ -1,3 +1,5 @@
+from django.core.cache import cache
+from django.db import transaction
 from rest_framework.views import APIView
 from rest_framework.response import Response
 from rest_framework.permissions import IsAuthenticated
@@ -6,28 +8,38 @@ from .serializers import DailyLeaderboardSerializer
 from exams.models import Exam, ExamAttempt
 from datetime import date
 
+
 def update_leaderboard(exam):
-    # Include completed and in-progress attempts for real-time live ranking
-    attempts = ExamAttempt.objects.filter(exam=exam).exclude(status='not_started')
-    
+    attempts = (
+        ExamAttempt.objects
+        .filter(exam=exam)
+        .exclude(status='not_started')
+        .select_related('user')
+        .prefetch_related('section_attempts__section')
+    )
+
     attempt_list = []
     for att in attempts:
         time_taken = 0
         if att.started_at and att.submitted_at:
-            time_taken = (att.submitted_at - att.started_at).total_seconds()
-            
-        # Calculate section scores
+            time_taken = int((att.submitted_at - att.started_at).total_seconds())
+
         arithmetic = 0
         verbal = 0
         reasoning = 0
         coding = 0
-        
+
         for sa in att.section_attempts.all():
-            if sa.section.section_type == 'arithmetic': arithmetic = sa.score
-            elif sa.section.section_type == 'verbal': verbal = sa.score
-            elif sa.section.section_type == 'reasoning': reasoning = sa.score
-            elif sa.section.section_type == 'coding': coding = sa.score
-            
+            stype = sa.section.section_type.lower()
+            if stype == 'arithmetic':
+                arithmetic = sa.score
+            elif stype == 'verbal':
+                verbal = sa.score
+            elif stype == 'reasoning':
+                reasoning = sa.score
+            elif stype == 'coding':
+                coding = sa.score
+
         attempt_list.append({
             'user': att.user,
             'total_score': att.total_score,
@@ -35,29 +47,58 @@ def update_leaderboard(exam):
             'arithmetic': arithmetic,
             'verbal': verbal,
             'reasoning': reasoning,
-            'coding': coding
+            'coding': coding,
         })
-        
+
     attempt_list.sort(key=lambda x: (-x['total_score'], x['time_taken']))
-    
+
+    existing = {
+        entry.user_id: entry
+        for entry in DailyLeaderboard.objects.filter(exam=exam)
+    }
+    to_create = []
+    to_update = []
+
     for i, data in enumerate(attempt_list):
-        DailyLeaderboard.objects.update_or_create(
-            exam=exam,
-            user=data['user'],
-            defaults={
-                'rank': i + 1,
-                'total_score': data['total_score'],
-                'time_taken_seconds': data['time_taken'],
-                'arithmetic_score': data['arithmetic'],
-                'verbal_score': data['verbal'],
-                'reasoning_score': data['reasoning'],
-                'coding_score': data['coding']
-            }
-        )
+        uid = data['user'].id
+        if uid in existing:
+            obj = existing[uid]
+            obj.rank = i + 1
+            obj.total_score = data['total_score']
+            obj.time_taken_seconds = data['time_taken']
+            obj.arithmetic_score = data['arithmetic']
+            obj.verbal_score = data['verbal']
+            obj.reasoning_score = data['reasoning']
+            obj.coding_score = data['coding']
+            to_update.append(obj)
+        else:
+            to_create.append(DailyLeaderboard(
+                exam=exam,
+                user=data['user'],
+                rank=i + 1,
+                total_score=data['total_score'],
+                time_taken_seconds=data['time_taken'],
+                arithmetic_score=data['arithmetic'],
+                verbal_score=data['verbal'],
+                reasoning_score=data['reasoning'],
+                coding_score=data['coding'],
+            ))
+
+    with transaction.atomic():
+        if to_create:
+            DailyLeaderboard.objects.bulk_create(to_create, ignore_conflicts=True)
+        if to_update:
+            DailyLeaderboard.objects.bulk_update(
+                to_update,
+                ['rank', 'total_score', 'time_taken_seconds', 'arithmetic_score', 'verbal_score', 'reasoning_score', 'coding_score'],
+            )
+
+    cache.delete(f'lb_daily_{exam.id}')
+
 
 class DailyLeaderboardView(APIView):
     permission_classes = [IsAuthenticated]
-    
+
     def get(self, request):
         exam_id = request.query_params.get('exam_id')
         if exam_id:
@@ -66,16 +107,23 @@ class DailyLeaderboardView(APIView):
             except Exam.DoesNotExist:
                 return Response({'error': 'Exam not found'}, status=404)
         else:
-            # Get today's exam or latest active/completed exam
             exam = Exam.objects.filter(date=date.today()).first() or Exam.objects.order_by('-date').first()
             if not exam:
                 return Response([])
-                
-        # Update leaderboard in real-time
-        update_leaderboard(exam)
-        
-        lb = DailyLeaderboard.objects.filter(exam=exam).order_by('rank')
-        return Response(DailyLeaderboardSerializer(lb, many=True).data)
+
+        cache_key = f'lb_daily_{exam.id}'
+        cached_data = cache.get(cache_key)
+        if cached_data is not None:
+            return Response(cached_data)
+
+        lb_qs = DailyLeaderboard.objects.filter(exam=exam).select_related('user').order_by('rank')
+        if not lb_qs.exists():
+            update_leaderboard(exam)
+            lb_qs = DailyLeaderboard.objects.filter(exam=exam).select_related('user').order_by('rank')
+
+        data = DailyLeaderboardSerializer(lb_qs, many=True).data
+        cache.set(cache_key, data, timeout=30)
+        return Response(data)
 
 class WeeklyLeaderboardView(APIView):
     permission_classes = [IsAuthenticated]

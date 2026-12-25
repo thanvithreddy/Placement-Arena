@@ -26,4 +26,4 @@ WORKDIR /app/backend
 # Collect static files & run migrations during startup
 EXPOSE 8000
 
-CMD ["sh", "-c", "python manage.py migrate && python manage.py create_initial_data && python manage.py seed_questions && python manage.py create_daily_exam && gunicorn placement_arena.wsgi:application --bind 0.0.0.0:8000"]
+CMD ["sh", "-c", "python manage.py migrate && python manage.py create_initial_data && python manage.py seed_questions && python manage.py create_daily_exam && gunicorn placement_arena.wsgi:application --bind 0.0.0.0:8000 --workers 2 --threads 4 --worker-class gthread --timeout 60"]
