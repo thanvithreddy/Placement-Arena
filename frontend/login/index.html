@@ -28,10 +28,8 @@
 
   <main class="flex-1 flex items-center justify-center px-4 py-8 sm:py-12">
     <div class="w-full max-w-md ch-card p-6 sm:p-8">
-      <!-- Brand Heading -->
-      <div class="mb-6">
-        <h1 class="text-xl font-bold text-gray-900 tracking-tight">Access CodeHire</h1>
-        <p class="text-xs text-gray-500 mt-1">Sign in to your workspace or register an account.</p>
+      <div class="mb-5">
+        <h1 class="text-xl font-bold text-gray-900 tracking-tight">CodeHire</h1>
       </div>
 
       <!-- Primary Mode Tabs -->
@@ -71,9 +69,6 @@
               Super Admin
             </button>
           </div>
-          <p id="login-role-hint" class="text-[11px] text-gray-500 mt-1.5">
-            Sign in as a Standalone or Institutional Student.
-          </p>
         </div>
 
         <div>
@@ -193,12 +188,12 @@
           <p id="err-su-password" class="ch-field-error hidden"></p>
         </div>
 
-        <p class="text-[11px] text-gray-500 bg-gray-50 border border-gray-200 rounded-md p-2.5 leading-relaxed">
-          You will verify your email with a 6-digit OTP, then await Admin approval (notified via email).
+        <p class="text-[11px] text-gray-500">
+          Email verification and account approval are required before signing in.
         </p>
 
         <button type="submit" id="signup-btn" class="ch-btn-primary w-full">
-          <span id="signup-btn-text">Send Verification OTP &amp; Register</span>
+          <span id="signup-btn-text">Create Account</span>
           <span id="signup-spinner" class="hidden w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin"></span>
         </button>
 
@@ -227,7 +222,7 @@
         </div>
 
         <button type="submit" id="otp-btn" class="ch-btn-primary w-full">
-          <span id="otp-btn-text">Verify Email &amp; Submit</span>
+          <span id="otp-btn-text">Verify</span>
           <span id="otp-spinner" class="hidden w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin"></span>
         </button>
 
@@ -305,8 +300,8 @@
 
       <!-- 3. REGISTER INSTITUTION FORM -->
       <form id="institution-form" onsubmit="handleInstitutionRegister(event)" class="space-y-3.5 hidden" novalidate>
-        <p class="text-[11px] text-gray-600 bg-gray-50 border border-gray-200 rounded-md p-2.5 leading-relaxed">
-          Generates a unique <strong>6-digit College ID</strong> and sends your institution directly to Super Admin for approval (no email OTP required).
+        <p class="text-[11px] text-gray-600">
+          Your institution will be reviewed for approval after registration.
         </p>
 
         <div>
@@ -353,7 +348,7 @@
         </div>
 
         <button type="submit" id="inst-btn" class="ch-btn-primary w-full">
-          <span id="inst-btn-text">Register Institution &amp; Generate ID</span>
+          <span id="inst-btn-text">Register Institution</span>
           <span id="inst-spinner" class="hidden w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin"></span>
         </button>
       </form>
@@ -371,21 +366,6 @@
     let pendingGoogleToken = '';
     let resendCooldown = 0;
 
-    const ROLE_META = {
-      candidate: {
-        hint: 'Sign in as a Standalone or Institutional Student.',
-        btnText: 'Sign In as Student',
-      },
-      inst_admin: {
-        hint: 'Sign in as an Institutional Admin to manage your college students.',
-        btnText: 'Sign In as Inst. Admin',
-      },
-      super_admin: {
-        hint: 'Sign in as Super Admin to manage all institutions, exams & data.',
-        btnText: 'Sign In as Super Admin',
-      },
-    };
-
     function selectLoginRole(role) {
       selectedLoginRole = role;
       ['candidate', 'inst_admin', 'super_admin'].forEach(r => {
@@ -396,9 +376,6 @@
           btn.className = 'py-2 px-2 rounded-md border border-gray-300 bg-white text-gray-700 text-xs font-medium hover:bg-gray-50 transition text-center';
         }
       });
-      const meta = ROLE_META[role] || ROLE_META.candidate;
-      document.getElementById('login-role-hint').textContent = meta.hint;
-      document.getElementById('login-btn-text').textContent = meta.btnText;
     }
 
     function togglePassword(inputId, btn) {

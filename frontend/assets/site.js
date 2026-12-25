@@ -36,8 +36,8 @@
     banner.innerHTML = `
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div class="text-xs text-gray-600 leading-relaxed">
-          <strong class="text-gray-900">Cookies &amp; Storage:</strong>
-          Essential browser storage is used for authentication and assessment integrity.
+          <strong class="text-gray-900">Cookies:</strong>
+          Essential storage is used to keep you signed in and protect assessment integrity.
           <a href="/privacy/index.html" class="text-teal-700 font-medium underline hover:text-teal-900">Privacy Policy</a>.
         </div>
         <div class="flex items-center gap-2 shrink-0">

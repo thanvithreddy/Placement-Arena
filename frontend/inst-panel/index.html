@@ -94,8 +94,7 @@
       <!-- 1. OVERVIEW TAB -->
       <section id="tab-overview" class="tab-pane active space-y-6">
         <div>
-          <h2 class="text-2xl font-extrabold text-slate-900">Institution Overview</h2>
-          <p class="text-xs sm:text-sm text-slate-500 mt-1">Real-time summary of students, approvals, and assessments for your College ID.</p>
+          <h2 class="text-xl font-bold text-gray-900">Overview</h2>
         </div>
 
         <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
@@ -126,13 +125,10 @@
       <!-- 2. STUDENTS & APPROVALS TAB -->
       <section id="tab-students" class="tab-pane space-y-5">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <div>
-            <h2 class="text-2xl font-extrabold text-slate-900">Students &amp; Approvals</h2>
-            <p class="text-xs text-slate-500 mt-0.5">Only email-verified students registered under your College ID appear here.</p>
-          </div>
+          <h2 class="text-xl font-bold text-gray-900">Students &amp; Approvals</h2>
           <div class="flex items-center gap-2">
-            <button type="button" onclick="loadStudents()" class="px-3.5 py-2 text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl">Refresh</button>
-            <button type="button" onclick="openAddStudentModal()" class="ch-btn-primary px-4 py-2 text-xs">+ Add Student</button>
+            <button type="button" onclick="loadStudents()" class="ch-btn-secondary !min-h-[34px] !py-1 !px-3 !text-xs">Refresh</button>
+            <button type="button" onclick="openAddStudentModal()" class="ch-btn-primary !min-h-[34px] !py-1 !px-3.5 !text-xs">+ Add Student</button>
           </div>
         </div>
 
@@ -160,11 +156,8 @@
       <!-- 3. EXAM SUBMISSIONS TAB -->
       <section id="tab-attempts" class="tab-pane space-y-5">
         <div class="flex items-center justify-between">
-          <div>
-            <h2 class="text-2xl font-extrabold text-slate-900">College Exam Submissions</h2>
-            <p class="text-xs text-slate-500 mt-0.5">Monitor scores and section progress of students in your institution.</p>
-          </div>
-          <button type="button" onclick="loadAttempts()" class="px-3.5 py-2 text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl">Refresh</button>
+          <h2 class="text-xl font-bold text-gray-900">Exam Submissions</h2>
+          <button type="button" onclick="loadAttempts()" class="ch-btn-secondary !min-h-[34px] !py-1 !px-3 !text-xs">Refresh</button>
         </div>
 
         <div class="ch-card overflow-hidden">
@@ -192,11 +185,8 @@
       <!-- 4. VIOLATIONS TAB -->
       <section id="tab-violations" class="tab-pane space-y-5">
         <div class="flex items-center justify-between">
-          <div>
-            <h2 class="text-2xl font-extrabold text-slate-900">Proctoring Violations Log</h2>
-            <p class="text-xs text-slate-500 mt-0.5">Fullscreen exits, tab switches, and copy/paste flags for your institution.</p>
-          </div>
-          <button type="button" onclick="loadViolations()" class="px-3.5 py-2 text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl">Refresh</button>
+          <h2 class="text-xl font-bold text-gray-900">Proctoring Violations</h2>
+          <button type="button" onclick="loadViolations()" class="ch-btn-secondary !min-h-[34px] !py-1 !px-3 !text-xs">Refresh</button>
         </div>
 
         <div class="ch-card overflow-hidden">

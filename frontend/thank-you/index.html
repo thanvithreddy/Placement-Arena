@@ -67,20 +67,20 @@
     const name = params.get('name');
 
     if (mode === 'institution' && collegeId) {
-      document.getElementById('ty-badge').textContent = 'Pending Super Admin Approval';
+      document.getElementById('ty-badge').textContent = 'Pending Approval';
       document.getElementById('ty-title').textContent = `Registration submitted for ${instName || 'your institution'}`;
-      document.getElementById('ty-subtitle').textContent = 'Your college registration has been sent directly to the Super Admin for approval (no email OTP required). Once approved, your Institutional Admin account and 6-digit College ID will become active.';
+      document.getElementById('ty-subtitle').textContent = 'Your institution is under review. Once approved, your administrator account and College ID will be active.';
       document.getElementById('ty-college-box').classList.remove('hidden');
       document.getElementById('ty-college-id').textContent = collegeId;
-      document.getElementById('ty-copy-msg').textContent = 'Save this 6-digit ID. Students can register with it as soon as Super Admin approves your institution.';
+      document.getElementById('ty-copy-msg').textContent = 'Share this College ID with your students once approved.';
     } else if (mode === 'institutional_student') {
-      document.getElementById('ty-badge').textContent = 'Pending Institutional Approval';
-      document.getElementById('ty-title').textContent = `Thank you, ${name || 'Student'}`;
-      document.getElementById('ty-subtitle').textContent = `Your institutional account (${instName || 'College ID: ' + (collegeId || '')}) is pending approval by your Institutional Admin or Super Admin within 24 hours. You will receive an email once approved.`;
+      document.getElementById('ty-badge').textContent = 'Pending Approval';
+      document.getElementById('ty-title').textContent = `Registration submitted, ${name || 'Student'}`;
+      document.getElementById('ty-subtitle').textContent = `Your account (${instName || collegeId || 'Institutional'}) is awaiting approval. You will receive an email once confirmed.`;
     } else {
-      document.getElementById('ty-badge').textContent = 'Pending Admin Confirmation';
-      document.getElementById('ty-title').textContent = `Thank you, ${name || 'Candidate'}`;
-      document.getElementById('ty-subtitle').textContent = 'Your standalone account has been verified and is pending Super Admin confirmation within 24 hours. You will receive an email once approved.';
+      document.getElementById('ty-badge').textContent = 'Pending Approval';
+      document.getElementById('ty-title').textContent = `Registration submitted, ${name || 'Candidate'}`;
+      document.getElementById('ty-subtitle').textContent = 'Your account is awaiting approval. You will receive an email once confirmed.';
     }
 
     function copyCollegeId() {
