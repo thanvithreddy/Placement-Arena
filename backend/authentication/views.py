@@ -603,6 +603,38 @@ class AdminConfirmUserView(APIView):
 class AdminUserDetailView(APIView):
     permission_classes = [IsAuthenticated]
 
+    def patch(self, request, id):
+        if not request.user.is_super_admin():
+            return Response({'error': 'Super Admin access required'}, status=status.HTTP_403_FORBIDDEN)
+        try:
+            user = User.objects.get(id=id)
+        except User.DoesNotExist:
+            return Response({'error': 'User not found'}, status=status.HTTP_404_NOT_FOUND)
+
+        role = request.data.get('role')
+        college_id = (request.data.get('college_id') or '').strip()
+
+        if role:
+            valid_roles = {r[0] for r in User.ROLE_CHOICES}
+            if role not in valid_roles:
+                return Response({'error': 'Invalid role.'}, status=status.HTTP_400_BAD_REQUEST)
+            user.role = role
+
+        if college_id:
+            inst = Institution.objects.filter(college_id=college_id).first()
+            if not inst:
+                return Response({'error': f'Institution with College ID "{college_id}" not found.'}, status=status.HTTP_404_NOT_FOUND)
+            user.institution = inst
+            user.user_type = 'institutional'
+
+        if user.role == 'inst_admin' and not user.institution_id:
+            return Response({'error': 'A valid 6-digit College ID is required for Institutional Admin.'}, status=status.HTTP_400_BAD_REQUEST)
+
+        user.status = 'confirmed'
+        user.is_email_verified = True
+        user.save()
+        return Response({'message': f'Updated "{user.username}" to {user.role}.', 'user': UserSerializer(user).data})
+
     def delete(self, request, id):
         if not request.user.is_any_admin():
             return Response({'error': 'Forbidden'}, status=status.HTTP_403_FORBIDDEN)
