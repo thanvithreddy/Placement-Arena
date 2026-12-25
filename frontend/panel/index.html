@@ -3,22 +3,22 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Admin &amp; Institutional Panel | Placement Arena</title>
-    <meta name="description" content="Manage institutions, 6-digit College IDs, candidate approvals, exams, coding problems, and proctoring logs on Placement Arena.">
-    <meta property="og:title" content="Admin Panel | Placement Arena">
-    <meta property="og:description" content="Super Admin and Institutional Admin management portal.">
+    <title>Super Admin | CodeHire</title>
+    <meta name="description" content="Manage institutions, 6-digit College IDs, candidate approvals, exams, coding problems, and proctoring logs on CodeHire.">
+    <meta property="og:title" content="Super Admin | CodeHire">
+    <meta property="og:description" content="CodeHire Super Admin management console.">
     <meta property="og:image" content="/assets/og-image.svg">
     <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
     <link rel="stylesheet" href="/assets/theme.css">
     <style>
-        body { font-family: 'Inter', sans-serif; background-color: #f8fafc; color: #0f172a; display: flex; min-height: 100vh; }
-        .card-white { background-color: #ffffff; border: 1px solid #e2e8f0; box-shadow: 0 4px 20px rgba(0,0,0,0.03); }
+        body { font-family: var(--ch-font-sans); background-color: var(--ch-bg); color: var(--ch-text); display: flex; min-height: 100vh; }
+        .card-white { background-color: #ffffff; border: 1px solid #e5e7eb; }
         
-        .sidebar-link { display: flex; align-items: center; gap: 0.75rem; padding: 0.75rem 1rem; border-radius: 0.75rem; color: #64748b; font-weight: 600; font-size: 0.875rem; transition: all 0.2s; cursor: pointer; }
-        .sidebar-link:hover { background: #f1f5f9; color: #0f172a; }
-        .sidebar-link.active { background: #4f46e5; color: white; box-shadow: 0 4px 12px rgba(79, 70, 229, 0.3); }
+        .sidebar-link { display: flex; align-items: center; gap: 0.65rem; padding: 0.55rem 0.85rem; border-radius: 6px; color: #4b5563; font-weight: 500; font-size: 0.8125rem; transition: background-color 150ms ease, color 150ms ease; cursor: pointer; }
+        .sidebar-link:hover { background: #f3f4f6; color: #111827; }
+        .sidebar-link.active { background: #f0fdfa; color: #0f766e; font-weight: 600; border: 1px solid #99f6e4; }
 
         ::-webkit-scrollbar { width: 6px; height: 6px; }
         ::-webkit-scrollbar-track { background: transparent; }
@@ -42,7 +42,7 @@
     <!-- Mobile Top Bar -->
     <div class="md:hidden fixed top-0 left-0 right-0 z-30 bg-white border-b border-slate-200 px-4 py-3 flex items-center justify-between">
         <div class="flex items-center gap-2">
-            <img src="/assets/favicon.svg" alt="Placement Arena logo" class="w-7 h-7 rounded-lg" />
+            <img src="/assets/favicon.svg" alt="CodeHire logo" class="w-7 h-7 rounded-lg" />
             <span class="font-extrabold text-sm text-indigo-700">Admin Panel</span>
         </div>
         <button type="button" onclick="document.getElementById('admin-sidebar').classList.toggle('hidden')" class="px-3 py-1.5 rounded-lg border border-slate-200 text-xs font-bold text-slate-700">
@@ -54,7 +54,7 @@
     <aside id="admin-sidebar" class="hidden md:flex w-64 bg-white border-r border-slate-200 flex-col shrink-0 relative z-20 shadow-xs pt-14 md:pt-0">
         <div class="p-6 border-b border-slate-200">
             <h1 class="text-xl font-extrabold tracking-tight text-slate-900 flex items-center gap-2">
-                <img src="/assets/favicon.svg" alt="Placement Arena logo" class="w-7 h-7 rounded-lg" />
+                <img src="/assets/favicon.svg" alt="CodeHire logo" class="w-7 h-7 rounded-lg" />
                 <span class="text-indigo-700" id="panel-role-title">Admin Panel</span>
             </h1>
             <div id="inst-admin-banner" class="hidden mt-3 p-2.5 rounded-xl bg-teal-50 border border-teal-200 text-xs">
@@ -63,29 +63,29 @@
             </div>
         </div>
         
-        <nav class="flex-1 p-4 space-y-1 overflow-y-auto">
-            <div class="super-only whitespace-nowrap text-xs font-bold text-slate-400 uppercase tracking-wider mb-2 mt-2 px-2">Core</div>
-            <a class="sidebar-link active super-only" onclick="switchView('dashboard', this)"><span>📊</span> Dashboard</a>
-            <a class="sidebar-link super-only" onclick="switchView('create-exam', this)"><span>✏️</span> Create Exam</a>
-            <a class="sidebar-link super-only" onclick="switchView('institutions', this)"><span>🏛️</span> Institutions</a>
+        <nav class="flex-1 p-3 space-y-1 overflow-y-auto">
+            <div class="super-only whitespace-nowrap text-[11px] font-semibold text-gray-400 uppercase tracking-wider mb-1.5 mt-2 px-2">Core</div>
+            <a class="sidebar-link active super-only" onclick="switchView('dashboard', this)">Dashboard</a>
+            <a class="sidebar-link super-only" onclick="switchView('create-exam', this)">Create Exam</a>
+            <a class="sidebar-link super-only" onclick="switchView('institutions', this)">Institutions</a>
             
-            <div class="super-only whitespace-nowrap text-xs font-bold text-slate-400 uppercase tracking-wider mb-2 mt-4 px-2">Content</div>
-            <a class="sidebar-link super-only" onclick="switchView('questions', this)"><span>❓</span> Questions Bank</a>
-            <a class="sidebar-link super-only" onclick="switchView('import', this)"><span>📁</span> Import Questions</a>
-            <a class="sidebar-link super-only" onclick="switchView('coding', this)"><span>💻</span> Coding Problems</a>
+            <div class="super-only whitespace-nowrap text-[11px] font-semibold text-gray-400 uppercase tracking-wider mb-1.5 mt-4 px-2">Content</div>
+            <a class="sidebar-link super-only" onclick="switchView('questions', this)">Questions Bank</a>
+            <a class="sidebar-link super-only" onclick="switchView('import', this)">Import Questions</a>
+            <a class="sidebar-link super-only" onclick="switchView('coding', this)">Coding Problems</a>
             
-            <div class="whitespace-nowrap text-xs font-bold text-slate-400 uppercase tracking-wider mb-2 mt-4 px-2">Monitoring</div>
-            <a class="sidebar-link" id="side-submissions-link" onclick="switchView('submissions', this)"><span>📈</span> Submissions</a>
-            <a class="sidebar-link" id="side-violations-link" onclick="switchView('violations', this)"><span>⚠️</span> Violations Log</a>
-            <a class="sidebar-link" id="side-users-link" onclick="switchView('users', this)"><span>👥</span> Students &amp; Users</a>
+            <div class="whitespace-nowrap text-[11px] font-semibold text-gray-400 uppercase tracking-wider mb-1.5 mt-4 px-2">Monitoring</div>
+            <a class="sidebar-link" id="side-submissions-link" onclick="switchView('submissions', this)">Submissions</a>
+            <a class="sidebar-link" id="side-violations-link" onclick="switchView('violations', this)">Violations Log</a>
+            <a class="sidebar-link" id="side-users-link" onclick="switchView('users', this)">Students &amp; Users</a>
         </nav>
 
-        <div class="p-4 border-t border-slate-200 space-y-2">
-            <a href="/admin/" target="_blank" class="super-only flex items-center gap-2 text-xs text-indigo-700 font-bold bg-indigo-50 hover:bg-indigo-100 p-2.5 rounded-xl border border-indigo-100 transition">
-                <span>🛠️</span> Django Admin Portal
+        <div class="p-3 border-t border-gray-200 space-y-1.5">
+            <a href="/admin/" target="_blank" class="super-only flex items-center gap-2 text-xs text-teal-800 font-semibold bg-teal-50 hover:bg-teal-100 p-2 rounded-md border border-teal-200 transition">
+                Django Admin Portal
             </a>
-            <button type="button" onclick="localStorage.clear(); window.location.href='/login/index.html';" class="w-full text-left flex items-center gap-2 text-xs font-bold text-rose-600 hover:bg-rose-50 transition p-2 rounded-xl">
-                <span>🚪</span> Sign Out
+            <button type="button" onclick="localStorage.clear(); window.location.href='/login/index.html';" class="w-full text-left flex items-center gap-2 text-xs font-medium text-red-700 hover:bg-red-50 transition p-2 rounded-md">
+                Sign Out
             </button>
         </div>
     </aside>
@@ -1559,7 +1559,7 @@
         }
 
         async function confirmUser(id, uname) {
-            if (!confirm(`✅ Confirm and approve candidate "@${uname}" to access Placement Arena?`)) return;
+            if (!confirm(`✅ Confirm and approve candidate "@${uname}" to access CodeHire?`)) return;
             try {
                 await axios.post(`${API}/admin-panel/users/${id}/confirm/`, {}, getHeaders());
                 showToast(`🎉 User "@${uname}" has been approved!`, 'success');

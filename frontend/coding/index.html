@@ -3,9 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Coding IDE | Placement Arena</title>
-    <meta name="description" content="Solve placement coding problems in Python, Java, C++, and C with live sample test execution and hidden test grading.">
-    <meta property="og:title" content="Coding IDE | Placement Arena">
+    <title>Coding IDE | CodeHire</title>
+    <meta name="description" content="Solve placement coding problems in Python, Java, C++, and C with live sample test execution and hidden test grading on CodeHire.">
+    <meta property="og:title" content="Coding IDE | CodeHire">
     <meta property="og:description" content="Multi-language online coding assessment IDE.">
     <meta property="og:image" content="/assets/og-image.svg">
     <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
@@ -17,41 +17,47 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet">
     <style>
         body {
-            font-family: 'Inter', sans-serif;
-            background-color: #f8fafc;
-            color: #0f172a;
-            height: 100vh;
-            overflow: hidden;
+            font-family: var(--ch-font-sans);
+            background-color: var(--ch-bg);
+            color: var(--ch-text);
+            min-height: 100vh;
             display: flex;
             flex-direction: column;
         }
         .ide-container {
             display: flex;
+            flex-direction: column;
             flex: 1;
-            height: calc(100vh - 64px);
-            overflow: hidden;
         }
         .pane-left {
-            width: 40%;
+            width: 100%;
             display: flex;
             flex-direction: column;
-            border-right: 1px solid #e2e8f0;
-            background: #ffffff;
+            border-bottom: 1px solid var(--ch-border);
+            background: var(--ch-surface);
         }
         .pane-right {
-            width: 60%;
+            width: 100%;
             display: flex;
             flex-direction: column;
-            background: #f8fafc;
+            background: var(--ch-bg);
+            min-height: 520px;
+        }
+        @media (min-width: 1024px) {
+            body { height: 100vh; overflow: hidden; }
+            .ide-container { flex-direction: row; height: calc(100vh - 56px); overflow: hidden; }
+            .pane-left { width: 42%; border-bottom: none; border-right: 1px solid var(--ch-border); }
+            .pane-right { width: 58%; min-height: 0; }
         }
         #editor-container {
             flex: 1;
-            min-height: 0;
-            border-bottom: 1px solid #e2e8f0;
+            min-height: 280px;
+            border-bottom: 1px solid var(--ch-border);
         }
         .output-panel {
-            height: 35%;
-            background: #ffffff;
+            height: 36%;
+            min-height: 180px;
+            background: var(--ch-surface);
             display: flex;
             flex-direction: column;
         }
@@ -62,32 +68,30 @@
 </head>
 <body class="h-screen flex flex-col overflow-hidden">
     <!-- Topbar -->
-    <header class="bg-white h-16 px-6 flex justify-between items-center z-10 shrink-0 border-b border-slate-200 shadow-xs">
-        <div class="flex items-center gap-4">
-            <h1 class="text-lg font-extrabold text-slate-900">Placement Arena</h1>
-            <span class="text-slate-300">|</span>
-            <span class="font-semibold text-slate-600 text-sm">Coding Section</span>
+    <header class="bg-white h-14 px-3 sm:px-6 flex justify-between items-center z-10 shrink-0 border-b border-gray-200 gap-2">
+        <div class="flex items-center gap-2.5">
+            <img src="/assets/favicon.svg" alt="CodeHire logo" class="w-6 h-6 rounded" />
+            <h1 class="text-sm sm:text-base font-semibold text-gray-900">CodeHire</h1>
+            <span class="text-gray-300 hidden sm:inline">|</span>
+            <span class="font-medium text-gray-500 text-xs hidden sm:inline">Coding Section</span>
         </div>
         
-        <!-- Problem Tabs -->
-        <div class="flex items-center gap-4">
-            <div id="prob-tabs-container" class="flex bg-slate-100 rounded-xl p-1 border border-slate-200">
+        <!-- Problem Tabs & Actions -->
+        <div class="flex items-center gap-2 sm:gap-3 overflow-x-auto">
+            <div id="prob-tabs-container" class="flex bg-gray-100 rounded-md p-0.5 border border-gray-200">
                 <!-- Dynamically populated buttons -->
             </div>
 
-            <!-- Fullscreen & Timer -->
-            <button id="fullscreen-btn" onclick="toggleFullscreen()" class="flex items-center gap-1.5 px-3 py-1.5 bg-indigo-50 border border-indigo-200 text-indigo-700 rounded-xl text-xs font-bold transition hover:bg-indigo-100">
-                <span>📺</span> <span id="fullscreen-text">Enter Full Screen</span>
+            <button id="fullscreen-btn" onclick="toggleFullscreen()" class="hidden md:flex items-center gap-1.5 px-2.5 py-1.5 bg-gray-50 border border-gray-200 text-gray-700 rounded-md text-xs font-medium transition hover:bg-gray-100">
+                <span id="fullscreen-text">Full Screen</span>
             </button>
-            <div class="flex items-center gap-2 bg-amber-50 px-4 py-1.5 rounded-xl border border-amber-200 text-amber-700 font-mono font-bold text-sm">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+            <div class="flex items-center gap-1.5 bg-amber-50 px-3 py-1.5 rounded-md border border-amber-200 text-amber-800 font-mono font-semibold text-xs sm:text-sm tabular-nums">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
                 <span id="timer">60:00</span>
             </div>
 
-            <!-- Finish Exam Button -->
-            <button id="finish-btn" onclick="finishExam()" class="bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 text-white font-bold px-4 py-2 rounded-xl text-sm transition shadow-sm flex items-center gap-2">
-                <span>Finish Exam & Results</span>
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+            <button id="finish-btn" onclick="finishExam()" class="ch-btn-primary !min-h-[34px] !py-1 !px-3.5 !text-xs whitespace-nowrap">
+                <span>Finish Exam</span>
             </button>
         </div>
     </header>
@@ -547,7 +551,7 @@
             </div>
             <div>
                 <h2 class="text-2xl font-extrabold text-slate-900 mb-1">Coding Section - Proctored</h2>
-                <p class="text-slate-500 text-xs font-medium">Placement Arena Anti-Cheat Active</p>
+                <p class="text-gray-500 text-xs font-medium">CodeHire Proctoring Active</p>
             </div>
             
             <div class="bg-purple-50/60 border border-purple-100 p-4 rounded-2xl text-left space-y-2 text-xs text-purple-900 font-medium">

@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Sign In &amp; Register | Placement Arena</title>
-  <meta name="description" content="Sign in with your account or Google, verify your email with OTP, register with a 6-digit College ID, or onboard your institution on Placement Arena." />
-  <meta property="og:title" content="Sign In &amp; Register | Placement Arena" />
-  <meta property="og:description" content="Daily Placement Mock Assessment Platform — Student, Institutional Admin &amp; Super Admin portal." />
+  <title>Sign In &amp; Register | CodeHire</title>
+  <meta name="description" content="Sign in to CodeHire as a Student, Institutional Admin, or Super Admin, register with a 6-digit College ID, or onboard your institution." />
+  <meta property="og:title" content="Sign In &amp; Register | CodeHire" />
+  <meta property="og:description" content="Technical assessment &amp; placement readiness portal." />
   <meta property="og:image" content="/assets/og-image.svg" />
   <meta property="og:type" content="website" />
   <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
@@ -16,92 +16,96 @@
   <link rel="stylesheet" href="/assets/theme.css" />
 </head>
 <body class="min-h-screen flex flex-col justify-between">
-  <main class="flex-1 flex items-center justify-center px-4 py-10">
-    <div class="w-full max-w-md pa-card p-6 sm:p-8 shadow-lg">
-      <!-- Brand Header -->
-      <div class="text-center space-y-2 mb-6">
-        <div class="w-12 h-12 mx-auto rounded-2xl bg-indigo-50 border border-indigo-100 flex items-center justify-center">
-          <img src="/assets/favicon.svg" alt="Placement Arena logo" class="w-8 h-8 rounded-lg" />
-        </div>
-        <h1 class="text-2xl font-extrabold text-slate-900 tracking-tight">
-          Placement <span class="text-indigo-700">Arena</span>
-        </h1>
-        <p class="text-xs text-slate-500 font-medium">Daily Placement Mock Assessment Platform</p>
+  <header class="bg-white border-b border-gray-200 px-4 sm:px-6 h-14 flex items-center">
+    <div class="max-w-7xl mx-auto w-full flex items-center justify-between">
+      <a href="/dashboard/index.html" class="flex items-center gap-2">
+        <img src="/assets/favicon.svg" alt="CodeHire logo" class="w-7 h-7 rounded" />
+        <span class="font-semibold text-base text-gray-900 tracking-tight">CodeHire</span>
+      </a>
+      <a href="/dashboard/index.html" class="text-xs font-medium text-gray-600 hover:text-gray-900">Back to Dashboard</a>
+    </div>
+  </header>
+
+  <main class="flex-1 flex items-center justify-center px-4 py-8 sm:py-12">
+    <div class="w-full max-w-md ch-card p-6 sm:p-8">
+      <!-- Brand Heading -->
+      <div class="mb-6">
+        <h1 class="text-xl font-bold text-gray-900 tracking-tight">Access CodeHire</h1>
+        <p class="text-xs text-gray-500 mt-1">Sign in to your workspace or register an account.</p>
       </div>
 
       <!-- Primary Mode Tabs -->
-      <div id="auth-tabs" class="grid grid-cols-3 gap-1 bg-slate-100 p-1 rounded-2xl mb-6" role="tablist">
+      <div id="auth-tabs" class="grid grid-cols-3 border-b border-gray-200 mb-6" role="tablist">
         <button type="button" id="tab-login" onclick="switchTab('login')" role="tab"
-          class="py-2 px-2 rounded-xl font-bold text-xs transition bg-white text-indigo-700 shadow-sm">
+          class="pb-2.5 text-xs font-semibold border-b-2 border-teal-700 text-teal-700 transition">
           Sign In
         </button>
         <button type="button" id="tab-signup" onclick="switchTab('signup')" role="tab"
-          class="py-2 px-2 rounded-xl font-bold text-xs transition text-slate-600 hover:text-slate-900">
+          class="pb-2.5 text-xs font-medium border-b-2 border-transparent text-gray-500 hover:text-gray-900 transition">
           Sign Up
         </button>
         <button type="button" id="tab-institution" onclick="switchTab('institution')" role="tab"
-          class="py-2 px-2 rounded-xl font-bold text-xs transition text-slate-600 hover:text-slate-900">
+          class="pb-2.5 text-xs font-medium border-b-2 border-transparent text-gray-500 hover:text-gray-900 transition">
           Register College
         </button>
       </div>
 
       <!-- Shared Alert Banner -->
-      <div id="form-error-banner" class="hidden mb-4 p-3 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs font-semibold" role="alert"></div>
+      <div id="form-error-banner" class="hidden mb-4 p-3 rounded-md bg-red-50 border border-red-200 text-red-700 text-xs font-medium" role="alert"></div>
 
       <!-- 1. SIGN IN FORM (All Role Options Visible) -->
       <form id="login-form" onsubmit="handleLogin(event)" class="space-y-4" novalidate>
         <div>
-          <span class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-2">Select Sign-In Role</span>
-          <div class="grid grid-cols-3 gap-1.5" role="radiogroup" aria-label="Sign-in role">
+          <span class="block text-xs font-medium text-gray-700 mb-1.5">Account Role</span>
+          <div class="grid grid-cols-3 gap-2" role="radiogroup" aria-label="Sign-in role">
             <button type="button" id="role-btn-candidate" onclick="selectLoginRole('candidate')"
-              class="py-2 px-2 rounded-xl border-2 border-indigo-600 bg-indigo-50 text-indigo-800 text-[11px] font-bold transition text-center">
-              🎓 Student
+              class="py-2 px-2 rounded-md border border-teal-700 bg-teal-50 text-teal-800 text-xs font-semibold transition text-center">
+              Student
             </button>
             <button type="button" id="role-btn-inst_admin" onclick="selectLoginRole('inst_admin')"
-              class="py-2 px-2 rounded-xl border border-slate-200 bg-white text-slate-600 text-[11px] font-bold hover:bg-slate-50 transition text-center">
-              🏛️ Inst. Admin
+              class="py-2 px-2 rounded-md border border-gray-300 bg-white text-gray-700 text-xs font-medium hover:bg-gray-50 transition text-center">
+              Inst. Admin
             </button>
             <button type="button" id="role-btn-super_admin" onclick="selectLoginRole('super_admin')"
-              class="py-2 px-2 rounded-xl border border-slate-200 bg-white text-slate-600 text-[11px] font-bold hover:bg-slate-50 transition text-center">
-              🛡️ Super Admin
+              class="py-2 px-2 rounded-md border border-gray-300 bg-white text-gray-700 text-xs font-medium hover:bg-gray-50 transition text-center">
+              Super Admin
             </button>
           </div>
-          <p id="login-role-hint" class="text-[11px] text-slate-500 mt-1.5 font-medium">
+          <p id="login-role-hint" class="text-[11px] text-gray-500 mt-1.5">
             Sign in as a Standalone or Institutional Student.
           </p>
         </div>
 
         <div>
-          <label for="login-username" class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1.5">
-            Username <span class="normal-case font-medium text-slate-400">(case-sensitive)</span>
+          <label for="login-username" class="block text-xs font-medium text-gray-700 mb-1">
+            Username <span class="text-gray-400 font-normal">(case-sensitive)</span>
           </label>
-          <input id="login-username" type="text" required autocomplete="username" placeholder="Enter student username" class="pa-input bg-slate-50/70" />
-          <p id="err-login-username" class="pa-field-error hidden"></p>
+          <input id="login-username" type="text" required autocomplete="username" placeholder="Enter student username" class="ch-input" />
+          <p id="err-login-username" class="ch-field-error hidden"></p>
         </div>
 
         <div>
-          <label for="login-password" class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1.5">Password</label>
+          <label for="login-password" class="block text-xs font-medium text-gray-700 mb-1">Password</label>
           <div class="relative">
-            <input id="login-password" type="password" required autocomplete="current-password" placeholder="Enter your password" class="pa-input bg-slate-50/70 pr-10" />
+            <input id="login-password" type="password" required autocomplete="current-password" placeholder="Enter your password" class="ch-input pr-10" />
             <button type="button" onclick="togglePassword('login-password', this)" aria-label="Toggle password visibility"
-              class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 text-xs font-bold">
-              👁
+              class="absolute right-2.5 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-700 p-1">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
             </button>
           </div>
-          <p id="err-login-password" class="pa-field-error hidden"></p>
+          <p id="err-login-password" class="ch-field-error hidden"></p>
         </div>
 
-        <button type="submit" id="login-btn" class="pa-btn-primary w-full py-3 text-sm flex items-center justify-center gap-2">
+        <button type="submit" id="login-btn" class="ch-btn-primary w-full">
           <span id="login-btn-text">Sign In</span>
           <span id="login-spinner" class="hidden w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin"></span>
         </button>
 
-        <!-- Sign In with Google Container -->
-        <div id="google-signin-section" class="hidden pt-2">
+        <div id="google-signin-section" class="hidden pt-1">
           <div class="relative flex py-2 items-center">
-            <div class="flex-grow border-t border-slate-200"></div>
-            <span class="flex-shrink mx-3 text-[11px] font-bold uppercase tracking-wider text-slate-400">or</span>
-            <div class="flex-grow border-t border-slate-200"></div>
+            <div class="flex-grow border-t border-gray-200"></div>
+            <span class="flex-shrink mx-3 text-[11px] font-medium uppercase tracking-wider text-gray-400">or</span>
+            <div class="flex-grow border-t border-gray-200"></div>
           </div>
           <div id="google-btn-login" class="flex justify-center mt-1"></div>
         </div>
@@ -110,99 +114,99 @@
       <!-- 2. STUDENT SIGN UP FORM -->
       <form id="signup-form" onsubmit="handleStudentSignup(event)" class="space-y-3.5 hidden" novalidate>
         <div>
-          <span class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1.5">Student Type</span>
+          <span class="block text-xs font-medium text-gray-700 mb-1.5">Registration Type</span>
           <div class="grid grid-cols-2 gap-2">
             <button type="button" id="type-standalone" onclick="setStudentType('standalone')"
-              class="py-2 px-3 rounded-xl border-2 border-indigo-600 bg-indigo-50 text-indigo-800 text-xs font-bold transition">
+              class="py-2 px-3 rounded-md border border-teal-700 bg-teal-50 text-teal-800 text-xs font-semibold transition">
               Standalone Learner
             </button>
             <button type="button" id="type-institutional" onclick="setStudentType('institutional')"
-              class="py-2 px-3 rounded-xl border border-slate-200 bg-white text-slate-600 text-xs font-bold hover:bg-slate-50 transition">
+              class="py-2 px-3 rounded-md border border-gray-300 bg-white text-gray-700 text-xs font-medium hover:bg-gray-50 transition">
               Institutional Student
             </button>
           </div>
         </div>
 
-        <div id="institutional-fields" class="hidden bg-teal-50/70 border border-teal-200 rounded-2xl p-3.5 space-y-2.5">
+        <div id="institutional-fields" class="hidden ch-card-subtle p-3.5 space-y-2.5">
           <div>
-            <label for="su-college-id" class="block text-[11px] font-bold uppercase tracking-wider text-teal-900 mb-1">
+            <label for="su-college-id" class="block text-xs font-medium text-gray-700 mb-1">
               6-Digit College ID <span class="text-red-600">*</span>
             </label>
             <div class="flex gap-2">
               <input id="su-college-id" type="text" inputmode="numeric" maxlength="6" placeholder="e.g. 482910"
-                oninput="onCollegeIdInput(this.value)" class="pa-input font-mono tracking-widest" />
-              <button type="button" onclick="lookupInstitution()" class="px-3.5 py-2 bg-teal-700 hover:bg-teal-800 text-white text-xs font-bold rounded-xl shrink-0">
+                oninput="onCollegeIdInput(this.value)" class="ch-input font-mono tracking-widest" />
+              <button type="button" onclick="lookupInstitution()" class="ch-btn-secondary !px-3.5 shrink-0 text-xs">
                 Verify
               </button>
             </div>
-            <p id="err-su-college-id" class="pa-field-error hidden"></p>
-            <p id="su-college-verified" class="hidden text-xs font-bold text-teal-800 mt-1"></p>
+            <p id="err-su-college-id" class="ch-field-error hidden"></p>
+            <p id="su-college-verified" class="hidden text-xs font-medium text-teal-700 mt-1"></p>
           </div>
           <div id="su-dept-wrap" class="hidden">
-            <label for="su-department" class="block text-[11px] font-bold uppercase tracking-wider text-teal-900 mb-1">Department</label>
-            <select id="su-department" class="pa-input"></select>
+            <label for="su-department" class="block text-xs font-medium text-gray-700 mb-1">Department</label>
+            <select id="su-department" class="ch-input"></select>
           </div>
         </div>
 
         <div>
-          <label for="su-username" class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">
-            Username <span class="text-red-600">*</span> <span class="normal-case font-medium text-slate-400">(case-sensitive)</span>
+          <label for="su-username" class="block text-xs font-medium text-gray-700 mb-1">
+            Username <span class="text-red-600">*</span> <span class="text-gray-400 font-normal">(case-sensitive)</span>
           </label>
-          <input id="su-username" type="text" required autocomplete="username" placeholder="e.g. Aarav_2026" class="pa-input" />
-          <p id="err-su-username" class="pa-field-error hidden"></p>
+          <input id="su-username" type="text" required autocomplete="username" placeholder="e.g. Aarav_2026" class="ch-input" />
+          <p id="err-su-username" class="ch-field-error hidden"></p>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
-            <label for="su-name" class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">Full Name <span class="text-red-600">*</span></label>
-            <input id="su-name" type="text" required placeholder="Your full name" class="pa-input" />
-            <p id="err-su-name" class="pa-field-error hidden"></p>
+            <label for="su-name" class="block text-xs font-medium text-gray-700 mb-1">Full Name <span class="text-red-600">*</span></label>
+            <input id="su-name" type="text" required placeholder="Your full name" class="ch-input" />
+            <p id="err-su-name" class="ch-field-error hidden"></p>
           </div>
           <div>
-            <label for="su-gender" class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">Gender <span class="text-red-600">*</span></label>
-            <select id="su-gender" required class="pa-input">
+            <label for="su-gender" class="block text-xs font-medium text-gray-700 mb-1">Gender <span class="text-red-600">*</span></label>
+            <select id="su-gender" required class="ch-input">
               <option value="">Select gender</option>
               <option value="male">Male</option>
               <option value="female">Female</option>
               <option value="other">Other</option>
               <option value="prefer_not_to_say">Prefer not to say</option>
             </select>
-            <p id="err-su-gender" class="pa-field-error hidden"></p>
+            <p id="err-su-gender" class="ch-field-error hidden"></p>
           </div>
         </div>
 
         <div>
-          <label for="su-email" class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">Email Address (Unique) <span class="text-red-600">*</span></label>
-          <input id="su-email" type="email" required autocomplete="email" placeholder="user@example.com" class="pa-input" />
-          <p id="err-su-email" class="pa-field-error hidden"></p>
+          <label for="su-email" class="block text-xs font-medium text-gray-700 mb-1">Email Address (Unique) <span class="text-red-600">*</span></label>
+          <input id="su-email" type="email" required autocomplete="email" placeholder="user@example.com" class="ch-input" />
+          <p id="err-su-email" class="ch-field-error hidden"></p>
         </div>
 
         <div>
-          <label for="su-password" class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">Password <span class="text-red-600">*</span></label>
+          <label for="su-password" class="block text-xs font-medium text-gray-700 mb-1">Password <span class="text-red-600">*</span></label>
           <div class="relative">
-            <input id="su-password" type="password" required minlength="6" autocomplete="new-password" placeholder="Min 6 characters" class="pa-input pr-10" />
+            <input id="su-password" type="password" required minlength="6" autocomplete="new-password" placeholder="Minimum 6 characters" class="ch-input pr-10" />
             <button type="button" onclick="togglePassword('su-password', this)" aria-label="Toggle password visibility"
-              class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 text-xs font-bold">
-              👁
+              class="absolute right-2.5 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-700 p-1">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
             </button>
           </div>
-          <p id="err-su-password" class="pa-field-error hidden"></p>
+          <p id="err-su-password" class="ch-field-error hidden"></p>
         </div>
 
-        <div class="bg-amber-50 border border-amber-200 rounded-xl p-3 text-[11px] text-amber-900 leading-relaxed">
-          <strong>2-Step Verification:</strong> Verify your email with a 6-digit OTP, then wait for Admin approval (you&apos;ll receive an approval email).
-        </div>
+        <p class="text-[11px] text-gray-500 bg-gray-50 border border-gray-200 rounded-md p-2.5 leading-relaxed">
+          You will verify your email with a 6-digit OTP, then await Admin approval (notified via email).
+        </p>
 
-        <button type="submit" id="signup-btn" class="pa-btn-primary w-full py-3 text-sm flex items-center justify-center gap-2">
+        <button type="submit" id="signup-btn" class="ch-btn-primary w-full">
           <span id="signup-btn-text">Send Verification OTP &amp; Register</span>
           <span id="signup-spinner" class="hidden w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin"></span>
         </button>
 
         <div id="google-signup-section" class="hidden pt-1">
           <div class="relative flex py-2 items-center">
-            <div class="flex-grow border-t border-slate-200"></div>
-            <span class="flex-shrink mx-3 text-[11px] font-bold uppercase tracking-wider text-slate-400">or</span>
-            <div class="flex-grow border-t border-slate-200"></div>
+            <div class="flex-grow border-t border-gray-200"></div>
+            <span class="flex-shrink mx-3 text-[11px] font-medium uppercase tracking-wider text-gray-400">or</span>
+            <div class="flex-grow border-t border-gray-200"></div>
           </div>
           <div id="google-btn-signup" class="flex justify-center mt-1"></div>
         </div>
@@ -210,155 +214,149 @@
 
       <!-- 2B. EMAIL OTP VERIFICATION FORM -->
       <form id="otp-form" onsubmit="handleVerifyOTP(event)" class="space-y-4 hidden" novalidate>
-        <div class="bg-indigo-50 border border-indigo-100 rounded-2xl p-4 text-center space-y-1">
-          <div class="text-xs font-bold text-indigo-900">Check Your Inbox</div>
-          <p class="text-xs text-indigo-700">We sent a 6-digit verification code to <strong id="otp-target-email"></strong></p>
+        <div class="ch-card-subtle p-4 space-y-1">
+          <div class="text-xs font-semibold text-gray-900">Verify your email address</div>
+          <p class="text-xs text-gray-600">Enter the 6-digit code sent to <strong id="otp-target-email"></strong></p>
         </div>
 
         <div>
-          <label for="otp-code" class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1.5">6-Digit OTP Code</label>
+          <label for="otp-code" class="block text-xs font-medium text-gray-700 mb-1">6-Digit OTP Code</label>
           <input id="otp-code" type="text" inputmode="numeric" maxlength="6" required placeholder="000000"
-            class="pa-input text-center font-mono text-2xl font-extrabold tracking-[0.4em]" />
-          <p id="err-otp-code" class="pa-field-error hidden"></p>
+            class="ch-input text-center font-mono text-xl font-semibold tracking-[0.4em] tabular-nums" />
+          <p id="err-otp-code" class="ch-field-error hidden"></p>
         </div>
 
-        <button type="submit" id="otp-btn" class="pa-btn-primary w-full py-3 text-sm flex items-center justify-center gap-2">
-          <span id="otp-btn-text">Verify Email &amp; Complete</span>
+        <button type="submit" id="otp-btn" class="ch-btn-primary w-full">
+          <span id="otp-btn-text">Verify Email &amp; Submit</span>
           <span id="otp-spinner" class="hidden w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin"></span>
         </button>
 
         <div class="flex items-center justify-between text-xs pt-1">
-          <button type="button" id="resend-otp-btn" onclick="handleResendOTP()" class="font-bold text-indigo-700 hover:underline disabled:opacity-50">
+          <button type="button" id="resend-otp-btn" onclick="handleResendOTP()" class="font-medium text-teal-700 hover:underline disabled:opacity-50">
             Resend OTP
           </button>
-          <button type="button" onclick="switchTab('signup')" class="font-semibold text-slate-500 hover:text-slate-800">
-            &larr; Edit Details
+          <button type="button" onclick="switchTab('signup')" class="text-gray-500 hover:text-gray-900">
+            Edit details
           </button>
         </div>
       </form>
 
-      <!-- 2C. COMPLETE GOOGLE SIGN-UP (For Brand-New Google Users) -->
+      <!-- 2C. COMPLETE GOOGLE SIGN-UP -->
       <form id="google-complete-form" onsubmit="handleGoogleComplete(event)" class="space-y-3.5 hidden" novalidate>
-        <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-3.5 text-xs text-emerald-900">
-          <strong>Google Email Verified:</strong> <span id="gc-email-label"></span>. Complete these details to submit for admin approval.
+        <div class="p-3 rounded-md bg-emerald-50 border border-emerald-200 text-xs text-emerald-800">
+          <strong>Google Email Verified:</strong> <span id="gc-email-label"></span>. Complete these fields to submit for admin approval.
         </div>
 
         <div>
-          <span class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1.5">Student Type</span>
+          <span class="block text-xs font-medium text-gray-700 mb-1.5">Registration Type</span>
           <div class="grid grid-cols-2 gap-2">
             <button type="button" id="gc-type-standalone" onclick="setGcStudentType('standalone')"
-              class="py-2 px-3 rounded-xl border-2 border-indigo-600 bg-indigo-50 text-indigo-800 text-xs font-bold transition">
+              class="py-2 px-3 rounded-md border border-teal-700 bg-teal-50 text-teal-800 text-xs font-semibold transition">
               Standalone Learner
             </button>
             <button type="button" id="gc-type-institutional" onclick="setGcStudentType('institutional')"
-              class="py-2 px-3 rounded-xl border border-slate-200 bg-white text-slate-600 text-xs font-bold hover:bg-slate-50 transition">
+              class="py-2 px-3 rounded-md border border-gray-300 bg-white text-gray-700 text-xs font-medium hover:bg-gray-50 transition">
               Institutional Student
             </button>
           </div>
         </div>
 
-        <div id="gc-inst-fields" class="hidden bg-teal-50/70 border border-teal-200 rounded-2xl p-3.5 space-y-2.5">
+        <div id="gc-inst-fields" class="hidden ch-card-subtle p-3.5 space-y-2.5">
           <div>
-            <label for="gc-college-id" class="block text-[11px] font-bold uppercase tracking-wider text-teal-900 mb-1">6-Digit College ID <span class="text-red-600">*</span></label>
+            <label for="gc-college-id" class="block text-xs font-medium text-gray-700 mb-1">6-Digit College ID <span class="text-red-600">*</span></label>
             <div class="flex gap-2">
               <input id="gc-college-id" type="text" inputmode="numeric" maxlength="6" placeholder="e.g. 482910"
-                oninput="onGcCollegeIdInput(this.value)" class="pa-input font-mono tracking-widest" />
-              <button type="button" onclick="lookupGcInstitution()" class="px-3.5 py-2 bg-teal-700 hover:bg-teal-800 text-white text-xs font-bold rounded-xl shrink-0">Verify</button>
+                oninput="onGcCollegeIdInput(this.value)" class="ch-input font-mono tracking-widest" />
+              <button type="button" onclick="lookupGcInstitution()" class="ch-btn-secondary !px-3.5 shrink-0 text-xs">Verify</button>
             </div>
-            <p id="err-gc-college-id" class="pa-field-error hidden"></p>
-            <p id="gc-college-verified" class="hidden text-xs font-bold text-teal-800 mt-1"></p>
+            <p id="err-gc-college-id" class="ch-field-error hidden"></p>
+            <p id="gc-college-verified" class="hidden text-xs font-medium text-teal-700 mt-1"></p>
           </div>
           <div id="gc-dept-wrap" class="hidden">
-            <label for="gc-department" class="block text-[11px] font-bold uppercase tracking-wider text-teal-900 mb-1">Department</label>
-            <select id="gc-department" class="pa-input"></select>
+            <label for="gc-department" class="block text-xs font-medium text-gray-700 mb-1">Department</label>
+            <select id="gc-department" class="ch-input"></select>
           </div>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
-            <label for="gc-username" class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">Username <span class="text-red-600">*</span></label>
-            <input id="gc-username" type="text" required placeholder="e.g. Aarav_2026" class="pa-input" />
-            <p id="err-gc-username" class="pa-field-error hidden"></p>
+            <label for="gc-username" class="block text-xs font-medium text-gray-700 mb-1">Username <span class="text-red-600">*</span></label>
+            <input id="gc-username" type="text" required placeholder="e.g. Aarav_2026" class="ch-input" />
+            <p id="err-gc-username" class="ch-field-error hidden"></p>
           </div>
           <div>
-            <label for="gc-gender" class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">Gender <span class="text-red-600">*</span></label>
-            <select id="gc-gender" required class="pa-input">
+            <label for="gc-gender" class="block text-xs font-medium text-gray-700 mb-1">Gender <span class="text-red-600">*</span></label>
+            <select id="gc-gender" required class="ch-input">
               <option value="">Select gender</option>
               <option value="male">Male</option>
               <option value="female">Female</option>
               <option value="other">Other</option>
               <option value="prefer_not_to_say">Prefer not to say</option>
             </select>
-            <p id="err-gc-gender" class="pa-field-error hidden"></p>
+            <p id="err-gc-gender" class="ch-field-error hidden"></p>
           </div>
         </div>
 
-        <button type="submit" id="gc-btn" class="pa-btn-primary w-full py-3 text-sm flex items-center justify-center gap-2">
-          <span id="gc-btn-text">Complete Google Registration</span>
+        <button type="submit" id="gc-btn" class="ch-btn-primary w-full">
+          <span id="gc-btn-text">Complete Registration</span>
           <span id="gc-spinner" class="hidden w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin"></span>
         </button>
       </form>
 
       <!-- 3. REGISTER INSTITUTION FORM -->
       <form id="institution-form" onsubmit="handleInstitutionRegister(event)" class="space-y-3.5 hidden" novalidate>
-        <div class="bg-indigo-50 border border-indigo-100 rounded-xl p-3 text-[11px] text-indigo-800 font-medium">
-          Generates a unique <strong>6-digit College ID</strong> and activates your Institutional Admin account.
+        <p class="text-[11px] text-gray-600 bg-gray-50 border border-gray-200 rounded-md p-2.5 leading-relaxed">
+          Generates a unique <strong>6-digit College ID</strong> and sends your institution directly to Super Admin for approval (no email OTP required).
+        </p>
+
+        <div>
+          <label for="inst-name" class="block text-xs font-medium text-gray-700 mb-1">Institution Name <span class="text-red-600">*</span></label>
+          <input id="inst-name" type="text" required placeholder="e.g. Vasavi College of Engineering" class="ch-input" />
+          <p id="err-inst-name" class="ch-field-error hidden"></p>
         </div>
 
         <div>
-          <label for="inst-name" class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">Institution Name <span class="text-red-600">*</span></label>
-          <input id="inst-name" type="text" required placeholder="e.g. Vasavi College of Engineering" class="pa-input" />
-          <p id="err-inst-name" class="pa-field-error hidden"></p>
-        </div>
-
-        <div>
-          <label for="inst-depts" class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">Departments (comma-separated) <span class="text-red-600">*</span></label>
-          <input id="inst-depts" type="text" required value="CSE, ECE, IT, EEE, MECH" class="pa-input" />
-          <p id="err-inst-depts" class="pa-field-error hidden"></p>
+          <label for="inst-depts" class="block text-xs font-medium text-gray-700 mb-1">Departments (comma-separated) <span class="text-red-600">*</span></label>
+          <input id="inst-depts" type="text" required value="CSE, ECE, IT, EEE, MECH" class="ch-input" />
+          <p id="err-inst-depts" class="ch-field-error hidden"></p>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
-            <label for="inst-admin-name" class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">Admin Name <span class="text-red-600">*</span></label>
-            <input id="inst-admin-name" type="text" required placeholder="Placement Officer" class="pa-input" />
-            <p id="err-inst-admin-name" class="pa-field-error hidden"></p>
+            <label for="inst-admin-name" class="block text-xs font-medium text-gray-700 mb-1">Admin Name <span class="text-red-600">*</span></label>
+            <input id="inst-admin-name" type="text" required placeholder="Placement Officer" class="ch-input" />
+            <p id="err-inst-admin-name" class="ch-field-error hidden"></p>
           </div>
           <div>
-            <label for="inst-admin-username" class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">Admin Username <span class="text-red-600">*</span></label>
-            <input id="inst-admin-username" type="text" required placeholder="e.g. tpo_vasavi" class="pa-input" />
-            <p id="err-inst-admin-username" class="pa-field-error hidden"></p>
+            <label for="inst-admin-username" class="block text-xs font-medium text-gray-700 mb-1">Admin Username <span class="text-red-600">*</span></label>
+            <input id="inst-admin-username" type="text" required placeholder="e.g. tpo_vasavi" class="ch-input" />
+            <p id="err-inst-admin-username" class="ch-field-error hidden"></p>
           </div>
         </div>
 
         <div>
-          <label for="inst-admin-email" class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">Admin Email <span class="text-red-600">*</span></label>
-          <input id="inst-admin-email" type="email" required placeholder="tpo@college.edu" class="pa-input" />
-          <p id="err-inst-admin-email" class="pa-field-error hidden"></p>
+          <label for="inst-admin-email" class="block text-xs font-medium text-gray-700 mb-1">Admin Email <span class="text-red-600">*</span></label>
+          <input id="inst-admin-email" type="email" required placeholder="tpo@college.edu" class="ch-input" />
+          <p id="err-inst-admin-email" class="ch-field-error hidden"></p>
         </div>
 
         <div>
-          <label for="inst-admin-password" class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">Admin Password <span class="text-red-600">*</span></label>
+          <label for="inst-admin-password" class="block text-xs font-medium text-gray-700 mb-1">Admin Password <span class="text-red-600">*</span></label>
           <div class="relative">
-            <input id="inst-admin-password" type="password" required minlength="6" placeholder="Min 6 characters" class="pa-input pr-10" />
+            <input id="inst-admin-password" type="password" required minlength="6" placeholder="Minimum 6 characters" class="ch-input pr-10" />
             <button type="button" onclick="togglePassword('inst-admin-password', this)" aria-label="Toggle password visibility"
-              class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 text-xs font-bold">
-              👁
+              class="absolute right-2.5 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-700 p-1">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
             </button>
           </div>
-          <p id="err-inst-admin-password" class="pa-field-error hidden"></p>
+          <p id="err-inst-admin-password" class="ch-field-error hidden"></p>
         </div>
 
-        <button type="submit" id="inst-btn" class="pa-btn-primary w-full py-3 text-sm flex items-center justify-center gap-2">
-          <span id="inst-btn-text">Register Institution &amp; Get 6-Digit ID</span>
+        <button type="submit" id="inst-btn" class="ch-btn-primary w-full">
+          <span id="inst-btn-text">Register Institution &amp; Generate ID</span>
           <span id="inst-spinner" class="hidden w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin"></span>
         </button>
       </form>
-
-      <div class="mt-6 text-center">
-        <a href="/dashboard/index.html" class="text-xs font-semibold text-slate-500 hover:text-indigo-700 transition">
-          &larr; Back to Dashboard Landing Page
-        </a>
-      </div>
     </div>
   </main>
 
@@ -396,9 +394,9 @@
       ['candidate', 'inst_admin', 'super_admin'].forEach(r => {
         const btn = document.getElementById(`role-btn-${r}`);
         if (r === role) {
-          btn.className = 'py-2 px-2 rounded-xl border-2 border-indigo-600 bg-indigo-50 text-indigo-800 text-[11px] font-bold transition text-center';
+          btn.className = 'py-2 px-2 rounded-md border border-teal-700 bg-teal-50 text-teal-800 text-xs font-semibold transition text-center';
         } else {
-          btn.className = 'py-2 px-2 rounded-xl border border-slate-200 bg-white text-slate-600 text-[11px] font-bold hover:bg-slate-50 transition text-center';
+          btn.className = 'py-2 px-2 rounded-md border border-gray-300 bg-white text-gray-700 text-xs font-medium hover:bg-gray-50 transition text-center';
         }
       });
       const meta = ROLE_META[role] || ROLE_META.candidate;
@@ -412,18 +410,18 @@
       if (!inp) return;
       const isPass = inp.type === 'password';
       inp.type = isPass ? 'text' : 'password';
-      btn.textContent = isPass ? '🙈' : '👁';
+      btn.classList.toggle('text-teal-700', isPass);
     }
 
     function clearErrors() {
       const banner = document.getElementById('form-error-banner');
       banner.classList.add('hidden');
       banner.textContent = '';
-      document.querySelectorAll('.pa-field-error').forEach(el => {
+      document.querySelectorAll('.ch-field-error').forEach(el => {
         el.classList.add('hidden');
         el.textContent = '';
       });
-      document.querySelectorAll('.pa-input').forEach(el => el.classList.remove('pa-input-error'));
+      document.querySelectorAll('.ch-input').forEach(el => el.classList.remove('ch-input-error'));
     }
 
     function showBannerError(msg) {
@@ -435,7 +433,7 @@
     function showFieldError(inputId, errId, msg) {
       const inp = document.getElementById(inputId);
       const err = document.getElementById(errId);
-      if (inp) inp.classList.add('pa-input-error');
+      if (inp) inp.classList.add('ch-input-error');
       if (err) {
         err.textContent = msg;
         err.classList.remove('hidden');
@@ -454,10 +452,10 @@
       ['login', 'signup', 'institution'].forEach(t => {
         const btn = document.getElementById(`tab-${t}`);
         if (t === tab) {
-          btn.className = 'py-2 px-2 rounded-xl font-bold text-xs transition bg-white text-indigo-700 shadow-sm';
+          btn.className = 'pb-2.5 text-xs font-semibold border-b-2 border-teal-700 text-teal-700 transition';
           document.getElementById(`${t}-form`).classList.remove('hidden');
         } else {
-          btn.className = 'py-2 px-2 rounded-xl font-bold text-xs transition text-slate-600 hover:text-slate-900';
+          btn.className = 'pb-2.5 text-xs font-medium border-b-2 border-transparent text-gray-500 hover:text-gray-900 transition';
         }
       });
     }
@@ -469,12 +467,12 @@
       const instFields = document.getElementById('institutional-fields');
 
       if (type === 'institutional') {
-        instBtn.className = 'py-2 px-3 rounded-xl border-2 border-teal-600 bg-teal-50 text-teal-800 text-xs font-bold transition';
-        standaloneBtn.className = 'py-2 px-3 rounded-xl border border-slate-200 bg-white text-slate-600 text-xs font-bold hover:bg-slate-50 transition';
+        instBtn.className = 'py-2 px-3 rounded-md border border-teal-700 bg-teal-50 text-teal-800 text-xs font-semibold transition';
+        standaloneBtn.className = 'py-2 px-3 rounded-md border border-gray-300 bg-white text-gray-700 text-xs font-medium hover:bg-gray-50 transition';
         instFields.classList.remove('hidden');
       } else {
-        standaloneBtn.className = 'py-2 px-3 rounded-xl border-2 border-indigo-600 bg-indigo-50 text-indigo-800 text-xs font-bold transition';
-        instBtn.className = 'py-2 px-3 rounded-xl border border-slate-200 bg-white text-slate-600 text-xs font-bold hover:bg-slate-50 transition';
+        standaloneBtn.className = 'py-2 px-3 rounded-md border border-teal-700 bg-teal-50 text-teal-800 text-xs font-semibold transition';
+        instBtn.className = 'py-2 px-3 rounded-md border border-gray-300 bg-white text-gray-700 text-xs font-medium hover:bg-gray-50 transition';
         instFields.classList.add('hidden');
       }
     }
@@ -485,12 +483,12 @@
       const iBtn = document.getElementById('gc-type-institutional');
       const fields = document.getElementById('gc-inst-fields');
       if (type === 'institutional') {
-        iBtn.className = 'py-2 px-3 rounded-xl border-2 border-teal-600 bg-teal-50 text-teal-800 text-xs font-bold transition';
-        sBtn.className = 'py-2 px-3 rounded-xl border border-slate-200 bg-white text-slate-600 text-xs font-bold hover:bg-slate-50 transition';
+        iBtn.className = 'py-2 px-3 rounded-md border border-teal-700 bg-teal-50 text-teal-800 text-xs font-semibold transition';
+        sBtn.className = 'py-2 px-3 rounded-md border border-gray-300 bg-white text-gray-700 text-xs font-medium hover:bg-gray-50 transition';
         fields.classList.remove('hidden');
       } else {
-        sBtn.className = 'py-2 px-3 rounded-xl border-2 border-indigo-600 bg-indigo-50 text-indigo-800 text-xs font-bold transition';
-        iBtn.className = 'py-2 px-3 rounded-xl border border-slate-200 bg-white text-slate-600 text-xs font-bold hover:bg-slate-50 transition';
+        sBtn.className = 'py-2 px-3 rounded-md border border-teal-700 bg-teal-50 text-teal-800 text-xs font-semibold transition';
+        iBtn.className = 'py-2 px-3 rounded-md border border-gray-300 bg-white text-gray-700 text-xs font-medium hover:bg-gray-50 transition';
         fields.classList.add('hidden');
       }
     }
@@ -522,9 +520,9 @@
       }
       try {
         const res = await axios.get(`${API}/auth/institution/${code}/`);
-        verifiedEl.textContent = `✓ Verified: ${res.data.name}`;
+        verifiedEl.textContent = `Verified: ${res.data.name}`;
         verifiedEl.classList.remove('hidden');
-        document.getElementById(inputId).classList.remove('pa-input-error');
+        document.getElementById(inputId).classList.remove('ch-input-error');
         const depts = res.data.departments || [];
         if (depts.length > 0) {
           deptSelect.innerHTML = depts.map(d => `<option value="${d}">${d}</option>`).join('');

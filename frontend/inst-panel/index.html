@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Institutional Admin Portal | Placement Arena</title>
-  <meta name="description" content="Manage your institution's students, 6-digit College ID approvals, exam submissions, and proctoring violations on Placement Arena." />
-  <meta property="og:title" content="Institutional Admin Portal | Placement Arena" />
+  <title>Institutional Admin | CodeHire</title>
+  <meta name="description" content="Manage your institution's students, 6-digit College ID approvals, exam submissions, and proctoring violations on CodeHire." />
+  <meta property="og:title" content="Institutional Admin | CodeHire" />
   <meta property="og:description" content="College-scoped student management and assessment analytics." />
   <meta property="og:image" content="/assets/og-image.svg" />
   <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
@@ -15,12 +15,12 @@
   <style>
     .nav-pill {
       display: flex; align-items: center; gap: 0.65rem;
-      padding: 0.7rem 0.95rem; border-radius: 12px;
-      font-size: 0.85rem; font-weight: 600; color: #475569;
-      cursor: pointer; transition: all 0.15s ease;
+      padding: 0.55rem 0.85rem; border-radius: 6px;
+      font-size: 0.8125rem; font-weight: 500; color: #4b5563;
+      cursor: pointer; transition: background-color 150ms ease, color 150ms ease;
     }
-    .nav-pill:hover { background: #f1f5f9; color: #0f172a; }
-    .nav-pill.active { background: #0d9488; color: #ffffff; box-shadow: 0 4px 12px rgba(13, 148, 136, 0.25); }
+    .nav-pill:hover { background: #f3f4f6; color: #111827; }
+    .nav-pill.active { background: #f0fdfa; color: #0f766e; font-weight: 600; border: 1px solid #99f6e4; }
     .tab-pane { display: none; }
     .tab-pane.active { display: block; }
   </style>
@@ -29,7 +29,7 @@
   <!-- Mobile Header -->
   <header class="md:hidden bg-white border-b border-slate-200 px-4 py-3 flex items-center justify-between sticky top-0 z-30">
     <div class="flex items-center gap-2.5">
-      <img src="/assets/favicon.svg" alt="Placement Arena logo" class="w-8 h-8 rounded-lg" />
+      <img src="/assets/favicon.svg" alt="CodeHire logo" class="w-8 h-8 rounded-lg" />
       <div>
         <span class="font-display font-extrabold text-sm text-slate-900 block leading-tight">College Admin</span>
         <span id="mobile-college-id" class="font-mono text-[11px] font-bold text-teal-700">ID: ------</span>
@@ -46,33 +46,33 @@
     <div>
       <div class="p-6 border-b border-slate-200 space-y-3">
         <div class="flex items-center gap-2.5">
-          <img src="/assets/favicon.svg" alt="Placement Arena logo" class="w-9 h-9 rounded-xl" />
+          <img src="/assets/favicon.svg" alt="CodeHire logo" class="w-8 h-8 rounded" />
           <div>
-            <h1 class="font-display font-extrabold text-base text-slate-900 leading-tight">Institutional Admin</h1>
-            <p class="text-[11px] text-slate-500 font-medium">Placement Arena</p>
+            <h1 class="font-semibold text-sm text-gray-900 leading-tight">Institutional Admin</h1>
+            <p class="text-[11px] text-gray-500">CodeHire</p>
           </div>
         </div>
 
-        <div class="bg-teal-50 border border-teal-200 rounded-2xl p-3.5 space-y-1.5">
-          <div id="inst-name-label" class="text-xs font-extrabold text-teal-950 truncate">Loading institution...</div>
+        <div class="ch-card-subtle p-3 space-y-1.5">
+          <div id="inst-name-label" class="text-xs font-semibold text-gray-900 truncate">Loading institution...</div>
           <div class="flex items-center justify-between gap-2">
-            <span class="font-mono text-xs font-extrabold text-teal-800">College ID: <span id="inst-code-label">------</span></span>
-            <button type="button" onclick="copyCollegeId()" class="px-2 py-0.5 text-[10px] font-bold bg-teal-700 text-white rounded-md hover:bg-teal-800">Copy</button>
+            <span class="font-mono text-xs font-semibold text-teal-800">ID: <span id="inst-code-label">------</span></span>
+            <button type="button" onclick="copyCollegeId()" class="ch-btn-secondary !min-h-[24px] !py-0.5 !px-2 !text-[10px]">Copy</button>
           </div>
         </div>
       </div>
 
-      <nav class="p-4 space-y-1.5">
-        <a class="nav-pill active" onclick="switchTab('overview', this)"><span>🏛️</span> Overview</a>
-        <a class="nav-pill" onclick="switchTab('students', this)"><span>👥</span> Students &amp; Approvals</a>
-        <a class="nav-pill" onclick="switchTab('attempts', this)"><span>📈</span> Exam Submissions</a>
-        <a class="nav-pill" onclick="switchTab('violations', this)"><span>⚠️</span> Proctoring Violations</a>
+      <nav class="p-3 space-y-1">
+        <a class="nav-pill active" onclick="switchTab('overview', this)">Overview</a>
+        <a class="nav-pill" onclick="switchTab('students', this)">Students &amp; Approvals</a>
+        <a class="nav-pill" onclick="switchTab('attempts', this)">Exam Submissions</a>
+        <a class="nav-pill" onclick="switchTab('violations', this)">Proctoring Violations</a>
       </nav>
     </div>
 
-    <div class="p-4 border-t border-slate-200">
-      <button type="button" onclick="logout()" class="w-full text-left text-xs font-bold text-rose-600 hover:bg-rose-50 px-3 py-2.5 rounded-xl transition">
-        🚪 Sign Out
+    <div class="p-3 border-t border-gray-200">
+      <button type="button" onclick="logout()" class="w-full text-left text-xs font-medium text-red-700 hover:bg-red-50 px-3 py-2 rounded-md transition">
+        Sign Out
       </button>
     </div>
   </aside>
@@ -80,12 +80,12 @@
   <!-- Main Workspace -->
   <main class="flex-1 p-4 sm:p-8 overflow-y-auto">
     <!-- Auth Guard Error State -->
-    <div id="auth-error-box" class="hidden max-w-lg mx-auto mt-12 pa-card p-8 text-center space-y-4">
+    <div id="auth-error-box" class="hidden max-w-lg mx-auto mt-12 ch-card p-8 text-center space-y-4">
       <div class="text-3xl">🔒</div>
       <h2 class="text-xl font-extrabold text-slate-900">Institutional Admin Access Required</h2>
       <p id="auth-error-msg" class="text-sm text-slate-600">Please sign in with an Institutional Admin account.</p>
       <div class="flex justify-center gap-3 pt-2">
-        <a href="/login/index.html" class="pa-btn-primary px-5 py-2.5 text-xs">Go to Sign In</a>
+        <a href="/login/index.html" class="ch-btn-primary px-5 py-2.5 text-xs">Go to Sign In</a>
         <a href="/dashboard/index.html" class="px-5 py-2.5 text-xs font-bold text-slate-700 bg-slate-100 rounded-xl">Dashboard</a>
       </div>
     </div>
@@ -99,25 +99,25 @@
         </div>
 
         <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
-          <div class="pa-card p-5">
+          <div class="ch-card p-5">
             <div class="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Confirmed Students</div>
             <div id="stat-confirmed" class="text-2xl font-extrabold text-teal-700 mt-1">—</div>
           </div>
-          <div class="pa-card p-5">
+          <div class="ch-card p-5">
             <div class="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Pending Approvals</div>
             <div id="stat-pending" class="text-2xl font-extrabold text-amber-600 mt-1">—</div>
           </div>
-          <div class="pa-card p-5">
+          <div class="ch-card p-5">
             <div class="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Exam Attempts</div>
             <div id="stat-attempts" class="text-2xl font-extrabold text-indigo-700 mt-1">—</div>
           </div>
-          <div class="pa-card p-5">
+          <div class="ch-card p-5">
             <div class="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Proctoring Flags</div>
             <div id="stat-violations" class="text-2xl font-extrabold text-rose-600 mt-1">—</div>
           </div>
         </div>
 
-        <div class="pa-card p-6 space-y-3">
+        <div class="ch-card p-6 space-y-3">
           <h3 class="text-base font-bold text-slate-900">Registered Departments</h3>
           <div id="inst-depts-list" class="flex flex-wrap gap-2"></div>
         </div>
@@ -132,11 +132,11 @@
           </div>
           <div class="flex items-center gap-2">
             <button type="button" onclick="loadStudents()" class="px-3.5 py-2 text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl">Refresh</button>
-            <button type="button" onclick="openAddStudentModal()" class="pa-btn-primary px-4 py-2 text-xs">+ Add Student</button>
+            <button type="button" onclick="openAddStudentModal()" class="ch-btn-primary px-4 py-2 text-xs">+ Add Student</button>
           </div>
         </div>
 
-        <div class="pa-card overflow-hidden">
+        <div class="ch-card overflow-hidden">
           <div class="overflow-x-auto">
             <table class="w-full text-left text-xs">
               <thead class="bg-slate-100 text-slate-600 uppercase text-[10px] font-extrabold border-b border-slate-200">
@@ -167,7 +167,7 @@
           <button type="button" onclick="loadAttempts()" class="px-3.5 py-2 text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl">Refresh</button>
         </div>
 
-        <div class="pa-card overflow-hidden">
+        <div class="ch-card overflow-hidden">
           <div class="overflow-x-auto">
             <table class="w-full text-left text-xs">
               <thead class="bg-slate-100 text-slate-600 uppercase text-[10px] font-extrabold border-b border-slate-200">
@@ -199,7 +199,7 @@
           <button type="button" onclick="loadViolations()" class="px-3.5 py-2 text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl">Refresh</button>
         </div>
 
-        <div class="pa-card overflow-hidden">
+        <div class="ch-card overflow-hidden">
           <div class="overflow-x-auto">
             <table class="w-full text-left text-xs">
               <thead class="bg-slate-100 text-slate-600 uppercase text-[10px] font-extrabold border-b border-slate-200">
@@ -223,7 +223,7 @@
 
   <!-- Add Student Modal -->
   <div id="add-student-modal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
-    <div class="pa-card max-w-md w-full p-6 space-y-4">
+    <div class="ch-card max-w-md w-full p-6 space-y-4">
       <div class="flex items-center justify-between border-b border-slate-100 pb-3">
         <h3 class="text-base font-extrabold text-slate-900">Add Student to Institution</h3>
         <button type="button" onclick="closeAddStudentModal()" class="text-slate-400 hover:text-slate-700 text-xl font-bold">&times;</button>
@@ -231,29 +231,29 @@
       <form onsubmit="submitAddStudent(event)" class="space-y-3">
         <div>
           <label class="block text-[11px] font-bold uppercase text-slate-500 mb-1">Full Name *</label>
-          <input id="as-name" type="text" required class="pa-input" placeholder="Student full name" />
+          <input id="as-name" type="text" required class="ch-input" placeholder="Student full name" />
         </div>
         <div class="grid grid-cols-2 gap-3">
           <div>
             <label class="block text-[11px] font-bold uppercase text-slate-500 mb-1">Username *</label>
-            <input id="as-username" type="text" required class="pa-input" placeholder="Case-sensitive" />
+            <input id="as-username" type="text" required class="ch-input" placeholder="Case-sensitive" />
           </div>
           <div>
             <label class="block text-[11px] font-bold uppercase text-slate-500 mb-1">Department</label>
-            <select id="as-dept" class="pa-input"></select>
+            <select id="as-dept" class="ch-input"></select>
           </div>
         </div>
         <div>
           <label class="block text-[11px] font-bold uppercase text-slate-500 mb-1">Email</label>
-          <input id="as-email" type="email" class="pa-input" placeholder="student@college.edu" />
+          <input id="as-email" type="email" class="ch-input" placeholder="student@college.edu" />
         </div>
         <div>
           <label class="block text-[11px] font-bold uppercase text-slate-500 mb-1">Password *</label>
-          <input id="as-password" type="password" required minlength="6" class="pa-input" placeholder="Min 6 chars" />
+          <input id="as-password" type="password" required minlength="6" class="ch-input" placeholder="Min 6 chars" />
         </div>
         <div class="flex justify-end gap-2 pt-2">
           <button type="button" onclick="closeAddStudentModal()" class="px-4 py-2 text-xs font-bold bg-slate-100 text-slate-700 rounded-xl">Cancel</button>
-          <button type="submit" class="pa-btn-primary px-5 py-2 text-xs">Create Student</button>
+          <button type="submit" class="ch-btn-primary px-5 py-2 text-xs">Create Student</button>
         </div>
       </form>
     </div>
