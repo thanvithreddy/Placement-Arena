@@ -54,6 +54,7 @@ class User(AbstractUser):
     )
     department = models.CharField(max_length=100, blank=True, default='')
     status = models.CharField(max_length=20, choices=STATUS_CHOICES, default='confirmed')
+    is_email_verified = models.BooleanField(default=False)
     display_name = models.CharField(max_length=100, blank=True)
     session_key = models.CharField(max_length=100, blank=True, null=True)
     total_exams_taken = models.IntegerField(default=0)
@@ -87,3 +88,19 @@ class DailyStreak(models.Model):
 
     def __str__(self):
         return f"{self.user.username} — streak: {self.current_streak}"
+
+
+class EmailOTP(models.Model):
+    """Stores hashed 6-digit OTPs for email verification during registration."""
+    email = models.EmailField(db_index=True)
+    otp_hash = models.CharField(max_length=128)
+    attempts = models.IntegerField(default=0)
+    is_used = models.BooleanField(default=False)
+    expires_at = models.DateTimeField()
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ['-created_at']
+
+    def __str__(self):
+        return f"OTP for {self.email} (used={self.is_used})"

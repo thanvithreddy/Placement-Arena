@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Sign In &amp; Register | Placement Arena</title>
-  <meta name="description" content="Sign in as a Student, Institutional Admin, or Super Admin, register with a 6-digit College ID, or onboard your institution on Placement Arena." />
+  <meta name="description" content="Sign in with your account or Google, verify your email with OTP, register with a 6-digit College ID, or onboard your institution on Placement Arena." />
   <meta property="og:title" content="Sign In &amp; Register | Placement Arena" />
   <meta property="og:description" content="Daily Placement Mock Assessment Platform — Student, Institutional Admin &amp; Super Admin portal." />
   <meta property="og:image" content="/assets/og-image.svg" />
@@ -12,6 +12,7 @@
   <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
   <link rel="stylesheet" href="/assets/theme.css" />
 </head>
 <body class="min-h-screen flex flex-col justify-between">
@@ -29,7 +30,7 @@
       </div>
 
       <!-- Primary Mode Tabs -->
-      <div class="grid grid-cols-3 gap-1 bg-slate-100 p-1 rounded-2xl mb-6" role="tablist">
+      <div id="auth-tabs" class="grid grid-cols-3 gap-1 bg-slate-100 p-1 rounded-2xl mb-6" role="tablist">
         <button type="button" id="tab-login" onclick="switchTab('login')" role="tab"
           class="py-2 px-2 rounded-xl font-bold text-xs transition bg-white text-indigo-700 shadow-sm">
           Sign In
@@ -94,6 +95,16 @@
           <span id="login-btn-text">Sign In</span>
           <span id="login-spinner" class="hidden w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin"></span>
         </button>
+
+        <!-- Sign In with Google Container -->
+        <div id="google-signin-section" class="hidden pt-2">
+          <div class="relative flex py-2 items-center">
+            <div class="flex-grow border-t border-slate-200"></div>
+            <span class="flex-shrink mx-3 text-[11px] font-bold uppercase tracking-wider text-slate-400">or</span>
+            <div class="flex-grow border-t border-slate-200"></div>
+          </div>
+          <div id="google-btn-login" class="flex justify-center mt-1"></div>
+        </div>
       </form>
 
       <!-- 2. STUDENT SIGN UP FORM -->
@@ -179,12 +190,112 @@
         </div>
 
         <div class="bg-amber-50 border border-amber-200 rounded-xl p-3 text-[11px] text-amber-900 leading-relaxed">
-          <strong>Admin Approval Required:</strong> Your sign-up request will be submitted for confirmation. Requests expire automatically after <strong>24 hours</strong> if not approved.
+          <strong>2-Step Verification:</strong> Verify your email with a 6-digit OTP, then wait for Admin approval (you&apos;ll receive an approval email).
         </div>
 
         <button type="submit" id="signup-btn" class="pa-btn-primary w-full py-3 text-sm flex items-center justify-center gap-2">
-          <span id="signup-btn-text">Submit Registration Request</span>
+          <span id="signup-btn-text">Send Verification OTP &amp; Register</span>
           <span id="signup-spinner" class="hidden w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin"></span>
+        </button>
+
+        <div id="google-signup-section" class="hidden pt-1">
+          <div class="relative flex py-2 items-center">
+            <div class="flex-grow border-t border-slate-200"></div>
+            <span class="flex-shrink mx-3 text-[11px] font-bold uppercase tracking-wider text-slate-400">or</span>
+            <div class="flex-grow border-t border-slate-200"></div>
+          </div>
+          <div id="google-btn-signup" class="flex justify-center mt-1"></div>
+        </div>
+      </form>
+
+      <!-- 2B. EMAIL OTP VERIFICATION FORM -->
+      <form id="otp-form" onsubmit="handleVerifyOTP(event)" class="space-y-4 hidden" novalidate>
+        <div class="bg-indigo-50 border border-indigo-100 rounded-2xl p-4 text-center space-y-1">
+          <div class="text-xs font-bold text-indigo-900">Check Your Inbox</div>
+          <p class="text-xs text-indigo-700">We sent a 6-digit verification code to <strong id="otp-target-email"></strong></p>
+        </div>
+
+        <div>
+          <label for="otp-code" class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1.5">6-Digit OTP Code</label>
+          <input id="otp-code" type="text" inputmode="numeric" maxlength="6" required placeholder="000000"
+            class="pa-input text-center font-mono text-2xl font-extrabold tracking-[0.4em]" />
+          <p id="err-otp-code" class="pa-field-error hidden"></p>
+        </div>
+
+        <button type="submit" id="otp-btn" class="pa-btn-primary w-full py-3 text-sm flex items-center justify-center gap-2">
+          <span id="otp-btn-text">Verify Email &amp; Complete</span>
+          <span id="otp-spinner" class="hidden w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin"></span>
+        </button>
+
+        <div class="flex items-center justify-between text-xs pt-1">
+          <button type="button" id="resend-otp-btn" onclick="handleResendOTP()" class="font-bold text-indigo-700 hover:underline disabled:opacity-50">
+            Resend OTP
+          </button>
+          <button type="button" onclick="switchTab('signup')" class="font-semibold text-slate-500 hover:text-slate-800">
+            &larr; Edit Details
+          </button>
+        </div>
+      </form>
+
+      <!-- 2C. COMPLETE GOOGLE SIGN-UP (For Brand-New Google Users) -->
+      <form id="google-complete-form" onsubmit="handleGoogleComplete(event)" class="space-y-3.5 hidden" novalidate>
+        <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-3.5 text-xs text-emerald-900">
+          <strong>Google Email Verified:</strong> <span id="gc-email-label"></span>. Complete these details to submit for admin approval.
+        </div>
+
+        <div>
+          <span class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1.5">Student Type</span>
+          <div class="grid grid-cols-2 gap-2">
+            <button type="button" id="gc-type-standalone" onclick="setGcStudentType('standalone')"
+              class="py-2 px-3 rounded-xl border-2 border-indigo-600 bg-indigo-50 text-indigo-800 text-xs font-bold transition">
+              Standalone Learner
+            </button>
+            <button type="button" id="gc-type-institutional" onclick="setGcStudentType('institutional')"
+              class="py-2 px-3 rounded-xl border border-slate-200 bg-white text-slate-600 text-xs font-bold hover:bg-slate-50 transition">
+              Institutional Student
+            </button>
+          </div>
+        </div>
+
+        <div id="gc-inst-fields" class="hidden bg-teal-50/70 border border-teal-200 rounded-2xl p-3.5 space-y-2.5">
+          <div>
+            <label for="gc-college-id" class="block text-[11px] font-bold uppercase tracking-wider text-teal-900 mb-1">6-Digit College ID <span class="text-red-600">*</span></label>
+            <div class="flex gap-2">
+              <input id="gc-college-id" type="text" inputmode="numeric" maxlength="6" placeholder="e.g. 482910"
+                oninput="onGcCollegeIdInput(this.value)" class="pa-input font-mono tracking-widest" />
+              <button type="button" onclick="lookupGcInstitution()" class="px-3.5 py-2 bg-teal-700 hover:bg-teal-800 text-white text-xs font-bold rounded-xl shrink-0">Verify</button>
+            </div>
+            <p id="err-gc-college-id" class="pa-field-error hidden"></p>
+            <p id="gc-college-verified" class="hidden text-xs font-bold text-teal-800 mt-1"></p>
+          </div>
+          <div id="gc-dept-wrap" class="hidden">
+            <label for="gc-department" class="block text-[11px] font-bold uppercase tracking-wider text-teal-900 mb-1">Department</label>
+            <select id="gc-department" class="pa-input"></select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="gc-username" class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">Username <span class="text-red-600">*</span></label>
+            <input id="gc-username" type="text" required placeholder="e.g. Aarav_2026" class="pa-input" />
+            <p id="err-gc-username" class="pa-field-error hidden"></p>
+          </div>
+          <div>
+            <label for="gc-gender" class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">Gender <span class="text-red-600">*</span></label>
+            <select id="gc-gender" required class="pa-input">
+              <option value="">Select gender</option>
+              <option value="male">Male</option>
+              <option value="female">Female</option>
+              <option value="other">Other</option>
+              <option value="prefer_not_to_say">Prefer not to say</option>
+            </select>
+            <p id="err-gc-gender" class="pa-field-error hidden"></p>
+          </div>
+        </div>
+
+        <button type="submit" id="gc-btn" class="pa-btn-primary w-full py-3 text-sm flex items-center justify-center gap-2">
+          <span id="gc-btn-text">Complete Google Registration</span>
+          <span id="gc-spinner" class="hidden w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin"></span>
         </button>
       </form>
 
@@ -256,7 +367,11 @@
   <script>
     const API = '/api';
     let currentStudentType = 'standalone';
+    let gcStudentType = 'standalone';
     let selectedLoginRole = 'candidate';
+    let pendingOtpEmail = '';
+    let pendingGoogleToken = '';
+    let resendCooldown = 0;
 
     const ROLE_META = {
       candidate: {
@@ -327,17 +442,22 @@
       }
     }
 
+    function hideAllForms() {
+      ['login-form', 'signup-form', 'institution-form', 'otp-form', 'google-complete-form'].forEach(id => {
+        document.getElementById(id).classList.add('hidden');
+      });
+    }
+
     function switchTab(tab) {
       clearErrors();
+      hideAllForms();
       ['login', 'signup', 'institution'].forEach(t => {
         const btn = document.getElementById(`tab-${t}`);
-        const form = document.getElementById(`${t}-form`);
         if (t === tab) {
           btn.className = 'py-2 px-2 rounded-xl font-bold text-xs transition bg-white text-indigo-700 shadow-sm';
-          form.classList.remove('hidden');
+          document.getElementById(`${t}-form`).classList.remove('hidden');
         } else {
           btn.className = 'py-2 px-2 rounded-xl font-bold text-xs transition text-slate-600 hover:text-slate-900';
-          form.classList.add('hidden');
         }
       });
     }
@@ -359,41 +479,87 @@
       }
     }
 
+    function setGcStudentType(type) {
+      gcStudentType = type;
+      const sBtn = document.getElementById('gc-type-standalone');
+      const iBtn = document.getElementById('gc-type-institutional');
+      const fields = document.getElementById('gc-inst-fields');
+      if (type === 'institutional') {
+        iBtn.className = 'py-2 px-3 rounded-xl border-2 border-teal-600 bg-teal-50 text-teal-800 text-xs font-bold transition';
+        sBtn.className = 'py-2 px-3 rounded-xl border border-slate-200 bg-white text-slate-600 text-xs font-bold hover:bg-slate-50 transition';
+        fields.classList.remove('hidden');
+      } else {
+        sBtn.className = 'py-2 px-3 rounded-xl border-2 border-indigo-600 bg-indigo-50 text-indigo-800 text-xs font-bold transition';
+        iBtn.className = 'py-2 px-3 rounded-xl border border-slate-200 bg-white text-slate-600 text-xs font-bold hover:bg-slate-50 transition';
+        fields.classList.add('hidden');
+      }
+    }
+
     function onCollegeIdInput(val) {
       const cleaned = val.replace(/\D/g, '').slice(0, 6);
       document.getElementById('su-college-id').value = cleaned;
       if (cleaned.length === 6) lookupInstitution();
     }
 
-    async function lookupInstitution() {
-      const code = document.getElementById('su-college-id').value.trim();
-      const verifiedEl = document.getElementById('su-college-verified');
-      const errEl = document.getElementById('err-su-college-id');
-      const deptWrap = document.getElementById('su-dept-wrap');
-      const deptSelect = document.getElementById('su-department');
+    function onGcCollegeIdInput(val) {
+      const cleaned = val.replace(/\D/g, '').slice(0, 6);
+      document.getElementById('gc-college-id').value = cleaned;
+      if (cleaned.length === 6) lookupGcInstitution();
+    }
 
+    async function _lookupCollege(code, inputId, errId, verifiedId, deptWrapId, deptSelId) {
+      const verifiedEl = document.getElementById(verifiedId);
+      const errEl = document.getElementById(errId);
+      const deptWrap = document.getElementById(deptWrapId);
+      const deptSelect = document.getElementById(deptSelId);
       verifiedEl.classList.add('hidden');
       errEl.classList.add('hidden');
       deptWrap.classList.add('hidden');
 
       if (!/^\d{6}$/.test(code)) {
-        showFieldError('su-college-id', 'err-su-college-id', 'College ID must be a 6-digit number.');
+        showFieldError(inputId, errId, 'College ID must be a 6-digit number.');
         return;
       }
-
       try {
         const res = await axios.get(`${API}/auth/institution/${code}/`);
         verifiedEl.textContent = `✓ Verified: ${res.data.name}`;
         verifiedEl.classList.remove('hidden');
-        document.getElementById('su-college-id').classList.remove('pa-input-error');
-
+        document.getElementById(inputId).classList.remove('pa-input-error');
         const depts = res.data.departments || [];
         if (depts.length > 0) {
           deptSelect.innerHTML = depts.map(d => `<option value="${d}">${d}</option>`).join('');
           deptWrap.classList.remove('hidden');
         }
       } catch (err) {
-        showFieldError('su-college-id', 'err-su-college-id', err.response?.data?.error || 'College ID not found.');
+        showFieldError(inputId, errId, err.response?.data?.error || 'College ID not found.');
+      }
+    }
+
+    function lookupInstitution() {
+      _lookupCollege(
+        document.getElementById('su-college-id').value.trim(),
+        'su-college-id', 'err-su-college-id', 'su-college-verified', 'su-dept-wrap', 'su-department'
+      );
+    }
+
+    function lookupGcInstitution() {
+      _lookupCollege(
+        document.getElementById('gc-college-id').value.trim(),
+        'gc-college-id', 'err-gc-college-id', 'gc-college-verified', 'gc-dept-wrap', 'gc-department'
+      );
+    }
+
+    function _finishLoginSession(data) {
+      const { access, refresh, session_key, user } = data;
+      localStorage.setItem('access_token', access);
+      localStorage.setItem('refresh_token', refresh);
+      if (session_key) localStorage.setItem('session_key', session_key);
+      localStorage.setItem('user_info', JSON.stringify(user));
+
+      if (['admin', 'super_admin', 'inst_admin'].includes(user.role)) {
+        window.location.href = '/panel/index.html';
+      } else {
+        window.location.href = '/dashboard/index.html';
       }
     }
 
@@ -413,18 +579,8 @@
 
       try {
         const res = await axios.post(`${API}/auth/login/`, { username, password });
-        const { access, refresh, session_key, user } = res.data;
-        localStorage.setItem('access_token', access);
-        localStorage.setItem('refresh_token', refresh);
-        if (session_key) localStorage.setItem('session_key', session_key);
-        localStorage.setItem('user_info', JSON.stringify(user));
-
-        window.paTrack('login_success', { role: user.role, selected_role: selectedLoginRole });
-        if (['admin', 'super_admin', 'inst_admin'].includes(user.role)) {
-          window.location.href = '/panel/index.html';
-        } else {
-          window.location.href = '/dashboard/index.html';
-        }
+        window.paTrack('login_success', { role: res.data.user.role, selected_role: selectedLoginRole });
+        _finishLoginSession(res.data);
       } catch (err) {
         const msg = err.response?.data?.non_field_errors?.[0] || err.response?.data?.error || 'Invalid username or password.';
         showBannerError(msg);
@@ -466,20 +622,166 @@
         const res = await axios.post(`${API}/auth/signup/`, {
           name, gender, username, email, password, user_type: currentStudentType, college_id, department
         });
-        window.paTrack('student_signup', { user_type: currentStudentType });
-        const q = new URLSearchParams({
-          type: currentStudentType === 'institutional' ? 'institutional_student' : 'standalone_student',
-          name,
-          college_id: res.data.college_id || '',
-          institution: res.data.institution_name || '',
-        });
-        window.location.href = `/thank-you/index.html?${q.toString()}`;
+        pendingOtpEmail = res.data.email || email;
+        hideAllForms();
+        document.getElementById('otp-target-email').textContent = pendingOtpEmail;
+        document.getElementById('otp-form').classList.remove('hidden');
+        startResendTimer();
       } catch (err) {
         showBannerError(err.response?.data?.error || 'Registration failed. Please check your details.');
       } finally {
         btn.disabled = false;
         spinner.classList.add('hidden');
       }
+    }
+
+    async function handleVerifyOTP(e) {
+      e.preventDefault();
+      clearErrors();
+      const otp = document.getElementById('otp-code').value.trim();
+      if (!/^\d{6}$/.test(otp)) {
+        showFieldError('otp-code', 'err-otp-code', 'Enter the 6-digit OTP code.');
+        return;
+      }
+
+      const btn = document.getElementById('otp-btn');
+      const spinner = document.getElementById('otp-spinner');
+      btn.disabled = true;
+      spinner.classList.remove('hidden');
+
+      try {
+        const res = await axios.post(`${API}/auth/verify-otp/`, { email: pendingOtpEmail, otp });
+        window.paTrack('otp_verified', { user_type: res.data.registration_type });
+        const q = new URLSearchParams({
+          type: res.data.registration_type === 'institutional' ? 'institutional_student' : 'standalone_student',
+          name: res.data.name || '',
+          college_id: res.data.college_id || '',
+          institution: res.data.institution_name || '',
+        });
+        window.location.href = `/thank-you/index.html?${q.toString()}`;
+      } catch (err) {
+        showBannerError(err.response?.data?.error || 'Invalid OTP. Please try again.');
+      } finally {
+        btn.disabled = false;
+        spinner.classList.add('hidden');
+      }
+    }
+
+    function startResendTimer() {
+      const btn = document.getElementById('resend-otp-btn');
+      resendCooldown = 60;
+      btn.disabled = true;
+      const timer = setInterval(() => {
+        resendCooldown -= 1;
+        if (resendCooldown <= 0) {
+          clearInterval(timer);
+          btn.disabled = false;
+          btn.textContent = 'Resend OTP';
+        } else {
+          btn.textContent = `Resend OTP (${resendCooldown}s)`;
+        }
+      }, 1000);
+    }
+
+    async function handleResendOTP() {
+      clearErrors();
+      try {
+        await axios.post(`${API}/auth/resend-otp/`, { email: pendingOtpEmail });
+        startResendTimer();
+      } catch (err) {
+        showBannerError(err.response?.data?.error || 'Could not resend OTP.');
+      }
+    }
+
+    async function handleGoogleCredential(response) {
+      clearErrors();
+      try {
+        const res = await axios.post(`${API}/auth/google/`, { id_token: response.credential });
+        if (res.data.needs_profile) {
+          pendingGoogleToken = response.credential;
+          hideAllForms();
+          document.getElementById('gc-email-label').textContent = res.data.email;
+          document.getElementById('google-complete-form').classList.remove('hidden');
+          return;
+        }
+        window.paTrack('google_login_success', { role: res.data.user.role });
+        _finishLoginSession(res.data);
+      } catch (err) {
+        showBannerError(err.response?.data?.error || 'Google Sign-In failed.');
+      }
+    }
+
+    async function handleGoogleComplete(e) {
+      e.preventDefault();
+      clearErrors();
+      const username = document.getElementById('gc-username').value.trim();
+      const gender = document.getElementById('gc-gender').value;
+      const college_id = gcStudentType === 'institutional' ? document.getElementById('gc-college-id').value.trim() : '';
+      const department = gcStudentType === 'institutional' ? (document.getElementById('gc-department').value || '') : '';
+
+      let hasErr = false;
+      if (!username) { showFieldError('gc-username', 'err-gc-username', 'Username is required.'); hasErr = true; }
+      if (!gender) { showFieldError('gc-gender', 'err-gc-gender', 'Select gender.'); hasErr = true; }
+      if (gcStudentType === 'institutional' && !/^\d{6}$/.test(college_id)) {
+        showFieldError('gc-college-id', 'err-gc-college-id', 'Valid 6-digit College ID is required.');
+        hasErr = true;
+      }
+      if (hasErr) return;
+
+      const btn = document.getElementById('gc-btn');
+      const spinner = document.getElementById('gc-spinner');
+      btn.disabled = true;
+      spinner.classList.remove('hidden');
+
+      try {
+        const res = await axios.post(`${API}/auth/google/`, {
+          id_token: pendingGoogleToken,
+          username,
+          gender,
+          user_type: gcStudentType,
+          college_id,
+          department,
+        });
+        window.paTrack('google_signup_complete', { user_type: res.data.registration_type });
+        const q = new URLSearchParams({
+          type: res.data.registration_type === 'institutional' ? 'institutional_student' : 'standalone_student',
+          name: res.data.name || '',
+          college_id: res.data.college_id || '',
+          institution: res.data.institution_name || '',
+        });
+        window.location.href = `/thank-you/index.html?${q.toString()}`;
+      } catch (err) {
+        showBannerError(err.response?.data?.error || 'Could not complete Google registration.');
+      } finally {
+        btn.disabled = false;
+        spinner.classList.add('hidden');
+      }
+    }
+
+    async function initGoogleSignIn() {
+      try {
+        const res = await axios.get(`${API}/auth/google-config/`);
+        if (!res.data.enabled || !res.data.client_id) return;
+        const tryInit = () => {
+          if (!window.google?.accounts?.id) {
+            setTimeout(tryInit, 200);
+            return;
+          }
+          window.google.accounts.id.initialize({
+            client_id: res.data.client_id,
+            callback: handleGoogleCredential,
+          });
+          document.getElementById('google-signin-section').classList.remove('hidden');
+          document.getElementById('google-signup-section').classList.remove('hidden');
+          window.google.accounts.id.renderButton(document.getElementById('google-btn-login'), {
+            theme: 'outline', size: 'large', width: 320, text: 'signin_with'
+          });
+          window.google.accounts.id.renderButton(document.getElementById('google-btn-signup'), {
+            theme: 'outline', size: 'large', width: 320, text: 'signup_with'
+          });
+        };
+        tryInit();
+      } catch (_) {}
     }
 
     async function handleInstitutionRegister(e) {
@@ -526,6 +828,7 @@
     }
 
     selectLoginRole('candidate');
+    initGoogleSignIn();
     if (window.location.hash === '#register-institution') {
       switchTab('institution');
     } else if (window.location.hash === '#signup' || new URLSearchParams(window.location.search).get('mode') === 'signup') {

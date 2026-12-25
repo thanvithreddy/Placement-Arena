@@ -29,7 +29,7 @@ class UserSerializer(serializers.ModelSerializer):
         model = User
         fields = [
             'id', 'username', 'display_name', 'role', 'user_type',
-            'gender', 'email', 'status', 'department',
+            'gender', 'email', 'status', 'is_email_verified', 'department',
             'college_id', 'institution_name', 'total_exams_taken', 'created_at',
         ]
 
@@ -61,6 +61,8 @@ class LoginSerializer(serializers.Serializer):
             raise serializers.ValidationError('Invalid credentials')
 
         if user.status == 'pending':
+            if not user.is_email_verified and user.role == 'candidate':
+                raise serializers.ValidationError('Please verify your email address with the 6-digit OTP first.')
             raise serializers.ValidationError('Your registration request is pending admin confirmation (valid for 24h).')
 
         if user.institution and not user.institution.is_active:

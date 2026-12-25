@@ -170,3 +170,9 @@ SARVAM_API_KEY = os.getenv('SARVAM_API_KEY', '')
 
 # ── Gemini AI API (Translation + English Grammar Correction) ───────────────────
 GEMINI_API_KEY = os.getenv('GEMINI_API_KEY', '')
+
+# ── Google OAuth & Gmail HTTPS API (Sign In with Google + OTP / Approval Emails)
+GOOGLE_CLIENT_ID = os.getenv('GOOGLE_CLIENT_ID', '')
+GOOGLE_CLIENT_SECRET = os.getenv('GOOGLE_CLIENT_SECRET', '')
+GMAIL_REFRESH_TOKEN = os.getenv('GMAIL_REFRESH_TOKEN', '')
+GMAIL_SENDER_EMAIL = os.getenv('GMAIL_SENDER_EMAIL', '')
