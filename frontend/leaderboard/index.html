@@ -3,9 +3,15 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Leaderboard - Placement Arena</title>
+    <title>Leaderboard | Placement Arena</title>
+    <meta name="description" content="View daily, weekly, monthly, and overall placement assessment rankings on Placement Arena.">
+    <meta property="og:title" content="Leaderboard | Placement Arena">
+    <meta property="og:description" content="Real-time campus placement assessment rankings.">
+    <meta property="og:image" content="/assets/og-image.svg">
+    <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <link rel="stylesheet" href="/assets/theme.css">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
         body {
@@ -179,5 +185,7 @@
 
         window.onload = () => loadLeaderboard('daily');
     </script>
+    <div id="pa-site-footer"></div>
+    <script src="/assets/site.js"></script>
 </body>
 </html>

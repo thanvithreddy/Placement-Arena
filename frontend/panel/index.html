@@ -3,12 +3,17 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Placement Arena - Admin Panel</title>
+    <title>Admin &amp; Institutional Panel | Placement Arena</title>
+    <meta name="description" content="Manage institutions, 6-digit College IDs, candidate approvals, exams, coding problems, and proctoring logs on Placement Arena.">
+    <meta property="og:title" content="Admin Panel | Placement Arena">
+    <meta property="og:description" content="Super Admin and Institutional Admin management portal.">
+    <meta property="og:image" content="/assets/og-image.svg">
+    <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/assets/theme.css">
     <style>
-        body { font-family: 'Inter', sans-serif; background-color: #f8fafc; color: #0f172a; display: flex; height: 100vh; overflow: hidden; }
+        body { font-family: 'Inter', sans-serif; background-color: #f8fafc; color: #0f172a; display: flex; min-height: 100vh; }
         .card-white { background-color: #ffffff; border: 1px solid #e2e8f0; box-shadow: 0 4px 20px rgba(0,0,0,0.03); }
         
         .sidebar-link { display: flex; align-items: center; gap: 0.75rem; padding: 0.75rem 1rem; border-radius: 0.75rem; color: #64748b; font-weight: 600; font-size: 0.875rem; transition: all 0.2s; cursor: pointer; }
@@ -34,29 +39,45 @@
 </head>
 <body>
     
+    <!-- Mobile Top Bar -->
+    <div class="md:hidden fixed top-0 left-0 right-0 z-30 bg-white border-b border-slate-200 px-4 py-3 flex items-center justify-between">
+        <div class="flex items-center gap-2">
+            <img src="/assets/favicon.svg" alt="Placement Arena logo" class="w-7 h-7 rounded-lg" />
+            <span class="font-extrabold text-sm text-indigo-700">Admin Panel</span>
+        </div>
+        <button type="button" onclick="document.getElementById('admin-sidebar').classList.toggle('hidden')" class="px-3 py-1.5 rounded-lg border border-slate-200 text-xs font-bold text-slate-700">
+            Menu
+        </button>
+    </div>
+
     <!-- Sidebar -->
-    <aside class="w-64 bg-white border-r border-slate-200 flex flex-col shrink-0 relative z-20 shadow-xs">
+    <aside id="admin-sidebar" class="hidden md:flex w-64 bg-white border-r border-slate-200 flex-col shrink-0 relative z-20 shadow-xs pt-14 md:pt-0">
         <div class="p-6 border-b border-slate-200">
             <h1 class="text-xl font-extrabold tracking-tight text-slate-900 flex items-center gap-2">
-                ⚡ <span class="text-indigo-600">Admin Panel</span>
+                <img src="/assets/favicon.svg" alt="Placement Arena logo" class="w-7 h-7 rounded-lg" />
+                <span class="text-indigo-700" id="panel-role-title">Admin Panel</span>
             </h1>
+            <div id="inst-admin-banner" class="hidden mt-3 p-2.5 rounded-xl bg-teal-50 border border-teal-200 text-xs">
+                <div class="font-bold text-teal-900" id="inst-banner-name">Institution</div>
+                <div class="font-mono text-teal-700 font-bold mt-0.5">College ID: <span id="inst-banner-code">000000</span></div>
+            </div>
         </div>
         
         <nav class="flex-1 p-4 space-y-1 overflow-y-auto">
-            <div class="whitespace-nowrap text-xs font-bold text-slate-400 uppercase tracking-wider mb-2 mt-2 px-2">Core</div>
-            <a class="sidebar-link active" onclick="switchView('dashboard', this)"><span>📊</span> Dashboard</a>
-            <a class="sidebar-link" onclick="switchView('create-exam', this)"><span>✏️</span> Create Exam</a>
+            <div class="super-only whitespace-nowrap text-xs font-bold text-slate-400 uppercase tracking-wider mb-2 mt-2 px-2">Core</div>
+            <a class="sidebar-link active super-only" onclick="switchView('dashboard', this)"><span>📊</span> Dashboard</a>
+            <a class="sidebar-link super-only" onclick="switchView('create-exam', this)"><span>✏️</span> Create Exam</a>
+            <a class="sidebar-link super-only" onclick="switchView('institutions', this)"><span>🏛️</span> Institutions</a>
             
-            <div class="whitespace-nowrap text-xs font-bold text-slate-400 uppercase tracking-wider mb-2 mt-4 px-2">Content</div>
-            <a class="sidebar-link" onclick="switchView('questions', this)"><span>❓</span> Questions Bank</a>
-            <a class="sidebar-link" onclick="switchView('import', this)"><span>📁</span> Import Questions</a>
-            <a class="sidebar-link" onclick="switchView('coding', this)"><span>💻</span> Coding Problems</a>
-            <a class="sidebar-link" id="side-rag-link" onclick="switchView('rag-documents', this)"><span>📄</span> RAG Documents (Delete)</a>
+            <div class="super-only whitespace-nowrap text-xs font-bold text-slate-400 uppercase tracking-wider mb-2 mt-4 px-2">Content</div>
+            <a class="sidebar-link super-only" onclick="switchView('questions', this)"><span>❓</span> Questions Bank</a>
+            <a class="sidebar-link super-only" onclick="switchView('import', this)"><span>📁</span> Import Questions</a>
+            <a class="sidebar-link super-only" onclick="switchView('coding', this)"><span>💻</span> Coding Problems</a>
             
             <div class="whitespace-nowrap text-xs font-bold text-slate-400 uppercase tracking-wider mb-2 mt-4 px-2">Monitoring</div>
-            <a class="sidebar-link" onclick="switchView('submissions', this)"><span>📈</span> Submissions</a>
-            <a class="sidebar-link" onclick="switchView('violations', this)"><span>⚠️</span> Violations Log</a>
-            <a class="sidebar-link" onclick="switchView('users', this)"><span>👥</span> Users</a>
+            <a class="sidebar-link" id="side-submissions-link" onclick="switchView('submissions', this)"><span>📈</span> Submissions</a>
+            <a class="sidebar-link" id="side-violations-link" onclick="switchView('violations', this)"><span>⚠️</span> Violations Log</a>
+            <a class="sidebar-link" id="side-users-link" onclick="switchView('users', this)"><span>👥</span> Students &amp; Users</a>
         </nav>
 
         <div class="p-4 border-t border-slate-200 space-y-2">
@@ -70,7 +91,7 @@
     </aside>
 
     <!-- Main Content -->
-    <main class="flex-1 overflow-y-auto bg-slate-50 relative z-10 p-8">
+    <main class="flex-1 overflow-y-auto bg-slate-50 relative z-10 p-4 sm:p-8 pt-20 md:pt-8">
         
         <!-- Dashboard View -->
         <div id="view-dashboard" class="section-view active space-y-6">
@@ -402,128 +423,32 @@
         </div>
 
     
-        <!-- RAG DOCUMENTS MANAGEMENT TAB SECTION -->
-        <div id="tab-rag-documents" class="admin-tab-content hidden space-y-6">
-            <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+        <!-- INSTITUTIONS MANAGEMENT VIEW (Super Admin) -->
+        <div id="view-institutions" class="section-view space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div>
-                    <h2 class="text-2xl font-black text-slate-900 tracking-tight">RAG Textbook &amp; Document Store</h2>
-                    <p class="text-xs text-slate-500 mt-1">Selectively delete custom uploaded PDFs, textbooks, and vector concept chunks.</p>
+                    <h2 class="text-2xl font-extrabold text-slate-900">Registered Institutions</h2>
+                    <p class="text-slate-500 text-sm">All onboarded colleges, their unique 6-digit College IDs, and student counts.</p>
                 </div>
-                <div class="flex items-center gap-2">
-                    <button onclick="fetchAdminRAGDocs()" class="px-3.5 py-2 bg-indigo-50 text-indigo-700 border border-indigo-200 hover:bg-indigo-100 text-xs font-bold rounded-xl transition flex items-center gap-1.5 shadow-2xs">
-                        <i class="fa-solid fa-rotate"></i> Refresh List
-                    </button>
-                    <button onclick="purgeAllRAGDocs()" class="px-3.5 py-2 bg-rose-50 text-rose-700 border border-rose-200 hover:bg-rose-600 hover:text-white text-xs font-bold rounded-xl transition flex items-center gap-1.5 shadow-2xs">
-                        <i class="fa-solid fa-dumpster"></i> Purge All Documents
-                    </button>
-                </div>
+                <button onclick="loadInstitutions()" class="px-4 py-2 bg-indigo-50 text-indigo-700 border border-indigo-200 hover:bg-indigo-100 text-xs font-bold rounded-xl transition">
+                    Refresh List
+                </button>
             </div>
-
-            <!-- Filter Bar -->
-            <div class="bg-white p-4 rounded-2xl border border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-4 shadow-2xs">
-                <div class="flex items-center gap-3 w-full sm:w-auto">
-                    <div class="relative flex-1 sm:w-72">
-                        <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-3 text-slate-400 text-xs"></i>
-                        <input type="text" id="admin-rag-search" oninput="filterAdminRAGDocs()" placeholder="Search document title or filename..." 
-                               class="w-full pl-9 pr-4 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500 font-semibold">
-                    </div>
-                    <select id="admin-rag-subject" onchange="filterAdminRAGDocs()" class="bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-700 font-semibold px-3 py-2 focus:outline-none">
-                        <option value="ALL">All Subjects</option>
-                        <option value="verbal">Verbal</option>
-                        <option value="aptitude">Aptitude</option>
-                        <option value="java">Java</option>
-                        <option value="reasoning">Reasoning</option>
-                    </select>
-                </div>
-                <div class="whitespace-nowrap text-xs font-extrabold text-slate-600">
-                    <span id="admin-rag-doc-count" class="px-3 py-1 rounded-full bg-indigo-100 text-indigo-800 font-extrabold">0 Documents</span>
-                </div>
-            </div>
-
-            <!-- Documents Table -->
-            <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-2xs">
-                <div class="overflow-x-auto">
-                    <table class="w-full text-left text-xs text-slate-700">
-                        <thead class="bg-slate-100 text-slate-600 uppercase text-[10px] font-extrabold border-b border-slate-200">
-                            <tr>
-                                <th class="py-3.5 px-4">Document Title</th>
-                                <th class="py-3.5 px-4">Subject</th>
-                                <th class="py-3.5 px-4">File Name</th>
-                                <th class="py-3.5 px-4">Vector Chunks</th>
-                                <th class="py-3.5 px-4">Uploaded Date</th>
-                                <th class="py-3.5 px-4 text-right">Actions</th>
-                            </tr>
-                        </thead>
-                        <tbody id="admin-rag-tbody" class="divide-y divide-slate-100">
-                            <tr>
-                                <td colspan="6" class="py-8 text-center text-slate-500 font-bold">
-                                    <i class="fa-solid fa-spinner animate-spin text-lg mb-2 block text-indigo-600"></i> Loading documents...
-                                </td>
-                            </tr>
-                        </tbody>
-                    </table>
-                </div>
-            </div>
-        </div>
-
-
-        <!-- RAG DOCUMENTS MANAGEMENT VIEW -->
-        <div id="view-rag-documents" class="section-view space-y-6">
-            <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-                <div>
-                    <h2 class="text-2xl font-extrabold text-slate-900">RAG Document Store &amp; Selective Deletion</h2>
-                    <p class="text-slate-500 text-sm">Selectively delete custom uploaded PDFs, textbooks, and vector concept chunks.</p>
-                </div>
-                <div class="flex items-center gap-2">
-                    <button onclick="fetchPanelRAGDocs()" class="px-3.5 py-2 bg-indigo-50 text-indigo-700 border border-indigo-200 hover:bg-indigo-100 text-xs font-bold rounded-xl transition shadow-2xs flex items-center gap-1.5">
-                        🔄 Refresh List
-                    </button>
-                    <button onclick="purgeAllPanelRAGDocs()" class="px-3.5 py-2 bg-rose-50 text-rose-700 border border-rose-200 hover:bg-rose-600 hover:text-white text-xs font-bold rounded-xl transition shadow-2xs flex items-center gap-1.5">
-                        🗑️ Purge All Documents
-                    </button>
-                </div>
-            </div>
-
-            <!-- Filter Bar -->
-            <div class="card-white p-4 rounded-2xl flex flex-col sm:flex-row items-center justify-between gap-4">
-                <div class="flex items-center gap-3 w-full sm:w-auto">
-                    <div class="relative flex-1 sm:w-72">
-                        <input type="text" id="panel-rag-search" oninput="filterPanelRAGDocs()" placeholder="Search document title or filename..." 
-                               class="w-full px-4 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-800 focus:outline-none font-semibold">
-                    </div>
-                    <select id="panel-rag-subject" onchange="filterPanelRAGDocs()" class="bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-700 font-semibold px-3 py-2 focus:outline-none">
-                        <option value="ALL">All Subjects</option>
-                        <option value="verbal">Verbal</option>
-                        <option value="aptitude">Aptitude</option>
-                        <option value="java">Java</option>
-                        <option value="reasoning">Reasoning</option>
-                    </select>
-                </div>
-                <div class="whitespace-nowrap text-xs font-extrabold text-slate-600">
-                    <span id="panel-rag-count" class="px-3 py-1 rounded-full bg-indigo-100 text-indigo-800 font-extrabold">0 Documents</span>
-                </div>
-            </div>
-
-            <!-- Documents Table -->
             <div class="card-white rounded-2xl overflow-hidden">
                 <div class="overflow-x-auto">
                     <table class="w-full text-left text-xs text-slate-700">
                         <thead class="bg-slate-100 text-slate-600 uppercase text-[10px] font-extrabold border-b border-slate-200">
                             <tr>
-                                <th class="py-3.5 px-4">Document Title</th>
-                                <th class="py-3.5 px-4">Subject</th>
-                                <th class="py-3.5 px-4">File Name</th>
-                                <th class="py-3.5 px-4">Vector Chunks</th>
-                                <th class="py-3.5 px-4">Uploaded Date</th>
-                                <th class="py-3.5 px-4 text-right">Selective Delete Action</th>
+                                <th class="py-3.5 px-4">Institution Name</th>
+                                <th class="py-3.5 px-4">6-Digit College ID</th>
+                                <th class="py-3.5 px-4">Departments</th>
+                                <th class="py-3.5 px-4">Students / Pending</th>
+                                <th class="py-3.5 px-4">Status</th>
+                                <th class="py-3.5 px-4 text-right">Actions</th>
                             </tr>
                         </thead>
-                        <tbody id="panel-rag-tbody" class="divide-y divide-slate-100">
-                            <tr>
-                                <td colspan="6" class="py-8 text-center text-slate-500 font-bold">
-                                    Loading documents...
-                                </td>
-                            </tr>
+                        <tbody id="institutions-table-body" class="divide-y divide-slate-100">
+                            <tr><td colspan="6" class="py-8 text-center text-slate-400">Loading institutions...</td></tr>
                         </tbody>
                     </table>
                 </div>
@@ -746,7 +671,9 @@
 
     <script>
         const user = JSON.parse(localStorage.getItem('user_info') || '{}');
-        if (user.role !== 'admin' && window.location.pathname.includes('panel')) {
+        const isSuperAdmin = ['admin', 'super_admin'].includes(user.role);
+        const isInstAdmin = user.role === 'inst_admin';
+        if (!isSuperAdmin && !isInstAdmin && window.location.pathname.includes('panel')) {
             alert('Unauthorized access. Redirecting to dashboard.');
             window.location.href = '/dashboard/index.html';
         }
@@ -807,6 +734,7 @@
             if (viewId === 'violations') loadViolations();
             if (viewId === 'submissions') loadSubmissions();
             if (viewId === 'users') loadUsers();
+            if (viewId === 'institutions') loadInstitutions();
         }
 
         function openModal(id) { document.getElementById(id).classList.add('active'); }
@@ -1641,17 +1569,84 @@
             }
         }
 
-        if (user.role === 'admin') {
-            if (document.getElementById('custom-exam-date')) {
-                document.getElementById('custom-exam-date').value = new Date().toISOString().split('T')[0];
+        async function loadInstitutions() {
+            const body = document.getElementById('institutions-table-body');
+            if (!body) return;
+            try {
+                const res = await axios.get(`${API}/admin-panel/institutions/`, getHeaders());
+                const list = res.data || [];
+                if (!list.length) {
+                    body.innerHTML = '<tr><td colspan="6" class="p-6 text-center text-slate-400">No institutions registered yet.</td></tr>';
+                    return;
+                }
+                body.innerHTML = list.map(inst => `
+                    <tr class="hover:bg-slate-50">
+                        <td class="p-3.5 font-bold text-slate-900">${inst.name}</td>
+                        <td class="p-3.5"><span class="font-mono font-extrabold text-teal-800 bg-teal-50 border border-teal-200 px-2.5 py-1 rounded-lg">${inst.college_id}</span></td>
+                        <td class="p-3.5 text-slate-600">${(inst.departments || []).join(', ') || '—'}</td>
+                        <td class="p-3.5 font-bold">${inst.student_count || 0} confirmed / <span class="text-amber-600">${inst.pending_count || 0} pending</span></td>
+                        <td class="p-3.5">
+                            <span class="px-2.5 py-0.5 rounded-full text-xs font-bold ${inst.is_active ? 'bg-emerald-50 text-emerald-700' : 'bg-rose-50 text-rose-700'}">
+                                ${inst.is_active ? 'Active' : 'Inactive'}
+                            </span>
+                        </td>
+                        <td class="p-3.5 text-right space-x-2">
+                            <button onclick="toggleInstitution(${inst.id}, ${!inst.is_active})" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700">
+                                ${inst.is_active ? 'Deactivate' : 'Activate'}
+                            </button>
+                            <button onclick="deleteInstitution(${inst.id}, '${inst.name.replace(/'/g, "\\'")}')" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-rose-50 hover:bg-rose-100 text-rose-600">
+                                Delete
+                            </button>
+                        </td>
+                    </tr>
+                `).join('');
+            } catch (e) {
+                body.innerHTML = '<tr><td colspan="6" class="p-6 text-center text-rose-500">Failed to load institutions.</td></tr>';
             }
-            if (document.getElementById('custom-sections-container')) {
-                addSubjectSectionRow('Arithmetic', 20, 20, 20);
-                addSubjectSectionRow('Verbal', 20, 20, 20);
-                addSubjectSectionRow('Reasoning', 20, 20, 20);
+        }
+
+        async function toggleInstitution(id, active) {
+            try {
+                await axios.patch(`${API}/admin-panel/institutions/${id}/`, { is_active: active }, getHeaders());
+                showToast(`Institution ${active ? 'activated' : 'deactivated'}`, 'success');
+                loadInstitutions();
+            } catch (e) {
+                showToast(e.response?.data?.error || 'Failed to update institution', 'error');
             }
-            loadDashboardStats();
+        }
+
+        async function deleteInstitution(id, name) {
+            if (!confirm(`Delete institution "${name}"? Students will remain as standalone/unlinked accounts.`)) return;
+            try {
+                await axios.delete(`${API}/admin-panel/institutions/${id}/`, getHeaders());
+                showToast('Institution deleted', 'success');
+                loadInstitutions();
+            } catch (e) {
+                showToast(e.response?.data?.error || 'Failed to delete institution', 'error');
+            }
+        }
+
+        if (isSuperAdmin || isInstAdmin) {
+            if (isInstAdmin) {
+                document.getElementById('panel-role-title').textContent = 'College Admin';
+                document.getElementById('inst-admin-banner').classList.remove('hidden');
+                document.getElementById('inst-banner-name').textContent = user.institution_name || 'Your Institution';
+                document.getElementById('inst-banner-code').textContent = user.college_id || '------';
+                document.querySelectorAll('.super-only').forEach(el => el.classList.add('hidden'));
+                switchView('users', document.getElementById('side-users-link'));
+            } else {
+                if (document.getElementById('custom-exam-date')) {
+                    document.getElementById('custom-exam-date').value = new Date().toISOString().split('T')[0];
+                }
+                if (document.getElementById('custom-sections-container')) {
+                    addSubjectSectionRow('Arithmetic', 20, 20, 20);
+                    addSubjectSectionRow('Verbal', 20, 20, 20);
+                    addSubjectSectionRow('Reasoning', 20, 20, 20);
+                }
+                loadDashboardStats();
+            }
         }
     </script>
+    <script src="/assets/site.js"></script>
 </body>
 </html>

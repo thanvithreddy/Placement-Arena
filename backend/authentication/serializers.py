@@ -1,14 +1,44 @@
-from rest_framework import serializers
-from .models import User
+import uuid
 from django.contrib.auth import authenticate
+from rest_framework import serializers
 from rest_framework_simplejwt.tokens import RefreshToken
+from .models import Institution, User
+
+
+class InstitutionSerializer(serializers.ModelSerializer):
+    student_count = serializers.SerializerMethodField()
+    pending_count = serializers.SerializerMethodField()
+
+    class Meta:
+        model = Institution
+        fields = ['id', 'name', 'college_id', 'departments', 'is_active', 'created_at', 'student_count', 'pending_count']
+
+    def get_student_count(self, obj):
+        return obj.users.filter(role='candidate', status='confirmed').count()
+
+    def get_pending_count(self, obj):
+        return obj.users.filter(role='candidate', status='pending').count()
+
 
 class UserSerializer(serializers.ModelSerializer):
     created_at = serializers.DateTimeField(read_only=True)
-    
+    college_id = serializers.SerializerMethodField()
+    institution_name = serializers.SerializerMethodField()
+
     class Meta:
         model = User
-        fields = ['id', 'username', 'display_name', 'role', 'email', 'status', 'total_exams_taken', 'created_at']
+        fields = [
+            'id', 'username', 'display_name', 'role', 'user_type',
+            'gender', 'email', 'status', 'department',
+            'college_id', 'institution_name', 'total_exams_taken', 'created_at',
+        ]
+
+    def get_college_id(self, obj):
+        return obj.institution.college_id if obj.institution else None
+
+    def get_institution_name(self, obj):
+        return obj.institution.name if obj.institution else None
+
 
 class LoginSerializer(serializers.Serializer):
     username = serializers.CharField()
@@ -18,23 +48,30 @@ class LoginSerializer(serializers.Serializer):
         username = data.get('username')
         password = data.get('password')
 
-        if username and password:
-            user = authenticate(request=self.context.get('request'), username=username, password=password)
-            if not user:
-                raise serializers.ValidationError('Invalid credentials')
-        else:
+        if not (username and password):
             raise serializers.ValidationError('Must include "username" and "password".')
+
+        # Enforce case-sensitive username match
+        user_obj = User.objects.filter(username=username).first()
+        if not user_obj:
+            raise serializers.ValidationError('Invalid credentials')
+
+        user = authenticate(request=self.context.get('request'), username=username, password=password)
+        if not user:
+            raise serializers.ValidationError('Invalid credentials')
 
         if user.status == 'pending':
             raise serializers.ValidationError('Your registration request is pending admin confirmation (valid for 24h).')
-        
-        import uuid
+
+        if user.institution and not user.institution.is_active:
+            raise serializers.ValidationError('Your institution account is currently inactive. Contact support.')
+
         session_key = uuid.uuid4().hex
         user.session_key = session_key
         user.save(update_fields=['session_key'])
 
         refresh = RefreshToken.for_user(user)
-        
+
         return {
             'refresh': str(refresh),
             'access': str(refresh.access_token),

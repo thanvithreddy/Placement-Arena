@@ -68,6 +68,11 @@ class StartExamView(APIView):
         else:
             attempt.ip_address = client_ip
             if force_reset:
+                if (attempt.status == 'completed' or attempt.violations_count > 0) and not request.user.is_any_admin():
+                    return Response(
+                        {'error': 'Completed or flagged exam attempts cannot be reset.'},
+                        status=status.HTTP_403_FORBIDDEN
+                    )
                 attempt.section_attempts.all().delete()
                 attempt.status = 'in_progress'
                 attempt.started_at = timezone.now()
@@ -146,6 +151,85 @@ class StartSectionView(APIView):
         return Response(data)
 
 
+def finalize_exam_attempt(exam_attempt, is_auto_submitted=False):
+    """
+    Finalize an ExamAttempt: complete any unfinished sections, compute MCQ scores,
+    sum total_score, update total_exams_taken, DailyStreak, leaderboard, and UserAnalytics.
+    Safe to call from both SubmitSectionView and 5-strike auto-submit in LogViolationView.
+    """
+    if exam_attempt.status == 'completed':
+        return
+
+    now = timezone.now()
+    all_sections = exam_attempt.section_attempts.all()
+
+    for sa in all_sections:
+        if sa.status != 'completed':
+            sa.status = 'completed'
+            sa.submitted_at = now
+            if is_auto_submitted:
+                sa.is_auto_submitted = True
+            if sa.section.section_type != 'coding':
+                sa.score = sum(a.marks_awarded for a in sa.answers.all() if a.is_correct)
+            sa.save()
+
+    exam_attempt.status = 'completed'
+    exam_attempt.submitted_at = now
+    exam_attempt.total_score = sum(s.score for s in all_sections)
+    exam_attempt.save()
+
+    # Update total_exams_taken counter
+    from django.db.models import F
+    exam_attempt.user.total_exams_taken = F('total_exams_taken') + 1
+    exam_attempt.user.save(update_fields=['total_exams_taken'])
+    exam_attempt.user.refresh_from_db()
+
+    # Daily Streak
+    from authentication.models import DailyStreak
+    today = date.today()
+    streak_obj, _ = DailyStreak.objects.get_or_create(user=exam_attempt.user)
+    if streak_obj.last_exam_date == today:
+        pass
+    elif streak_obj.last_exam_date and (today - streak_obj.last_exam_date).days == 1:
+        streak_obj.current_streak += 1
+        streak_obj.longest_streak = max(streak_obj.longest_streak, streak_obj.current_streak)
+    else:
+        streak_obj.current_streak = 1
+        streak_obj.longest_streak = max(streak_obj.longest_streak, 1)
+    streak_obj.last_exam_date = today
+    streak_obj.save()
+
+    from leaderboard.views import update_leaderboard
+    update_leaderboard(exam_attempt.exam)
+
+    from analytics.models import UserAnalytics
+    totals = {'arithmetic': [0, 0], 'verbal': [0, 0], 'reasoning': [0, 0]}
+    for sa in all_sections:
+        cat = sa.section.section_type.lower()
+        if cat not in totals:
+            totals[cat] = [0, 0]
+        answers = sa.answers.all()
+        totals[cat][1] += answers.count()
+        totals[cat][0] += answers.filter(is_correct=True).count()
+
+    def acc(correct, total):
+        return round((correct / total * 100), 1) if total > 0 else 0.0
+
+    weak = [k for k, v in totals.items() if v[1] > 0 and (v[0] / v[1]) < 0.6]
+
+    UserAnalytics.objects.update_or_create(
+        exam_attempt=exam_attempt,
+        defaults={
+            'user': exam_attempt.user,
+            'arithmetic_accuracy': acc(*totals.get('arithmetic', [0, 0])),
+            'verbal_accuracy': acc(*totals.get('verbal', [0, 0])),
+            'reasoning_accuracy': acc(*totals.get('reasoning', [0, 0])),
+            'coding_accuracy': 0.0,
+            'weak_areas': weak
+        }
+    )
+
+
 class SubmitSectionView(APIView):
     permission_classes = [IsAuthenticated]
     
@@ -161,84 +245,15 @@ class SubmitSectionView(APIView):
         section_attempt.status = 'completed'
         section_attempt.submitted_at = timezone.now()
         
-        # Calculate score (for MCQ sections)
-        score = 0
         if section_attempt.section.section_type != 'coding':
-            for answer in section_attempt.answers.all():
-                if answer.is_correct:
-                    score += answer.marks_awarded
-        
-        # For coding, score is updated by coding submissions
-        if section_attempt.section.section_type != 'coding':
-            section_attempt.score = score
+            section_attempt.score = sum(a.marks_awarded for a in section_attempt.answers.all() if a.is_correct)
             
         section_attempt.save()
         
-        # Check if all sections are completed
         exam_attempt = section_attempt.exam_attempt
         all_sections = exam_attempt.section_attempts.all()
         if all(s.status == 'completed' for s in all_sections):
-            exam_attempt.status = 'completed'
-            exam_attempt.submitted_at = timezone.now()
-            exam_attempt.total_score = sum(s.score for s in all_sections)
-            exam_attempt.save()
-
-            # Update total_exams_taken counter
-            from django.db.models import F
-            exam_attempt.user.total_exams_taken = F('total_exams_taken') + 1
-            exam_attempt.user.save(update_fields=['total_exams_taken'])
-            exam_attempt.user.refresh_from_db()
-
-            # ── Daily Streak ──────────────────────────────────────────────
-            from authentication.models import DailyStreak
-            today = date.today()
-            streak_obj, _ = DailyStreak.objects.get_or_create(user=exam_attempt.user)
-            if streak_obj.last_exam_date == today:
-                pass  # already counted today
-            elif streak_obj.last_exam_date and (today - streak_obj.last_exam_date).days == 1:
-                streak_obj.current_streak += 1
-                streak_obj.longest_streak = max(streak_obj.longest_streak, streak_obj.current_streak)
-            else:
-                streak_obj.current_streak = 1
-                streak_obj.longest_streak = max(streak_obj.longest_streak, 1)
-            streak_obj.last_exam_date = today
-            streak_obj.save()
-            # ─────────────────────────────────────────────────────────────
-
-            from leaderboard.views import update_leaderboard
-            update_leaderboard(exam_attempt.exam)
-            
-            def compute_analytics(exam_attempt):
-                from analytics.models import UserAnalytics
-                from questions.models import Answer
-                
-                totals = {'arithmetic': [0,0], 'verbal': [0,0], 'reasoning': [0,0]}
-                
-                for sa in exam_attempt.section_attempts.all():
-                    cat = sa.section.section_type.lower()
-                    if cat not in totals:
-                        totals[cat] = [0, 0]
-                    answers = sa.answers.all()
-                    totals[cat][1] += answers.count()
-                    totals[cat][0] += answers.filter(is_correct=True).count()
-                
-                def acc(correct, total):
-                    return round((correct / total * 100), 1) if total > 0 else 0.0
-                
-                weak = [k for k, v in totals.items() if v[1] > 0 and (v[0]/v[1]) < 0.6]
-                
-                UserAnalytics.objects.update_or_create(
-                    exam_attempt=exam_attempt,
-                    defaults={
-                        'user': exam_attempt.user,
-                        'arithmetic_accuracy': acc(*totals.get('arithmetic', [0,0])),
-                        'verbal_accuracy': acc(*totals.get('verbal', [0,0])),
-                        'reasoning_accuracy': acc(*totals.get('reasoning', [0,0])),
-                        'coding_accuracy': 0.0,  # updated separately on coding submit
-                        'weak_areas': weak
-                    }
-                )
-            compute_analytics(exam_attempt)
+            finalize_exam_attempt(exam_attempt, is_auto_submitted=False)
             
         return Response(SectionAttemptSerializer(section_attempt).data)
 
@@ -561,10 +576,15 @@ class AdminAttemptListView(APIView):
     permission_classes = [IsAuthenticated]
 
     def get(self, request):
-        if not request.user.is_admin_user():
+        if not request.user.is_any_admin():
             return Response({'error': 'Forbidden'}, status=status.HTTP_403_FORBIDDEN)
 
-        attempts = ExamAttempt.objects.all().order_by('-started_at')
+        if request.user.is_super_admin():
+            attempts = ExamAttempt.objects.select_related('user', 'user__institution', 'exam').all().order_by('-started_at')
+        else:
+            attempts = ExamAttempt.objects.select_related('user', 'user__institution', 'exam').filter(
+                user__institution=request.user.institution
+            ).order_by('-started_at')
         result = []
         for att in attempts:
             sections_summary = []
@@ -582,6 +602,9 @@ class AdminAttemptListView(APIView):
                 'user_id': att.user.id,
                 'username': att.user.username,
                 'display_name': att.user.display_name or att.user.username,
+                'college_id': att.user.institution.college_id if att.user.institution else None,
+                'institution_name': att.user.institution.name if att.user.institution else 'Standalone',
+                'department': att.user.department or '',
                 'exam_id': att.exam.id,
                 'exam_title': att.exam.title,
                 'status': att.status,
@@ -625,10 +648,12 @@ class AdminAttemptDetailView(APIView):
     permission_classes = [IsAuthenticated]
 
     def delete(self, request, id):
-        if not request.user.is_admin_user():
+        if not request.user.is_any_admin():
             return Response({'error': 'Forbidden'}, status=status.HTTP_403_FORBIDDEN)
         try:
-            attempt = ExamAttempt.objects.get(id=id)
+            attempt = ExamAttempt.objects.select_related('user').get(id=id)
+            if request.user.is_inst_admin() and attempt.user.institution_id != request.user.institution_id:
+                return Response({'error': 'You can only manage attempts from your own institution.'}, status=status.HTTP_403_FORBIDDEN)
             attempt.delete()
             return Response({'message': 'Attempt deleted successfully'}, status=status.HTTP_200_OK)
         except ExamAttempt.DoesNotExist:

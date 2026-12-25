@@ -5,8 +5,8 @@ services:
   - type: web
     name: placement-arena
     env: python
-    buildCommand: "pip install -r backend/requirements.txt"
-    startCommand: "cd backend && python manage.py migrate && python manage.py create_initial_data && gunicorn placement_arena.wsgi:application"
+    buildCommand: "pip install -r backend/requirements.txt && cd backend && python manage.py collectstatic --noinput"
+    startCommand: "cd backend && python manage.py migrate && python manage.py create_initial_data && python manage.py create_daily_exam && gunicorn placement_arena.wsgi:application"
     envVars:
       - key: DATABASE_URL
         fromDatabase:

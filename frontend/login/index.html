@@ -1,279 +1,500 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Placement Arena - Authentication</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <style>
-        body {
-            font-family: 'Inter', sans-serif;
-            background-color: #f8fafc;
-            color: #0f172a;
-        }
-        .card-light {
-            background: #ffffff;
-            border: 1px solid #e2e8f0;
-            box-shadow: 0 20px 50px rgba(79, 70, 229, 0.07);
-        }
-        .gradient-text {
-            background: linear-gradient(135deg, #4f46e5, #7c3aed);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-        .btn-primary {
-            background: linear-gradient(135deg, #4f46e5, #7c3aed);
-            transition: all 0.25s ease;
-        }
-        .btn-primary:hover {
-            transform: translateY(-1px);
-            box-shadow: 0 10px 20px -3px rgba(79, 70, 229, 0.3);
-        }
-        .spinner {
-            border: 3px solid rgba(255,255,255,0.4);
-            border-radius: 50%;
-            border-top: 3px solid #fff;
-            width: 20px;
-            height: 20px;
-            animation: spin 0.8s linear infinite;
-        }
-        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign In &amp; Register | Placement Arena</title>
+  <meta name="description" content="Sign in to Placement Arena, register as a standalone or institutional student with a 6-digit College ID, or onboard your institution." />
+  <meta property="og:title" content="Sign In &amp; Register | Placement Arena" />
+  <meta property="og:description" content="Campus &amp; career assessment portal for institutions and independent learners." />
+  <meta property="og:image" content="/assets/og-image.svg" />
+  <meta property="og:type" content="website" />
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+  <link rel="stylesheet" href="/assets/theme.css" />
 </head>
-<body class="min-h-screen bg-slate-50 flex items-center justify-center p-4">
-
-    <!-- Subtle Background Ambient Light Blobs -->
-    <div class="fixed top-0 left-0 w-full h-full overflow-hidden -z-10 pointer-events-none">
-        <div class="absolute top-[-10%] left-[-10%] w-[500px] h-[500px] bg-indigo-100/60 rounded-full blur-[120px]"></div>
-        <div class="absolute bottom-[-10%] right-[-10%] w-[500px] h-[500px] bg-purple-100/60 rounded-full blur-[120px]"></div>
+<body class="min-h-screen flex flex-col justify-between">
+  <!-- Header -->
+  <header class="bg-white/95 backdrop-blur border-b border-slate-200 sticky top-0 z-30 px-4 sm:px-6 py-3.5">
+    <div class="max-w-7xl mx-auto flex items-center justify-between gap-4">
+      <a href="/dashboard/index.html" class="flex items-center gap-2.5">
+        <img src="/assets/favicon.svg" alt="Placement Arena logo" class="w-9 h-9 rounded-xl" />
+        <div>
+          <span class="font-display font-extrabold text-base sm:text-lg text-slate-900 block leading-tight">Placement Arena</span>
+          <span class="text-[11px] text-slate-500 font-medium hidden sm:block">Assessment &amp; Interview Readiness</span>
+        </div>
+      </a>
+      <div class="flex items-center gap-2">
+        <a href="/dashboard/index.html" class="text-xs font-semibold text-slate-600 hover:text-indigo-700 px-3 py-2 rounded-xl hover:bg-slate-100">Dashboard</a>
+        <a href="/leaderboard/index.html" class="text-xs font-semibold text-slate-600 hover:text-indigo-700 px-3 py-2 rounded-xl hover:bg-slate-100 hidden sm:inline-block">Leaderboard</a>
+      </div>
     </div>
+  </header>
 
-    <div class="card-light w-full max-w-md rounded-3xl p-8 md:p-10 relative z-10">
-        <div class="text-center mb-6">
-            <a href="/dashboard/index.html" class="inline-flex items-center justify-center w-14 h-14 bg-indigo-50 text-indigo-600 rounded-2xl mb-4 font-extrabold text-2xl shadow-sm border border-indigo-100 transition hover:scale-105">
-                ⚡
-            </a>
-            <h1 class="text-3xl font-extrabold tracking-tight mb-2 text-slate-900">
-                Placement <span class="gradient-text">Arena</span>
-            </h1>
-            <p class="text-slate-500 text-sm font-medium">Daily Placement Mock Assessment Platform</p>
+  <!-- Main Auth Shell -->
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-12 w-full grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+    <!-- Left Value Prop (Above the fold CTA & Context) -->
+    <section class="lg:col-span-5 space-y-6 lg:pt-4">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-50 border border-indigo-100 text-indigo-700 text-xs font-bold uppercase tracking-wider">
+        Institutional &amp; Standalone Access
+      </div>
+      <h1 class="text-3xl sm:text-4xl font-extrabold text-slate-900 leading-tight">
+        Practice like it&apos;s placement day.
+      </h1>
+      <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
+        Proctored aptitude &amp; reasoning tests, multi-language coding IDE, and AI-powered speaking &amp; grammar coaching—built for colleges and solo learners.
+      </p>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-3 pt-1">
+        <div class="pa-card p-4 flex items-start gap-3">
+          <div class="w-9 h-9 rounded-xl bg-indigo-50 text-indigo-700 flex items-center justify-center font-bold shrink-0">01</div>
+          <div>
+            <h2 class="text-sm font-bold text-slate-900">For Institutions</h2>
+            <p class="text-xs text-slate-500 mt-0.5">Register your college, get a unique 6-digit College ID, and manage your students &amp; proctoring logs.</p>
+          </div>
+        </div>
+        <div class="pa-card p-4 flex items-start gap-3">
+          <div class="w-9 h-9 rounded-xl bg-teal-50 text-teal-700 flex items-center justify-center font-bold shrink-0">02</div>
+          <div>
+            <h2 class="text-sm font-bold text-slate-900">For Students</h2>
+            <p class="text-xs text-slate-500 mt-0.5">Join with your college&apos;s 6-digit ID or register as a standalone learner.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="hidden sm:flex items-center gap-3 pt-2">
+        <button type="button" onclick="switchTab('signup')" class="pa-btn-primary px-5 py-2.5 text-xs">
+          Create Student Account
+        </button>
+        <button type="button" onclick="switchTab('institution')" class="px-5 py-2.5 text-xs font-bold text-teal-800 bg-teal-50 border border-teal-200 hover:bg-teal-100 rounded-xl transition">
+          Register Institution
+        </button>
+      </div>
+    </section>
+
+    <!-- Right Auth Card -->
+    <section class="lg:col-span-7 pa-card p-5 sm:p-8 w-full">
+      <!-- Mode Tabs -->
+      <div class="grid grid-cols-3 gap-1.5 bg-slate-100 p-1.5 rounded-2xl mb-6" role="tablist">
+        <button type="button" id="tab-login" onclick="switchTab('login')" role="tab"
+          class="py-2.5 px-2 rounded-xl font-bold text-xs transition bg-white text-indigo-700 shadow-sm">
+          Sign In
+        </button>
+        <button type="button" id="tab-signup" onclick="switchTab('signup')" role="tab"
+          class="py-2.5 px-2 rounded-xl font-bold text-xs transition text-slate-600 hover:text-slate-900">
+          Student Sign Up
+        </button>
+        <button type="button" id="tab-institution" onclick="switchTab('institution')" role="tab"
+          class="py-2.5 px-2 rounded-xl font-bold text-xs transition text-slate-600 hover:text-slate-900">
+          Register College
+        </button>
+      </div>
+
+      <!-- Shared Alert Banner -->
+      <div id="form-error-banner" class="hidden mb-5 p-3.5 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs font-semibold" role="alert"></div>
+
+      <!-- 1. SIGN IN FORM -->
+      <form id="login-form" onsubmit="handleLogin(event)" class="space-y-4" novalidate>
+        <div>
+          <label for="login-username" class="block text-xs font-bold text-slate-700 mb-1.5">
+            Username <span class="text-slate-400 font-medium">(case-sensitive)</span>
+          </label>
+          <input id="login-username" type="text" required autocomplete="username" placeholder="Enter your username" class="pa-input" />
+          <p id="err-login-username" class="pa-field-error hidden"></p>
         </div>
 
-        <!-- Auth Tabs Toggle -->
-        <div class="flex bg-slate-100 p-1.5 rounded-2xl mb-6">
-            <button id="tab-login" onclick="switchAuthTab('login')" class="flex-1 py-2.5 rounded-xl font-bold text-xs transition bg-white text-indigo-600 shadow-sm">
-                Sign In
-            </button>
-            <button id="tab-signup" onclick="switchAuthTab('signup')" class="flex-1 py-2.5 rounded-xl font-bold text-xs transition text-slate-600 hover:text-slate-900">
-                Request Account (Sign Up)
-            </button>
+        <div>
+          <label for="login-password" class="block text-xs font-bold text-slate-700 mb-1.5">Password</label>
+          <input id="login-password" type="password" required autocomplete="current-password" placeholder="Enter your password" class="pa-input" />
+          <p id="err-login-password" class="pa-field-error hidden"></p>
         </div>
 
-        <!-- Feedback Messages -->
-        <div id="error-msg" class="hidden bg-rose-50 border border-rose-200 text-rose-600 p-3.5 rounded-xl text-sm mb-6 text-center font-medium"></div>
-        <div id="success-msg" class="hidden bg-emerald-50 border border-emerald-200 text-emerald-700 p-3.5 rounded-xl text-sm mb-6 text-center font-medium"></div>
+        <button type="submit" id="login-btn" class="pa-btn-primary w-full py-3.5 text-sm flex items-center justify-center gap-2">
+          <span id="login-btn-text">Sign In</span>
+          <span id="login-spinner" class="hidden w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin"></span>
+        </button>
+      </form>
 
-        <!-- Login Form -->
-        <form id="login-form" class="space-y-5" onsubmit="handleLogin(event)">
-            <div>
-                <label for="username" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Username</label>
-                <input type="text" id="username" required
-                    class="w-full bg-slate-50/70 border border-slate-200 rounded-xl px-4 py-3 text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white transition-all text-sm font-medium"
-                    placeholder="Enter your username">
-            </div>
-
-            <div>
-                <label for="password" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Password</label>
-                <div class="relative">
-                    <input type="password" id="password" required
-                        class="w-full bg-slate-50/70 border border-slate-200 rounded-xl px-4 py-3 text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white transition-all text-sm font-medium"
-                        placeholder="••••••••">
-                    <button type="button" onclick="togglePassword('password')" class="absolute right-3.5 top-3.5 text-slate-400 hover:text-slate-600 transition-colors">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
-                    </button>
-                </div>
-            </div>
-
-            <button type="submit" id="login-btn" class="w-full btn-primary text-white font-bold py-3.5 rounded-xl flex items-center justify-center gap-2 mt-4 text-sm shadow-md">
-                <span>Sign In</span>
-                <div id="loading-spinner" class="spinner hidden"></div>
+      <!-- 2. STUDENT SIGN UP FORM -->
+      <form id="signup-form" onsubmit="handleStudentSignup(event)" class="space-y-4 hidden" novalidate>
+        <!-- Account Type Toggle -->
+        <div>
+          <span class="block text-xs font-bold text-slate-700 mb-2">Registration Type</span>
+          <div class="grid grid-cols-2 gap-2">
+            <button type="button" id="type-standalone" onclick="setStudentType('standalone')"
+              class="py-2.5 px-3 rounded-xl border-2 border-indigo-600 bg-indigo-50 text-indigo-800 text-xs font-bold transition">
+              Standalone Learner
             </button>
-        </form>
-
-        <!-- Sign Up Form -->
-        <form id="signup-form" class="space-y-4 hidden" onsubmit="handleSignUp(event)">
-            <div>
-                <label for="su-username" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Username *</label>
-                <input type="text" id="su-username" required
-                    class="w-full bg-slate-50/70 border border-slate-200 rounded-xl px-4 py-2.5 text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white transition-all text-sm font-medium"
-                    placeholder="Choose a username">
-            </div>
-
-            <div>
-                <label for="su-display-name" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Full Name</label>
-                <input type="text" id="su-display-name"
-                    class="w-full bg-slate-50/70 border border-slate-200 rounded-xl px-4 py-2.5 text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white transition-all text-sm font-medium"
-                    placeholder="Your full name (optional)">
-            </div>
-
-            <div>
-                <label for="su-email" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Email Address</label>
-                <input type="email" id="su-email"
-                    class="w-full bg-slate-50/70 border border-slate-200 rounded-xl px-4 py-2.5 text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white transition-all text-sm font-medium"
-                    placeholder="user@example.com (optional)">
-            </div>
-
-            <div>
-                <label for="su-password" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Password *</label>
-                <div class="relative">
-                    <input type="password" id="su-password" required
-                        class="w-full bg-slate-50/70 border border-slate-200 rounded-xl px-4 py-2.5 text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white transition-all text-sm font-medium"
-                        placeholder="Choose a strong password">
-                    <button type="button" onclick="togglePassword('su-password')" class="absolute right-3.5 top-3 text-slate-400 hover:text-slate-600 transition-colors">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
-                    </button>
-                </div>
-            </div>
-
-            <div class="p-3 bg-amber-50 border border-amber-200 rounded-xl text-xs text-amber-800 leading-relaxed font-medium">
-                ⏱️ <strong>Admin Approval Required:</strong> Your sign-up request will be submitted to the Admin Panel for confirmation. Requests expire automatically after <strong>24 hours</strong> if not approved.
-            </div>
-
-            <button type="submit" id="signup-btn" class="w-full btn-primary text-white font-bold py-3.5 rounded-xl flex items-center justify-center gap-2 mt-4 text-sm shadow-md">
-                <span>Submit Registration Request</span>
-                <div id="su-spinner" class="spinner hidden"></div>
+            <button type="button" id="type-institutional" onclick="setStudentType('institutional')"
+              class="py-2.5 px-3 rounded-xl border border-slate-200 bg-white text-slate-600 text-xs font-bold hover:bg-slate-50 transition">
+              Institutional Student
             </button>
-        </form>
-
-        <div class="mt-6 text-center">
-            <a href="/dashboard/index.html" class="text-xs text-slate-500 hover:text-indigo-600 font-semibold transition">
-                ← Back to Dashboard Landing Page
-            </a>
+          </div>
         </div>
-    </div>
 
-    <script>
-        const API = window.location.origin + '/api';
+        <!-- Institutional Fields (6-digit College ID + Department) -->
+        <div id="institutional-fields" class="hidden bg-teal-50/70 border border-teal-200 rounded-2xl p-4 space-y-3">
+          <div>
+            <label for="su-college-id" class="block text-xs font-bold text-teal-900 mb-1.5">
+              6-Digit College ID <span class="text-red-600">*</span>
+            </label>
+            <div class="flex gap-2">
+              <input id="su-college-id" type="text" inputmode="numeric" maxlength="6" placeholder="e.g. 482910"
+                oninput="onCollegeIdInput(this.value)" class="pa-input font-mono tracking-widest" />
+              <button type="button" onclick="lookupInstitution()" class="px-4 py-2 bg-teal-700 hover:bg-teal-800 text-white text-xs font-bold rounded-xl shrink-0">
+                Verify
+              </button>
+            </div>
+            <p id="err-su-college-id" class="pa-field-error hidden"></p>
+            <p id="su-college-verified" class="hidden text-xs font-bold text-teal-800 mt-1.5"></p>
+          </div>
 
-        function togglePassword(inputId) {
-            const pwd = document.getElementById(inputId);
-            if (pwd) {
-                const type = pwd.getAttribute('type') === 'password' ? 'text' : 'password';
-                pwd.setAttribute('type', type);
-            }
+          <div id="su-dept-wrap" class="hidden">
+            <label for="su-department" class="block text-xs font-bold text-teal-900 mb-1.5">Department</label>
+            <select id="su-department" class="pa-input"></select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="su-name" class="block text-xs font-bold text-slate-700 mb-1.5">Full Name <span class="text-red-600">*</span></label>
+            <input id="su-name" type="text" required placeholder="e.g. Aarav Sharma" class="pa-input" />
+            <p id="err-su-name" class="pa-field-error hidden"></p>
+          </div>
+          <div>
+            <label for="su-gender" class="block text-xs font-bold text-slate-700 mb-1.5">Gender <span class="text-red-600">*</span></label>
+            <select id="su-gender" required class="pa-input">
+              <option value="">Select gender</option>
+              <option value="male">Male</option>
+              <option value="female">Female</option>
+              <option value="other">Other</option>
+              <option value="prefer_not_to_say">Prefer not to say</option>
+            </select>
+            <p id="err-su-gender" class="pa-field-error hidden"></p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="su-username" class="block text-xs font-bold text-slate-700 mb-1.5">
+              Username <span class="text-slate-400 font-medium">(case-sensitive)</span> <span class="text-red-600">*</span>
+            </label>
+            <input id="su-username" type="text" required autocomplete="username" placeholder="e.g. Aarav_2026" class="pa-input" />
+            <p id="err-su-username" class="pa-field-error hidden"></p>
+          </div>
+          <div>
+            <label for="su-email" class="block text-xs font-bold text-slate-700 mb-1.5">Email (Unique) <span class="text-red-600">*</span></label>
+            <input id="su-email" type="email" required autocomplete="email" placeholder="aarav@college.edu" class="pa-input" />
+            <p id="err-su-email" class="pa-field-error hidden"></p>
+          </div>
+        </div>
+
+        <div>
+          <label for="su-password" class="block text-xs font-bold text-slate-700 mb-1.5">Password (min 6 chars) <span class="text-red-600">*</span></label>
+          <input id="su-password" type="password" required minlength="6" autocomplete="new-password" placeholder="Create a strong password" class="pa-input" />
+          <p id="err-su-password" class="pa-field-error hidden"></p>
+        </div>
+
+        <button type="submit" id="signup-btn" class="pa-btn-primary w-full py-3.5 text-sm flex items-center justify-center gap-2">
+          <span id="signup-btn-text">Submit Registration</span>
+          <span id="signup-spinner" class="hidden w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin"></span>
+        </button>
+      </form>
+
+      <!-- 3. REGISTER INSTITUTION FORM -->
+      <form id="institution-form" onsubmit="handleInstitutionRegister(event)" class="space-y-4 hidden" novalidate>
+        <div class="bg-indigo-50/70 border border-indigo-100 rounded-xl p-3 text-xs text-indigo-800 font-medium">
+          Registering an institution automatically generates a <strong>unique 6-digit College ID</strong> and activates your Institutional Admin account.
+        </div>
+
+        <div>
+          <label for="inst-name" class="block text-xs font-bold text-slate-700 mb-1.5">Institution / College Name <span class="text-red-600">*</span></label>
+          <input id="inst-name" type="text" required placeholder="e.g. Vasavi College of Engineering" class="pa-input" />
+          <p id="err-inst-name" class="pa-field-error hidden"></p>
+        </div>
+
+        <div>
+          <label for="inst-depts" class="block text-xs font-bold text-slate-700 mb-1.5">
+            Available Departments <span class="text-slate-400 font-medium">(comma-separated)</span> <span class="text-red-600">*</span>
+          </label>
+          <input id="inst-depts" type="text" required value="CSE, ECE, IT, EEE, MECH" placeholder="CSE, ECE, IT, MECH" class="pa-input" />
+          <p id="err-inst-depts" class="pa-field-error hidden"></p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="inst-admin-name" class="block text-xs font-bold text-slate-700 mb-1.5">Admin Full Name <span class="text-red-600">*</span></label>
+            <input id="inst-admin-name" type="text" required placeholder="Placement Officer Name" class="pa-input" />
+            <p id="err-inst-admin-name" class="pa-field-error hidden"></p>
+          </div>
+          <div>
+            <label for="inst-admin-username" class="block text-xs font-bold text-slate-700 mb-1.5">
+              Admin Username <span class="text-slate-400 font-medium">(case-sensitive)</span> <span class="text-red-600">*</span>
+            </label>
+            <input id="inst-admin-username" type="text" required placeholder="e.g. tpo_vasavi" class="pa-input" />
+            <p id="err-inst-admin-username" class="pa-field-error hidden"></p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="inst-admin-email" class="block text-xs font-bold text-slate-700 mb-1.5">Admin Email <span class="text-red-600">*</span></label>
+            <input id="inst-admin-email" type="email" required placeholder="tpo@college.edu" class="pa-input" />
+            <p id="err-inst-admin-email" class="pa-field-error hidden"></p>
+          </div>
+          <div>
+            <label for="inst-admin-password" class="block text-xs font-bold text-slate-700 mb-1.5">Admin Password <span class="text-red-600">*</span></label>
+            <input id="inst-admin-password" type="password" required minlength="6" placeholder="Min 6 characters" class="pa-input" />
+            <p id="err-inst-admin-password" class="pa-field-error hidden"></p>
+          </div>
+        </div>
+
+        <button type="submit" id="inst-btn" class="pa-btn-primary w-full py-3.5 text-sm flex items-center justify-center gap-2">
+          <span id="inst-btn-text">Register Institution &amp; Generate 6-Digit ID</span>
+          <span id="inst-spinner" class="hidden w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin"></span>
+        </button>
+      </form>
+    </section>
+  </main>
+
+  <div id="pa-site-footer"></div>
+  <script src="/assets/site.js"></script>
+  <script>
+    const API = '/api';
+    let currentStudentType = 'standalone';
+
+    function clearErrors() {
+      const banner = document.getElementById('form-error-banner');
+      banner.classList.add('hidden');
+      banner.textContent = '';
+      document.querySelectorAll('.pa-field-error').forEach(el => {
+        el.classList.add('hidden');
+        el.textContent = '';
+      });
+      document.querySelectorAll('.pa-input').forEach(el => el.classList.remove('pa-input-error'));
+    }
+
+    function showBannerError(msg) {
+      const banner = document.getElementById('form-error-banner');
+      banner.textContent = msg;
+      banner.classList.remove('hidden');
+    }
+
+    function showFieldError(inputId, errId, msg) {
+      const inp = document.getElementById(inputId);
+      const err = document.getElementById(errId);
+      if (inp) inp.classList.add('pa-input-error');
+      if (err) {
+        err.textContent = msg;
+        err.classList.remove('hidden');
+      }
+    }
+
+    function switchTab(tab) {
+      clearErrors();
+      const tabs = ['login', 'signup', 'institution'];
+      tabs.forEach(t => {
+        const btn = document.getElementById(`tab-${t}`);
+        const form = document.getElementById(`${t}-form`);
+        if (t === tab) {
+          btn.className = 'py-2.5 px-2 rounded-xl font-bold text-xs transition bg-white text-indigo-700 shadow-sm';
+          form.classList.remove('hidden');
+        } else {
+          btn.className = 'py-2.5 px-2 rounded-xl font-bold text-xs transition text-slate-600 hover:text-slate-900';
+          form.classList.add('hidden');
         }
+      });
+    }
 
-        function switchAuthTab(tab) {
-            const loginBtn = document.getElementById('tab-login');
-            const signupBtn = document.getElementById('tab-signup');
-            const loginForm = document.getElementById('login-form');
-            const signupForm = document.getElementById('signup-form');
-            const errorMsg = document.getElementById('error-msg');
-            const successMsg = document.getElementById('success-msg');
+    function setStudentType(type) {
+      currentStudentType = type;
+      const standaloneBtn = document.getElementById('type-standalone');
+      const instBtn = document.getElementById('type-institutional');
+      const instFields = document.getElementById('institutional-fields');
 
-            errorMsg.classList.add('hidden');
-            successMsg.classList.add('hidden');
+      if (type === 'institutional') {
+        instBtn.className = 'py-2.5 px-3 rounded-xl border-2 border-teal-600 bg-teal-50 text-teal-800 text-xs font-bold transition';
+        standaloneBtn.className = 'py-2.5 px-3 rounded-xl border border-slate-200 bg-white text-slate-600 text-xs font-bold hover:bg-slate-50 transition';
+        instFields.classList.remove('hidden');
+      } else {
+        standaloneBtn.className = 'py-2.5 px-3 rounded-xl border-2 border-indigo-600 bg-indigo-50 text-indigo-800 text-xs font-bold transition';
+        instBtn.className = 'py-2.5 px-3 rounded-xl border border-slate-200 bg-white text-slate-600 text-xs font-bold hover:bg-slate-50 transition';
+        instFields.classList.add('hidden');
+      }
+    }
 
-            if (tab === 'signup') {
-                loginBtn.className = 'flex-1 py-2.5 rounded-xl font-bold text-xs transition text-slate-600 hover:text-slate-900';
-                signupBtn.className = 'flex-1 py-2.5 rounded-xl font-bold text-xs transition bg-white text-indigo-600 shadow-sm';
-                loginForm.classList.add('hidden');
-                signupForm.classList.remove('hidden');
-            } else {
-                signupBtn.className = 'flex-1 py-2.5 rounded-xl font-bold text-xs transition text-slate-600 hover:text-slate-900';
-                loginBtn.className = 'flex-1 py-2.5 rounded-xl font-bold text-xs transition bg-white text-indigo-600 shadow-sm';
-                signupForm.classList.add('hidden');
-                loginForm.classList.remove('hidden');
-            }
+    function onCollegeIdInput(val) {
+      const cleaned = val.replace(/\D/g, '').slice(0, 6);
+      document.getElementById('su-college-id').value = cleaned;
+      if (cleaned.length === 6) lookupInstitution();
+    }
+
+    async function lookupInstitution() {
+      const code = document.getElementById('su-college-id').value.trim();
+      const verifiedEl = document.getElementById('su-college-verified');
+      const errEl = document.getElementById('err-su-college-id');
+      const deptWrap = document.getElementById('su-dept-wrap');
+      const deptSelect = document.getElementById('su-department');
+
+      verifiedEl.classList.add('hidden');
+      errEl.classList.add('hidden');
+      deptWrap.classList.add('hidden');
+
+      if (!/^\d{6}$/.test(code)) {
+        showFieldError('su-college-id', 'err-su-college-id', 'College ID must be a 6-digit number.');
+        return;
+      }
+
+      try {
+        const res = await axios.get(`${API}/auth/institution/${code}/`);
+        verifiedEl.textContent = `✓ Verified: ${res.data.name}`;
+        verifiedEl.classList.remove('hidden');
+        document.getElementById('su-college-id').classList.remove('pa-input-error');
+
+        const depts = res.data.departments || [];
+        if (depts.length > 0) {
+          deptSelect.innerHTML = depts.map(d => `<option value="${d}">${d}</option>`).join('');
+          deptWrap.classList.remove('hidden');
         }
+      } catch (err) {
+        showFieldError('su-college-id', 'err-su-college-id', err.response?.data?.error || 'College ID not found.');
+      }
+    }
 
-        async function handleLogin(e) {
-            e.preventDefault();
-            const btn = document.getElementById('login-btn');
-            const spinner = document.getElementById('loading-spinner');
-            const errorMsg = document.getElementById('error-msg');
-            const successMsg = document.getElementById('success-msg');
-            const username = document.getElementById('username').value.trim();
-            const password = document.getElementById('password').value;
+    async function handleLogin(e) {
+      e.preventDefault();
+      clearErrors();
+      const username = document.getElementById('login-username').value.trim();
+      const password = document.getElementById('login-password').value;
 
-            btn.disabled = true;
-            spinner.classList.remove('hidden');
-            errorMsg.classList.add('hidden');
-            successMsg.classList.add('hidden');
+      if (!username) { showFieldError('login-username', 'err-login-username', 'Username is required.'); return; }
+      if (!password) { showFieldError('login-password', 'err-login-password', 'Password is required.'); return; }
 
-            try {
-                const response = await axios.post(`${API}/auth/login/`, { username, password });
-                const { access, refresh, session_key, user } = response.data;
-                
-                localStorage.setItem('access_token', access);
-                localStorage.setItem('refresh_token', refresh);
-                if (session_key) localStorage.setItem('session_key', session_key);
-                localStorage.setItem('user_info', JSON.stringify({
-                    id: user.id,
-                    username: user.username,
-                    display_name: user.display_name || user.first_name || user.username,
-                    role: user.role
-                }));
+      const btn = document.getElementById('login-btn');
+      const spinner = document.getElementById('login-spinner');
+      btn.disabled = true;
+      spinner.classList.remove('hidden');
 
-                if (user.role === 'admin') {
-                    window.location.href = '/panel/index.html';
-                } else {
-                    window.location.href = '/dashboard/index.html';
-                }
-            } catch (error) {
-                errorMsg.classList.remove('hidden');
-                errorMsg.textContent = error.response?.data?.non_field_errors?.[0] || error.response?.data?.error || 'Login failed. Please check credentials.';
-            } finally {
-                btn.disabled = false;
-                spinner.classList.add('hidden');
-            }
+      try {
+        const res = await axios.post(`${API}/auth/login/`, { username, password });
+        const { access, refresh, session_key, user } = res.data;
+        localStorage.setItem('access_token', access);
+        localStorage.setItem('refresh_token', refresh);
+        if (session_key) localStorage.setItem('session_key', session_key);
+        localStorage.setItem('user_info', JSON.stringify(user));
+
+        window.paTrack('login_success', { role: user.role, user_type: user.user_type });
+        if (['admin', 'super_admin', 'inst_admin'].includes(user.role)) {
+          window.location.href = '/panel/index.html';
+        } else {
+          window.location.href = '/dashboard/index.html';
         }
+      } catch (err) {
+        const msg = err.response?.data?.non_field_errors?.[0] || err.response?.data?.error || 'Invalid username or password.';
+        showBannerError(msg);
+      } finally {
+        btn.disabled = false;
+        spinner.classList.add('hidden');
+      }
+    }
 
-        async function handleSignUp(e) {
-            e.preventDefault();
-            const btn = document.getElementById('signup-btn');
-            const spinner = document.getElementById('su-spinner');
-            const errorMsg = document.getElementById('error-msg');
-            const successMsg = document.getElementById('success-msg');
+    async function handleStudentSignup(e) {
+      e.preventDefault();
+      clearErrors();
+      const name = document.getElementById('su-name').value.trim();
+      const gender = document.getElementById('su-gender').value;
+      const username = document.getElementById('su-username').value.trim();
+      const email = document.getElementById('su-email').value.trim();
+      const password = document.getElementById('su-password').value;
+      const college_id = currentStudentType === 'institutional' ? document.getElementById('su-college-id').value.trim() : '';
+      const department = currentStudentType === 'institutional' ? (document.getElementById('su-department').value || '') : '';
 
-            const username = document.getElementById('su-username').value.trim();
-            const display_name = document.getElementById('su-display-name').value.trim();
-            const email = document.getElementById('su-email').value.trim();
-            const password = document.getElementById('su-password').value;
+      let hasErr = false;
+      if (!name) { showFieldError('su-name', 'err-su-name', 'Full name is required.'); hasErr = true; }
+      if (!gender) { showFieldError('su-gender', 'err-su-gender', 'Please select your gender.'); hasErr = true; }
+      if (!username) { showFieldError('su-username', 'err-su-username', 'Username is required.'); hasErr = true; }
+      if (!email || !email.includes('@')) { showFieldError('su-email', 'err-su-email', 'Valid email is required.'); hasErr = true; }
+      if (!password || password.length < 6) { showFieldError('su-password', 'err-su-password', 'Password must be at least 6 characters.'); hasErr = true; }
+      if (currentStudentType === 'institutional' && !/^\d{6}$/.test(college_id)) {
+        showFieldError('su-college-id', 'err-su-college-id', 'Valid 6-digit College ID is required.');
+        hasErr = true;
+      }
+      if (hasErr) return;
 
-            btn.disabled = true;
-            spinner.classList.remove('hidden');
-            errorMsg.classList.add('hidden');
-            successMsg.classList.add('hidden');
+      const btn = document.getElementById('signup-btn');
+      const spinner = document.getElementById('signup-spinner');
+      btn.disabled = true;
+      spinner.classList.remove('hidden');
 
-            try {
-                const response = await axios.post(`${API}/auth/signup/`, {
-                    username, password, display_name, email
-                });
-                
-                successMsg.classList.remove('hidden');
-                successMsg.innerHTML = `🎉 <strong>Request Submitted!</strong> ${response.data.message}`;
-                
-                document.getElementById('su-username').value = '';
-                document.getElementById('su-display-name').value = '';
-                document.getElementById('su-email').value = '';
-                document.getElementById('su-password').value = '';
-            } catch (error) {
-                errorMsg.classList.remove('hidden');
-                errorMsg.textContent = error.response?.data?.error || 'Sign-up request failed. Please try again.';
-            } finally {
-                btn.disabled = false;
-                spinner.classList.add('hidden');
-            }
-        }
+      try {
+        const res = await axios.post(`${API}/auth/signup/`, {
+          name, gender, username, email, password, user_type: currentStudentType, college_id, department
+        });
+        window.paTrack('student_signup', { user_type: currentStudentType });
+        const q = new URLSearchParams({
+          type: currentStudentType === 'institutional' ? 'institutional_student' : 'standalone_student',
+          name,
+          college_id: res.data.college_id || '',
+          institution: res.data.institution_name || '',
+        });
+        window.location.href = `/thank-you/index.html?${q.toString()}`;
+      } catch (err) {
+        showBannerError(err.response?.data?.error || 'Registration failed. Please check your details.');
+      } finally {
+        btn.disabled = false;
+        spinner.classList.add('hidden');
+      }
+    }
 
-        // Auto-select Sign-Up tab if ?mode=signup query param present
-        const urlParams = new URLSearchParams(window.location.search);
-        if (urlParams.get('mode') === 'signup') {
-            switchAuthTab('signup');
-        }
-    </script>
+    async function handleInstitutionRegister(e) {
+      e.preventDefault();
+      clearErrors();
+      const institution_name = document.getElementById('inst-name').value.trim();
+      const departments = document.getElementById('inst-depts').value.trim();
+      const admin_name = document.getElementById('inst-admin-name').value.trim();
+      const admin_username = document.getElementById('inst-admin-username').value.trim();
+      const admin_email = document.getElementById('inst-admin-email').value.trim();
+      const admin_password = document.getElementById('inst-admin-password').value;
+
+      let hasErr = false;
+      if (!institution_name) { showFieldError('inst-name', 'err-inst-name', 'Institution name is required.'); hasErr = true; }
+      if (!departments) { showFieldError('inst-depts', 'err-inst-depts', 'At least one department is required.'); hasErr = true; }
+      if (!admin_name) { showFieldError('inst-admin-name', 'err-inst-admin-name', 'Admin name is required.'); hasErr = true; }
+      if (!admin_username) { showFieldError('inst-admin-username', 'err-inst-admin-username', 'Admin username is required.'); hasErr = true; }
+      if (!admin_email || !admin_email.includes('@')) { showFieldError('inst-admin-email', 'err-inst-admin-email', 'Valid email is required.'); hasErr = true; }
+      if (!admin_password || admin_password.length < 6) { showFieldError('inst-admin-password', 'err-inst-admin-password', 'Min 6 characters.'); hasErr = true; }
+      if (hasErr) return;
+
+      const btn = document.getElementById('inst-btn');
+      const spinner = document.getElementById('inst-spinner');
+      btn.disabled = true;
+      spinner.classList.remove('hidden');
+
+      try {
+        const res = await axios.post(`${API}/auth/register-institution/`, {
+          institution_name, departments, admin_name, admin_username, admin_email, admin_password
+        });
+        window.paTrack('institution_registered', { college_id: res.data.college_id });
+        const q = new URLSearchParams({
+          type: 'institution',
+          college_id: res.data.college_id,
+          institution: institution_name,
+        });
+        window.location.href = `/thank-you/index.html?${q.toString()}`;
+      } catch (err) {
+        showBannerError(err.response?.data?.error || 'Institution registration failed.');
+      } finally {
+        btn.disabled = false;
+        spinner.classList.add('hidden');
+      }
+    }
+
+    if (window.location.hash === '#register-institution') {
+      switchTab('institution');
+    } else if (window.location.hash === '#signup') {
+      switchTab('signup');
+    }
+  </script>
 </body>
 </html>

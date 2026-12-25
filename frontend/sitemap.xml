@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>/dashboard/index.html</loc><priority>1.0</priority></url>
+  <url><loc>/login/index.html</loc><priority>0.9</priority></url>
+  <url><loc>/leaderboard/index.html</loc><priority>0.8</priority></url>
+  <url><loc>/communication/index.html</loc><priority>0.8</priority></url>
+  <url><loc>/translate/index.html</loc><priority>0.7</priority></url>
+  <url><loc>/privacy/index.html</loc><priority>0.4</priority></url>
+  <url><loc>/terms/index.html</loc><priority>0.4</priority></url>
+</urlset>

@@ -1,29 +1,29 @@
+import os
 from django.core.management.base import BaseCommand
 from authentication.models import User
 
+
 class Command(BaseCommand):
-    help = 'Ensures admin1, Thanvith, and Tejaswini user accounts exist safely without modifying questions or exam data.'
+    help = 'Ensures default super admin account exists safely without seeding candidate user accounts.'
 
     def handle(self, *args, **kwargs):
-        # 1. Create Admin User if missing
-        if not User.objects.filter(username='admin1').exists():
-            admin = User.objects.create(username='admin1', role='admin', display_name='Admin User', is_staff=True, is_superuser=True)
-            admin.set_password('admin@123')
+        admin_username = os.getenv('INITIAL_ADMIN_USERNAME', 'admin1')
+        admin_password = os.getenv('INITIAL_ADMIN_PASSWORD', 'admin@123')
+        admin_email = os.getenv('INITIAL_ADMIN_EMAIL', 'admin@placementarena.in')
+
+        if not User.objects.filter(username=admin_username).exists():
+            admin = User.objects.create(
+                username=admin_username,
+                email=admin_email,
+                role='super_admin',
+                user_type='standalone',
+                status='confirmed',
+                display_name='Super Admin',
+                is_staff=True,
+                is_superuser=True,
+            )
+            admin.set_password(admin_password)
             admin.save()
-            self.stdout.write('Created default admin account: admin1')
+            self.stdout.write(f'Created default super admin account: {admin_username}')
 
-        # 2. Create Candidate Thanvith if missing
-        if not User.objects.filter(username='Thanvith').exists():
-            u1 = User.objects.create(username='Thanvith', role='candidate', display_name='Thanvith')
-            u1.set_password('TCS@1234')
-            u1.save()
-            self.stdout.write('Created default candidate account: Thanvith')
-
-        # 3. Create Candidate Tejaswini if missing
-        if not User.objects.filter(username='Tejaswini').exists():
-            u2 = User.objects.create(username='Tejaswini', role='candidate', display_name='Tejaswini')
-            u2.set_password('TCS@1234')
-            u2.save()
-            self.stdout.write('Created default candidate account: Tejaswini')
-
-        self.stdout.write('Initial default user check complete! No existing data altered.')
+        self.stdout.write('Initial admin check complete. No candidate accounts seeded.')

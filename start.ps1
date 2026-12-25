@@ -1,7 +1,8 @@
-# Placement Arena — Single-Server Startup Script (Windows PowerShell)
+﻿# Placement Arena — Single-Server Startup Script (Windows PowerShell)
 # Run this from the PlacementArena root directory.
 
 $ErrorActionPreference = "Stop"
+$env:DEBUG = "True"
 $ROOT = Split-Path -Parent $MyInvocation.MyCommand.Path
 $BACKEND = Join-Path $ROOT "backend"
 

@@ -33,15 +33,8 @@ class LogViolationView(APIView):
         auto_submitted = False
         # Allow 5 warnings / tab switches before auto-submitting
         if attempt.violations_count >= 5 and violation_type in ['tab_switch', 'fullscreen_exit']:
-            attempt.status = 'completed'
-            attempt.submitted_at = timezone.now()
-            attempt.save()
-            # Also complete active sections
-            for sa in attempt.section_attempts.filter(status='in_progress'):
-                sa.status = 'completed'
-                sa.is_auto_submitted = True
-                sa.submitted_at = timezone.now()
-                sa.save()
+            from exams.views import finalize_exam_attempt
+            finalize_exam_attempt(attempt, is_auto_submitted=True)
             auto_submitted = True
             
         return Response({
@@ -54,9 +47,12 @@ class AdminViolationListView(APIView):
     permission_classes = [IsAuthenticated]
     
     def get(self, request):
-        if not request.user.is_admin_user():
+        if not request.user.is_any_admin():
             return Response(status=status.HTTP_403_FORBIDDEN)
-        logs = ViolationLog.objects.all().order_by('-timestamp')
+        if request.user.is_super_admin():
+            logs = ViolationLog.objects.all().order_by('-timestamp')
+        else:
+            logs = ViolationLog.objects.filter(user__institution=request.user.institution).order_by('-timestamp')
         return Response(ViolationLogSerializer(logs, many=True).data)
 
 
@@ -68,10 +64,12 @@ class AdminViolationDetailView(APIView):
     permission_classes = [IsAuthenticated]
 
     def delete(self, request, id):
-        if not request.user.is_admin_user():
+        if not request.user.is_any_admin():
             return Response({'error': 'Forbidden'}, status=status.HTTP_403_FORBIDDEN)
         try:
-            log = ViolationLog.objects.get(id=id)
+            log = ViolationLog.objects.select_related('user').get(id=id)
+            if request.user.is_inst_admin() and log.user.institution_id != request.user.institution_id:
+                return Response({'error': 'You can only manage violations from your own institution.'}, status=status.HTTP_403_FORBIDDEN)
             log.delete()
             return Response({'message': 'Violation log deleted successfully'}, status=status.HTTP_200_OK)
         except ViolationLog.DoesNotExist:

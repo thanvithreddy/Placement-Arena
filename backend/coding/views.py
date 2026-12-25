@@ -8,6 +8,7 @@ from .serializers import CodingProblemSerializer, CodingSubmissionSerializer, Ad
 from .piston import execute_code
 from exams.models import ExamAttempt, SectionAttempt
 from django.utils import timezone
+from concurrent.futures import ThreadPoolExecutor
 import math
 import openpyxl
 import csv
@@ -119,28 +120,29 @@ class SubmitCodeView(APIView):
             attempt = ExamAttempt.objects.get(id=exam_attempt_id, user=request.user) if exam_attempt_id else None
         except (CodingProblem.DoesNotExist, ExamAttempt.DoesNotExist):
             return Response({'error': 'Invalid problem or attempt'}, status=status.HTTP_400_BAD_REQUEST)
-            
+
+        if attempt and attempt.status == 'completed':
+            return Response({'error': 'Exam already submitted'}, status=status.HTTP_400_BAD_REQUEST)
+
         timeout = math.ceil(problem.time_limit_ms / 1000)
-        
-        # Test against sample cases
-        passed_sample = 0
-        for case in problem.sample_cases.all():
+
+        sample_cases = list(problem.sample_cases.all())
+        hidden_cases = list(problem.hidden_cases.all())
+
+        def _eval_case(case):
             clean_stdin = normalize_text(case.input_data)
             res = execute_code(language, code, clean_stdin, timeout=timeout)
-            if res['status'] == 'ok' and normalize_text(res.get('stdout', '')) == normalize_text(case.expected_output):
-                passed_sample += 1
-                
-        # Test against hidden cases
-        passed_hidden = 0
-        total_hidden_weight = 0
-        earned_hidden_weight = 0
-        for case in problem.hidden_cases.all():
-            total_hidden_weight += case.score_weight
-            clean_stdin = normalize_text(case.input_data)
-            res = execute_code(language, code, clean_stdin, timeout=timeout)
-            if res['status'] == 'ok' and normalize_text(res.get('stdout', '')) == normalize_text(case.expected_output):
-                passed_hidden += 1
-                earned_hidden_weight += case.score_weight
+            passed = res['status'] == 'ok' and normalize_text(res.get('stdout', '')) == normalize_text(case.expected_output)
+            return passed, getattr(case, 'score_weight', 1.0)
+
+        with ThreadPoolExecutor(max_workers=4) as executor:
+            sample_results = list(executor.map(_eval_case, sample_cases))
+            hidden_results = list(executor.map(_eval_case, hidden_cases))
+
+        passed_sample = sum(1 for ok, _ in sample_results if ok)
+        passed_hidden = sum(1 for ok, _ in hidden_results if ok)
+        total_hidden_weight = sum(w for _, w in hidden_results)
+        earned_hidden_weight = sum(w for ok, w in hidden_results if ok)
                 
         # Calculate proportional score based on hidden test cases
         if total_hidden_weight > 0:

@@ -15,7 +15,10 @@ from questions.views import (
 )
 from coding.views import AdminCodingProblemView, AdminCodingProblemDetailView, AdminTestCaseView, BulkImportCodingView
 from warnings_log.views import AdminViolationListView, AdminViolationDetailView
-from authentication.views import AdminUserListView, AdminUserDetailView, AdminConfirmUserView
+from authentication.views import (
+    AdminUserListView, AdminUserDetailView, AdminConfirmUserView,
+    AdminInstitutionListView, AdminInstitutionDetailView,
+)
 
 urlpatterns = [
     # Exam management
@@ -43,10 +46,12 @@ urlpatterns = [
     path('coding/<int:id>/', AdminCodingProblemDetailView.as_view(), name='admin_coding_detail'),
     path('coding/<int:id>/test-cases/', AdminTestCaseView.as_view(), name='admin_test_cases'),
 
-    # User Management
+    # User & Institution Management
     path('users/', AdminUserListView.as_view(), name='admin_user_list'),
     path('users/<int:id>/', AdminUserDetailView.as_view(), name='admin_user_detail'),
     path('users/<int:id>/confirm/', AdminConfirmUserView.as_view(), name='admin_user_confirm'),
+    path('institutions/', AdminInstitutionListView.as_view(), name='admin_institution_list'),
+    path('institutions/<int:id>/', AdminInstitutionDetailView.as_view(), name='admin_institution_detail'),
 
     # Violations
     path('violations/', AdminViolationListView.as_view(), name='admin_violations'),
