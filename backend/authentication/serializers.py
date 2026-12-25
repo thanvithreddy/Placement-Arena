@@ -24,6 +24,7 @@ class UserSerializer(serializers.ModelSerializer):
     created_at = serializers.DateTimeField(read_only=True)
     college_id = serializers.SerializerMethodField()
     institution_name = serializers.SerializerMethodField()
+    total_exams_taken = serializers.SerializerMethodField()
 
     class Meta:
         model = User
@@ -38,6 +39,9 @@ class UserSerializer(serializers.ModelSerializer):
 
     def get_institution_name(self, obj):
         return obj.institution.name if obj.institution else None
+
+    def get_total_exams_taken(self, obj):
+        return obj.examattempt_set.filter(status='completed').count()
 
 
 class LoginSerializer(serializers.Serializer):

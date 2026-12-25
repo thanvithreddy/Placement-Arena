@@ -338,6 +338,8 @@ class PurgeSubmissionsView(APIView):
         ExamAttempt.objects.all().delete()
         DailyLeaderboard.objects.all().delete()
         UserAnalytics.objects.all().delete()
+        from authentication.models import User
+        User.objects.all().update(total_exams_taken=0)
 
         return Response({'message': 'All candidate attempts, scores, leaderboards, analytics, and violation logs have been purged!'})
 
@@ -386,6 +388,8 @@ class PurgeExamsView(APIView):
         UserAnalytics.objects.all().delete()
         ExamSection.objects.all().delete()
         deleted_count, _ = Exam.objects.all().delete()
+        from authentication.models import User
+        User.objects.all().update(total_exams_taken=0)
 
         return Response({'message': f'All exams purged successfully! Total Exams is now 0.'})
 
@@ -418,6 +422,8 @@ class PurgeAllDataView(APIView):
         CodingProblem.objects.all().delete()
         ExamSection.objects.all().delete()
         Exam.objects.all().delete()
+        from authentication.models import User
+        User.objects.all().update(total_exams_taken=0)
 
         try:
             with connection.cursor() as cursor:
