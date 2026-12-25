@@ -556,7 +556,9 @@
       if (session_key) localStorage.setItem('session_key', session_key);
       localStorage.setItem('user_info', JSON.stringify(user));
 
-      if (['admin', 'super_admin', 'inst_admin'].includes(user.role)) {
+      if (user.role === 'inst_admin') {
+        window.location.href = '/inst-panel/index.html';
+      } else if (['admin', 'super_admin'].includes(user.role)) {
         window.location.href = '/panel/index.html';
       } else {
         window.location.href = '/dashboard/index.html';

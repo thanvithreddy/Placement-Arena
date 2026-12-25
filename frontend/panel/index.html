@@ -712,7 +712,11 @@
                     return false;
                 }
             }
-            if (!isSuperAdmin && !isInstAdmin && window.location.pathname.includes('panel')) {
+            if (isInstAdmin) {
+                window.location.href = '/inst-panel/index.html';
+                return false;
+            }
+            if (!isSuperAdmin && window.location.pathname.includes('panel')) {
                 alert('Unauthorized access. Redirecting to dashboard.');
                 window.location.href = '/dashboard/index.html';
                 return false;

@@ -224,9 +224,11 @@
       if (isLoggedIn) {
         const name = user.display_name || user.username || 'Student';
         const initial = name.charAt(0).toUpperCase();
-        const adminLink = ['admin', 'super_admin', 'inst_admin'].includes(user.role)
-          ? `<a href="/panel/index.html" class="text-xs font-bold text-indigo-700 bg-indigo-50 px-3 py-1.5 rounded-xl">Admin Panel</a>`
-          : '';
+        const adminLink = user.role === 'inst_admin'
+          ? `<a href="/inst-panel/index.html" class="text-xs font-bold text-teal-800 bg-teal-50 border border-teal-200 px-3 py-1.5 rounded-xl">College Admin</a>`
+          : (['admin', 'super_admin'].includes(user.role)
+            ? `<a href="/panel/index.html" class="text-xs font-bold text-indigo-700 bg-indigo-50 px-3 py-1.5 rounded-xl">Admin Panel</a>`
+            : '');
 
         headerActions.innerHTML = `
           ${adminLink}
