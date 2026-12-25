@@ -4,9 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Sign In &amp; Register | Placement Arena</title>
-  <meta name="description" content="Sign in to Placement Arena, register as a standalone or institutional student with a 6-digit College ID, or onboard your institution." />
+  <meta name="description" content="Sign in as a Student, Institutional Admin, or Super Admin, register with a 6-digit College ID, or onboard your institution on Placement Arena." />
   <meta property="og:title" content="Sign In &amp; Register | Placement Arena" />
-  <meta property="og:description" content="Campus &amp; career assessment portal for institutions and independent learners." />
+  <meta property="og:description" content="Daily Placement Mock Assessment Platform — Student, Institutional Admin &amp; Super Admin portal." />
   <meta property="og:image" content="/assets/og-image.svg" />
   <meta property="og:type" content="website" />
   <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
@@ -15,155 +15,140 @@
   <link rel="stylesheet" href="/assets/theme.css" />
 </head>
 <body class="min-h-screen flex flex-col justify-between">
-  <!-- Header -->
-  <header class="bg-white/95 backdrop-blur border-b border-slate-200 sticky top-0 z-30 px-4 sm:px-6 py-3.5">
-    <div class="max-w-7xl mx-auto flex items-center justify-between gap-4">
-      <a href="/dashboard/index.html" class="flex items-center gap-2.5">
-        <img src="/assets/favicon.svg" alt="Placement Arena logo" class="w-9 h-9 rounded-xl" />
-        <div>
-          <span class="font-display font-extrabold text-base sm:text-lg text-slate-900 block leading-tight">Placement Arena</span>
-          <span class="text-[11px] text-slate-500 font-medium hidden sm:block">Assessment &amp; Interview Readiness</span>
+  <main class="flex-1 flex items-center justify-center px-4 py-10">
+    <div class="w-full max-w-md pa-card p-6 sm:p-8 shadow-lg">
+      <!-- Brand Header -->
+      <div class="text-center space-y-2 mb-6">
+        <div class="w-12 h-12 mx-auto rounded-2xl bg-indigo-50 border border-indigo-100 flex items-center justify-center">
+          <img src="/assets/favicon.svg" alt="Placement Arena logo" class="w-8 h-8 rounded-lg" />
         </div>
-      </a>
-      <div class="flex items-center gap-2">
-        <a href="/dashboard/index.html" class="text-xs font-semibold text-slate-600 hover:text-indigo-700 px-3 py-2 rounded-xl hover:bg-slate-100">Dashboard</a>
-        <a href="/leaderboard/index.html" class="text-xs font-semibold text-slate-600 hover:text-indigo-700 px-3 py-2 rounded-xl hover:bg-slate-100 hidden sm:inline-block">Leaderboard</a>
-      </div>
-    </div>
-  </header>
-
-  <!-- Main Auth Shell -->
-  <main class="max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-12 w-full grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-    <!-- Left Value Prop (Above the fold CTA & Context) -->
-    <section class="lg:col-span-5 space-y-6 lg:pt-4">
-      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-50 border border-indigo-100 text-indigo-700 text-xs font-bold uppercase tracking-wider">
-        Institutional &amp; Standalone Access
-      </div>
-      <h1 class="text-3xl sm:text-4xl font-extrabold text-slate-900 leading-tight">
-        Practice like it&apos;s placement day.
-      </h1>
-      <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
-        Proctored aptitude &amp; reasoning tests, multi-language coding IDE, and AI-powered speaking &amp; grammar coaching—built for colleges and solo learners.
-      </p>
-
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-3 pt-1">
-        <div class="pa-card p-4 flex items-start gap-3">
-          <div class="w-9 h-9 rounded-xl bg-indigo-50 text-indigo-700 flex items-center justify-center font-bold shrink-0">01</div>
-          <div>
-            <h2 class="text-sm font-bold text-slate-900">For Institutions</h2>
-            <p class="text-xs text-slate-500 mt-0.5">Register your college, get a unique 6-digit College ID, and manage your students &amp; proctoring logs.</p>
-          </div>
-        </div>
-        <div class="pa-card p-4 flex items-start gap-3">
-          <div class="w-9 h-9 rounded-xl bg-teal-50 text-teal-700 flex items-center justify-center font-bold shrink-0">02</div>
-          <div>
-            <h2 class="text-sm font-bold text-slate-900">For Students</h2>
-            <p class="text-xs text-slate-500 mt-0.5">Join with your college&apos;s 6-digit ID or register as a standalone learner.</p>
-          </div>
-        </div>
+        <h1 class="text-2xl font-extrabold text-slate-900 tracking-tight">
+          Placement <span class="text-indigo-700">Arena</span>
+        </h1>
+        <p class="text-xs text-slate-500 font-medium">Daily Placement Mock Assessment Platform</p>
       </div>
 
-      <div class="hidden sm:flex items-center gap-3 pt-2">
-        <button type="button" onclick="switchTab('signup')" class="pa-btn-primary px-5 py-2.5 text-xs">
-          Create Student Account
-        </button>
-        <button type="button" onclick="switchTab('institution')" class="px-5 py-2.5 text-xs font-bold text-teal-800 bg-teal-50 border border-teal-200 hover:bg-teal-100 rounded-xl transition">
-          Register Institution
-        </button>
-      </div>
-    </section>
-
-    <!-- Right Auth Card -->
-    <section class="lg:col-span-7 pa-card p-5 sm:p-8 w-full">
-      <!-- Mode Tabs -->
-      <div class="grid grid-cols-3 gap-1.5 bg-slate-100 p-1.5 rounded-2xl mb-6" role="tablist">
+      <!-- Primary Mode Tabs -->
+      <div class="grid grid-cols-3 gap-1 bg-slate-100 p-1 rounded-2xl mb-6" role="tablist">
         <button type="button" id="tab-login" onclick="switchTab('login')" role="tab"
-          class="py-2.5 px-2 rounded-xl font-bold text-xs transition bg-white text-indigo-700 shadow-sm">
+          class="py-2 px-2 rounded-xl font-bold text-xs transition bg-white text-indigo-700 shadow-sm">
           Sign In
         </button>
         <button type="button" id="tab-signup" onclick="switchTab('signup')" role="tab"
-          class="py-2.5 px-2 rounded-xl font-bold text-xs transition text-slate-600 hover:text-slate-900">
-          Student Sign Up
+          class="py-2 px-2 rounded-xl font-bold text-xs transition text-slate-600 hover:text-slate-900">
+          Sign Up
         </button>
         <button type="button" id="tab-institution" onclick="switchTab('institution')" role="tab"
-          class="py-2.5 px-2 rounded-xl font-bold text-xs transition text-slate-600 hover:text-slate-900">
+          class="py-2 px-2 rounded-xl font-bold text-xs transition text-slate-600 hover:text-slate-900">
           Register College
         </button>
       </div>
 
       <!-- Shared Alert Banner -->
-      <div id="form-error-banner" class="hidden mb-5 p-3.5 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs font-semibold" role="alert"></div>
+      <div id="form-error-banner" class="hidden mb-4 p-3 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs font-semibold" role="alert"></div>
 
-      <!-- 1. SIGN IN FORM -->
+      <!-- 1. SIGN IN FORM (All Role Options Visible) -->
       <form id="login-form" onsubmit="handleLogin(event)" class="space-y-4" novalidate>
         <div>
-          <label for="login-username" class="block text-xs font-bold text-slate-700 mb-1.5">
-            Username <span class="text-slate-400 font-medium">(case-sensitive)</span>
+          <span class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-2">Select Sign-In Role</span>
+          <div class="grid grid-cols-3 gap-1.5" role="radiogroup" aria-label="Sign-in role">
+            <button type="button" id="role-btn-candidate" onclick="selectLoginRole('candidate')"
+              class="py-2 px-2 rounded-xl border-2 border-indigo-600 bg-indigo-50 text-indigo-800 text-[11px] font-bold transition text-center">
+              🎓 Student
+            </button>
+            <button type="button" id="role-btn-inst_admin" onclick="selectLoginRole('inst_admin')"
+              class="py-2 px-2 rounded-xl border border-slate-200 bg-white text-slate-600 text-[11px] font-bold hover:bg-slate-50 transition text-center">
+              🏛️ Inst. Admin
+            </button>
+            <button type="button" id="role-btn-super_admin" onclick="selectLoginRole('super_admin')"
+              class="py-2 px-2 rounded-xl border border-slate-200 bg-white text-slate-600 text-[11px] font-bold hover:bg-slate-50 transition text-center">
+              🛡️ Super Admin
+            </button>
+          </div>
+          <p id="login-role-hint" class="text-[11px] text-slate-500 mt-1.5 font-medium">
+            Sign in as a Standalone or Institutional Student.
+          </p>
+        </div>
+
+        <div>
+          <label for="login-username" class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1.5">
+            Username <span class="normal-case font-medium text-slate-400">(case-sensitive)</span>
           </label>
-          <input id="login-username" type="text" required autocomplete="username" placeholder="Enter your username" class="pa-input" />
+          <input id="login-username" type="text" required autocomplete="username" placeholder="Enter student username" class="pa-input bg-slate-50/70" />
           <p id="err-login-username" class="pa-field-error hidden"></p>
         </div>
 
         <div>
-          <label for="login-password" class="block text-xs font-bold text-slate-700 mb-1.5">Password</label>
-          <input id="login-password" type="password" required autocomplete="current-password" placeholder="Enter your password" class="pa-input" />
+          <label for="login-password" class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1.5">Password</label>
+          <div class="relative">
+            <input id="login-password" type="password" required autocomplete="current-password" placeholder="Enter your password" class="pa-input bg-slate-50/70 pr-10" />
+            <button type="button" onclick="togglePassword('login-password', this)" aria-label="Toggle password visibility"
+              class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 text-xs font-bold">
+              👁
+            </button>
+          </div>
           <p id="err-login-password" class="pa-field-error hidden"></p>
         </div>
 
-        <button type="submit" id="login-btn" class="pa-btn-primary w-full py-3.5 text-sm flex items-center justify-center gap-2">
+        <button type="submit" id="login-btn" class="pa-btn-primary w-full py-3 text-sm flex items-center justify-center gap-2">
           <span id="login-btn-text">Sign In</span>
           <span id="login-spinner" class="hidden w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin"></span>
         </button>
       </form>
 
       <!-- 2. STUDENT SIGN UP FORM -->
-      <form id="signup-form" onsubmit="handleStudentSignup(event)" class="space-y-4 hidden" novalidate>
-        <!-- Account Type Toggle -->
+      <form id="signup-form" onsubmit="handleStudentSignup(event)" class="space-y-3.5 hidden" novalidate>
         <div>
-          <span class="block text-xs font-bold text-slate-700 mb-2">Registration Type</span>
+          <span class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1.5">Student Type</span>
           <div class="grid grid-cols-2 gap-2">
             <button type="button" id="type-standalone" onclick="setStudentType('standalone')"
-              class="py-2.5 px-3 rounded-xl border-2 border-indigo-600 bg-indigo-50 text-indigo-800 text-xs font-bold transition">
+              class="py-2 px-3 rounded-xl border-2 border-indigo-600 bg-indigo-50 text-indigo-800 text-xs font-bold transition">
               Standalone Learner
             </button>
             <button type="button" id="type-institutional" onclick="setStudentType('institutional')"
-              class="py-2.5 px-3 rounded-xl border border-slate-200 bg-white text-slate-600 text-xs font-bold hover:bg-slate-50 transition">
+              class="py-2 px-3 rounded-xl border border-slate-200 bg-white text-slate-600 text-xs font-bold hover:bg-slate-50 transition">
               Institutional Student
             </button>
           </div>
         </div>
 
-        <!-- Institutional Fields (6-digit College ID + Department) -->
-        <div id="institutional-fields" class="hidden bg-teal-50/70 border border-teal-200 rounded-2xl p-4 space-y-3">
+        <div id="institutional-fields" class="hidden bg-teal-50/70 border border-teal-200 rounded-2xl p-3.5 space-y-2.5">
           <div>
-            <label for="su-college-id" class="block text-xs font-bold text-teal-900 mb-1.5">
+            <label for="su-college-id" class="block text-[11px] font-bold uppercase tracking-wider text-teal-900 mb-1">
               6-Digit College ID <span class="text-red-600">*</span>
             </label>
             <div class="flex gap-2">
               <input id="su-college-id" type="text" inputmode="numeric" maxlength="6" placeholder="e.g. 482910"
                 oninput="onCollegeIdInput(this.value)" class="pa-input font-mono tracking-widest" />
-              <button type="button" onclick="lookupInstitution()" class="px-4 py-2 bg-teal-700 hover:bg-teal-800 text-white text-xs font-bold rounded-xl shrink-0">
+              <button type="button" onclick="lookupInstitution()" class="px-3.5 py-2 bg-teal-700 hover:bg-teal-800 text-white text-xs font-bold rounded-xl shrink-0">
                 Verify
               </button>
             </div>
             <p id="err-su-college-id" class="pa-field-error hidden"></p>
-            <p id="su-college-verified" class="hidden text-xs font-bold text-teal-800 mt-1.5"></p>
+            <p id="su-college-verified" class="hidden text-xs font-bold text-teal-800 mt-1"></p>
           </div>
-
           <div id="su-dept-wrap" class="hidden">
-            <label for="su-department" class="block text-xs font-bold text-teal-900 mb-1.5">Department</label>
+            <label for="su-department" class="block text-[11px] font-bold uppercase tracking-wider text-teal-900 mb-1">Department</label>
             <select id="su-department" class="pa-input"></select>
           </div>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div>
+          <label for="su-username" class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">
+            Username <span class="text-red-600">*</span> <span class="normal-case font-medium text-slate-400">(case-sensitive)</span>
+          </label>
+          <input id="su-username" type="text" required autocomplete="username" placeholder="e.g. Aarav_2026" class="pa-input" />
+          <p id="err-su-username" class="pa-field-error hidden"></p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
-            <label for="su-name" class="block text-xs font-bold text-slate-700 mb-1.5">Full Name <span class="text-red-600">*</span></label>
-            <input id="su-name" type="text" required placeholder="e.g. Aarav Sharma" class="pa-input" />
+            <label for="su-name" class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">Full Name <span class="text-red-600">*</span></label>
+            <input id="su-name" type="text" required placeholder="Your full name" class="pa-input" />
             <p id="err-su-name" class="pa-field-error hidden"></p>
           </div>
           <div>
-            <label for="su-gender" class="block text-xs font-bold text-slate-700 mb-1.5">Gender <span class="text-red-600">*</span></label>
+            <label for="su-gender" class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">Gender <span class="text-red-600">*</span></label>
             <select id="su-gender" required class="pa-input">
               <option value="">Select gender</option>
               <option value="male">Male</option>
@@ -175,87 +160,95 @@
           </div>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div>
-            <label for="su-username" class="block text-xs font-bold text-slate-700 mb-1.5">
-              Username <span class="text-slate-400 font-medium">(case-sensitive)</span> <span class="text-red-600">*</span>
-            </label>
-            <input id="su-username" type="text" required autocomplete="username" placeholder="e.g. Aarav_2026" class="pa-input" />
-            <p id="err-su-username" class="pa-field-error hidden"></p>
-          </div>
-          <div>
-            <label for="su-email" class="block text-xs font-bold text-slate-700 mb-1.5">Email (Unique) <span class="text-red-600">*</span></label>
-            <input id="su-email" type="email" required autocomplete="email" placeholder="aarav@college.edu" class="pa-input" />
-            <p id="err-su-email" class="pa-field-error hidden"></p>
-          </div>
+        <div>
+          <label for="su-email" class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">Email Address (Unique) <span class="text-red-600">*</span></label>
+          <input id="su-email" type="email" required autocomplete="email" placeholder="user@example.com" class="pa-input" />
+          <p id="err-su-email" class="pa-field-error hidden"></p>
         </div>
 
         <div>
-          <label for="su-password" class="block text-xs font-bold text-slate-700 mb-1.5">Password (min 6 chars) <span class="text-red-600">*</span></label>
-          <input id="su-password" type="password" required minlength="6" autocomplete="new-password" placeholder="Create a strong password" class="pa-input" />
+          <label for="su-password" class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">Password <span class="text-red-600">*</span></label>
+          <div class="relative">
+            <input id="su-password" type="password" required minlength="6" autocomplete="new-password" placeholder="Min 6 characters" class="pa-input pr-10" />
+            <button type="button" onclick="togglePassword('su-password', this)" aria-label="Toggle password visibility"
+              class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 text-xs font-bold">
+              👁
+            </button>
+          </div>
           <p id="err-su-password" class="pa-field-error hidden"></p>
         </div>
 
-        <button type="submit" id="signup-btn" class="pa-btn-primary w-full py-3.5 text-sm flex items-center justify-center gap-2">
-          <span id="signup-btn-text">Submit Registration</span>
+        <div class="bg-amber-50 border border-amber-200 rounded-xl p-3 text-[11px] text-amber-900 leading-relaxed">
+          <strong>Admin Approval Required:</strong> Your sign-up request will be submitted for confirmation. Requests expire automatically after <strong>24 hours</strong> if not approved.
+        </div>
+
+        <button type="submit" id="signup-btn" class="pa-btn-primary w-full py-3 text-sm flex items-center justify-center gap-2">
+          <span id="signup-btn-text">Submit Registration Request</span>
           <span id="signup-spinner" class="hidden w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin"></span>
         </button>
       </form>
 
       <!-- 3. REGISTER INSTITUTION FORM -->
-      <form id="institution-form" onsubmit="handleInstitutionRegister(event)" class="space-y-4 hidden" novalidate>
-        <div class="bg-indigo-50/70 border border-indigo-100 rounded-xl p-3 text-xs text-indigo-800 font-medium">
-          Registering an institution automatically generates a <strong>unique 6-digit College ID</strong> and activates your Institutional Admin account.
+      <form id="institution-form" onsubmit="handleInstitutionRegister(event)" class="space-y-3.5 hidden" novalidate>
+        <div class="bg-indigo-50 border border-indigo-100 rounded-xl p-3 text-[11px] text-indigo-800 font-medium">
+          Generates a unique <strong>6-digit College ID</strong> and activates your Institutional Admin account.
         </div>
 
         <div>
-          <label for="inst-name" class="block text-xs font-bold text-slate-700 mb-1.5">Institution / College Name <span class="text-red-600">*</span></label>
+          <label for="inst-name" class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">Institution Name <span class="text-red-600">*</span></label>
           <input id="inst-name" type="text" required placeholder="e.g. Vasavi College of Engineering" class="pa-input" />
           <p id="err-inst-name" class="pa-field-error hidden"></p>
         </div>
 
         <div>
-          <label for="inst-depts" class="block text-xs font-bold text-slate-700 mb-1.5">
-            Available Departments <span class="text-slate-400 font-medium">(comma-separated)</span> <span class="text-red-600">*</span>
-          </label>
-          <input id="inst-depts" type="text" required value="CSE, ECE, IT, EEE, MECH" placeholder="CSE, ECE, IT, MECH" class="pa-input" />
+          <label for="inst-depts" class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">Departments (comma-separated) <span class="text-red-600">*</span></label>
+          <input id="inst-depts" type="text" required value="CSE, ECE, IT, EEE, MECH" class="pa-input" />
           <p id="err-inst-depts" class="pa-field-error hidden"></p>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
-            <label for="inst-admin-name" class="block text-xs font-bold text-slate-700 mb-1.5">Admin Full Name <span class="text-red-600">*</span></label>
-            <input id="inst-admin-name" type="text" required placeholder="Placement Officer Name" class="pa-input" />
+            <label for="inst-admin-name" class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">Admin Name <span class="text-red-600">*</span></label>
+            <input id="inst-admin-name" type="text" required placeholder="Placement Officer" class="pa-input" />
             <p id="err-inst-admin-name" class="pa-field-error hidden"></p>
           </div>
           <div>
-            <label for="inst-admin-username" class="block text-xs font-bold text-slate-700 mb-1.5">
-              Admin Username <span class="text-slate-400 font-medium">(case-sensitive)</span> <span class="text-red-600">*</span>
-            </label>
+            <label for="inst-admin-username" class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">Admin Username <span class="text-red-600">*</span></label>
             <input id="inst-admin-username" type="text" required placeholder="e.g. tpo_vasavi" class="pa-input" />
             <p id="err-inst-admin-username" class="pa-field-error hidden"></p>
           </div>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div>
-            <label for="inst-admin-email" class="block text-xs font-bold text-slate-700 mb-1.5">Admin Email <span class="text-red-600">*</span></label>
-            <input id="inst-admin-email" type="email" required placeholder="tpo@college.edu" class="pa-input" />
-            <p id="err-inst-admin-email" class="pa-field-error hidden"></p>
-          </div>
-          <div>
-            <label for="inst-admin-password" class="block text-xs font-bold text-slate-700 mb-1.5">Admin Password <span class="text-red-600">*</span></label>
-            <input id="inst-admin-password" type="password" required minlength="6" placeholder="Min 6 characters" class="pa-input" />
-            <p id="err-inst-admin-password" class="pa-field-error hidden"></p>
-          </div>
+        <div>
+          <label for="inst-admin-email" class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">Admin Email <span class="text-red-600">*</span></label>
+          <input id="inst-admin-email" type="email" required placeholder="tpo@college.edu" class="pa-input" />
+          <p id="err-inst-admin-email" class="pa-field-error hidden"></p>
         </div>
 
-        <button type="submit" id="inst-btn" class="pa-btn-primary w-full py-3.5 text-sm flex items-center justify-center gap-2">
-          <span id="inst-btn-text">Register Institution &amp; Generate 6-Digit ID</span>
+        <div>
+          <label for="inst-admin-password" class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">Admin Password <span class="text-red-600">*</span></label>
+          <div class="relative">
+            <input id="inst-admin-password" type="password" required minlength="6" placeholder="Min 6 characters" class="pa-input pr-10" />
+            <button type="button" onclick="togglePassword('inst-admin-password', this)" aria-label="Toggle password visibility"
+              class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 text-xs font-bold">
+              👁
+            </button>
+          </div>
+          <p id="err-inst-admin-password" class="pa-field-error hidden"></p>
+        </div>
+
+        <button type="submit" id="inst-btn" class="pa-btn-primary w-full py-3 text-sm flex items-center justify-center gap-2">
+          <span id="inst-btn-text">Register Institution &amp; Get 6-Digit ID</span>
           <span id="inst-spinner" class="hidden w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin"></span>
         </button>
       </form>
-    </section>
+
+      <div class="mt-6 text-center">
+        <a href="/dashboard/index.html" class="text-xs font-semibold text-slate-500 hover:text-indigo-700 transition">
+          &larr; Back to Dashboard Landing Page
+        </a>
+      </div>
+    </div>
   </main>
 
   <div id="pa-site-footer"></div>
@@ -263,6 +256,49 @@
   <script>
     const API = '/api';
     let currentStudentType = 'standalone';
+    let selectedLoginRole = 'candidate';
+
+    const ROLE_META = {
+      candidate: {
+        hint: 'Sign in as a Standalone or Institutional Student.',
+        placeholder: 'Enter student username',
+        btnText: 'Sign In as Student',
+      },
+      inst_admin: {
+        hint: 'Sign in as an Institutional Admin to manage your college students.',
+        placeholder: 'Enter institutional admin username',
+        btnText: 'Sign In as Inst. Admin',
+      },
+      super_admin: {
+        hint: 'Sign in as Super Admin to manage all institutions, exams & data.',
+        placeholder: 'Enter super admin username',
+        btnText: 'Sign In as Super Admin',
+      },
+    };
+
+    function selectLoginRole(role) {
+      selectedLoginRole = role;
+      ['candidate', 'inst_admin', 'super_admin'].forEach(r => {
+        const btn = document.getElementById(`role-btn-${r}`);
+        if (r === role) {
+          btn.className = 'py-2 px-2 rounded-xl border-2 border-indigo-600 bg-indigo-50 text-indigo-800 text-[11px] font-bold transition text-center';
+        } else {
+          btn.className = 'py-2 px-2 rounded-xl border border-slate-200 bg-white text-slate-600 text-[11px] font-bold hover:bg-slate-50 transition text-center';
+        }
+      });
+      const meta = ROLE_META[role] || ROLE_META.candidate;
+      document.getElementById('login-role-hint').textContent = meta.hint;
+      document.getElementById('login-username').placeholder = meta.placeholder;
+      document.getElementById('login-btn-text').textContent = meta.btnText;
+    }
+
+    function togglePassword(inputId, btn) {
+      const inp = document.getElementById(inputId);
+      if (!inp) return;
+      const isPass = inp.type === 'password';
+      inp.type = isPass ? 'text' : 'password';
+      btn.textContent = isPass ? '🙈' : '👁';
+    }
 
     function clearErrors() {
       const banner = document.getElementById('form-error-banner');
@@ -293,15 +329,14 @@
 
     function switchTab(tab) {
       clearErrors();
-      const tabs = ['login', 'signup', 'institution'];
-      tabs.forEach(t => {
+      ['login', 'signup', 'institution'].forEach(t => {
         const btn = document.getElementById(`tab-${t}`);
         const form = document.getElementById(`${t}-form`);
         if (t === tab) {
-          btn.className = 'py-2.5 px-2 rounded-xl font-bold text-xs transition bg-white text-indigo-700 shadow-sm';
+          btn.className = 'py-2 px-2 rounded-xl font-bold text-xs transition bg-white text-indigo-700 shadow-sm';
           form.classList.remove('hidden');
         } else {
-          btn.className = 'py-2.5 px-2 rounded-xl font-bold text-xs transition text-slate-600 hover:text-slate-900';
+          btn.className = 'py-2 px-2 rounded-xl font-bold text-xs transition text-slate-600 hover:text-slate-900';
           form.classList.add('hidden');
         }
       });
@@ -314,12 +349,12 @@
       const instFields = document.getElementById('institutional-fields');
 
       if (type === 'institutional') {
-        instBtn.className = 'py-2.5 px-3 rounded-xl border-2 border-teal-600 bg-teal-50 text-teal-800 text-xs font-bold transition';
-        standaloneBtn.className = 'py-2.5 px-3 rounded-xl border border-slate-200 bg-white text-slate-600 text-xs font-bold hover:bg-slate-50 transition';
+        instBtn.className = 'py-2 px-3 rounded-xl border-2 border-teal-600 bg-teal-50 text-teal-800 text-xs font-bold transition';
+        standaloneBtn.className = 'py-2 px-3 rounded-xl border border-slate-200 bg-white text-slate-600 text-xs font-bold hover:bg-slate-50 transition';
         instFields.classList.remove('hidden');
       } else {
-        standaloneBtn.className = 'py-2.5 px-3 rounded-xl border-2 border-indigo-600 bg-indigo-50 text-indigo-800 text-xs font-bold transition';
-        instBtn.className = 'py-2.5 px-3 rounded-xl border border-slate-200 bg-white text-slate-600 text-xs font-bold hover:bg-slate-50 transition';
+        standaloneBtn.className = 'py-2 px-3 rounded-xl border-2 border-indigo-600 bg-indigo-50 text-indigo-800 text-xs font-bold transition';
+        instBtn.className = 'py-2 px-3 rounded-xl border border-slate-200 bg-white text-slate-600 text-xs font-bold hover:bg-slate-50 transition';
         instFields.classList.add('hidden');
       }
     }
@@ -384,7 +419,7 @@
         if (session_key) localStorage.setItem('session_key', session_key);
         localStorage.setItem('user_info', JSON.stringify(user));
 
-        window.paTrack('login_success', { role: user.role, user_type: user.user_type });
+        window.paTrack('login_success', { role: user.role, selected_role: selectedLoginRole });
         if (['admin', 'super_admin', 'inst_admin'].includes(user.role)) {
           window.location.href = '/panel/index.html';
         } else {
@@ -411,9 +446,9 @@
       const department = currentStudentType === 'institutional' ? (document.getElementById('su-department').value || '') : '';
 
       let hasErr = false;
+      if (!username) { showFieldError('su-username', 'err-su-username', 'Username is required.'); hasErr = true; }
       if (!name) { showFieldError('su-name', 'err-su-name', 'Full name is required.'); hasErr = true; }
       if (!gender) { showFieldError('su-gender', 'err-su-gender', 'Please select your gender.'); hasErr = true; }
-      if (!username) { showFieldError('su-username', 'err-su-username', 'Username is required.'); hasErr = true; }
       if (!email || !email.includes('@')) { showFieldError('su-email', 'err-su-email', 'Valid email is required.'); hasErr = true; }
       if (!password || password.length < 6) { showFieldError('su-password', 'err-su-password', 'Password must be at least 6 characters.'); hasErr = true; }
       if (currentStudentType === 'institutional' && !/^\d{6}$/.test(college_id)) {
@@ -490,9 +525,10 @@
       }
     }
 
+    selectLoginRole('candidate');
     if (window.location.hash === '#register-institution') {
       switchTab('institution');
-    } else if (window.location.hash === '#signup') {
+    } else if (window.location.hash === '#signup' || new URLSearchParams(window.location.search).get('mode') === 'signup') {
       switchTab('signup');
     }
   </script>
