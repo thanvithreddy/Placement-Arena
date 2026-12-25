@@ -158,7 +158,7 @@
                 <div class="grid grid-cols-2 gap-4">
                     <div>
                         <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Exam Title</label>
-                        <input type="text" id="custom-exam-title" placeholder="e.g. Placement Practice Mock 2">
+                        <input type="text" id="custom-exam-title">
                     </div>
                     <div>
                         <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Date</label>
@@ -470,20 +470,20 @@
             <div class="space-y-3 text-sm">
                 <div>
                     <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Problem Title</label>
-                    <input type="text" id="cp-title" placeholder="e.g. Reverse an Array">
+                    <input type="text" id="cp-title">
                 </div>
                 <div>
                     <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Problem Statement</label>
-                    <textarea id="cp-statement" rows="3" placeholder="Write a program to..."></textarea>
+                    <textarea id="cp-statement" rows="3"></textarea>
                 </div>
                 <div class="grid grid-cols-2 gap-3">
                     <div>
                         <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Input Format</label>
-                        <textarea id="cp-input-format" rows="2" placeholder="First line contains N..."></textarea>
+                        <textarea id="cp-input-format" rows="2"></textarea>
                     </div>
                     <div>
                         <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Output Format</label>
-                        <textarea id="cp-output-format" rows="2" placeholder="Print reversed array..."></textarea>
+                        <textarea id="cp-output-format" rows="2"></textarea>
                     </div>
                 </div>
                 <div class="grid grid-cols-3 gap-3">
@@ -527,15 +527,15 @@
             <div class="space-y-3 text-sm">
                 <div>
                     <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Input Data</label>
-                    <textarea id="tc-input" rows="3" class="font-mono text-xs" placeholder="e.g. 5\n1 2 3 4 5"></textarea>
+                    <textarea id="tc-input" rows="3" class="font-mono text-xs"></textarea>
                 </div>
                 <div>
                     <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Expected Output</label>
-                    <textarea id="tc-output" rows="3" class="font-mono text-xs" placeholder="e.g. 5 4 3 2 1"></textarea>
+                    <textarea id="tc-output" rows="3" class="font-mono text-xs"></textarea>
                 </div>
                 <div id="tc-explanation-group">
                     <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Explanation (Optional)</label>
-                    <input type="text" id="tc-explanation" placeholder="e.g. Array elements in reverse order">
+                    <input type="text" id="tc-explanation">
                 </div>
                 <div id="tc-weight-group" class="hidden">
                     <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Score Weight</label>
@@ -562,7 +562,7 @@
                 <div class="grid grid-cols-2 gap-3">
                     <div>
                         <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Subject / Category</label>
-                        <input type="text" id="sq-category" list="sq-category-list" placeholder="e.g. Arithmetic, DBMS, Java...">
+                        <input type="text" id="sq-category" list="sq-category-list">
                         <datalist id="sq-category-list">
                             <option value="arithmetic">Arithmetic</option>
                             <option value="verbal">Verbal</option>
@@ -586,7 +586,7 @@
 
                 <div>
                     <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Question Text</label>
-                    <textarea id="sq-text" rows="3" placeholder="Enter question statement..."></textarea>
+                    <textarea id="sq-text" rows="3"></textarea>
                 </div>
 
                 <div class="grid grid-cols-2 gap-3">
@@ -614,7 +614,7 @@
 
                 <div>
                     <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Explanation (Optional)</label>
-                    <textarea id="sq-explanation" rows="2" placeholder="Explanation for correct answer..."></textarea>
+                    <textarea id="sq-explanation" rows="2"></textarea>
                 </div>
             </div>
 
@@ -636,15 +636,15 @@
             <div class="space-y-3 text-sm">
                 <div>
                     <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Username *</label>
-                    <input type="text" id="nu-username" placeholder="e.g. Thanvith">
+                    <input type="text" id="nu-username">
                 </div>
                 <div>
                     <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Password *</label>
-                    <input type="password" id="nu-password" placeholder="Enter password...">
+                    <input type="password" id="nu-password">
                 </div>
                 <div>
                     <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Display Name</label>
-                    <input type="text" id="nu-display-name" placeholder="Full name (optional)">
+                    <input type="text" id="nu-display-name">
                 </div>
                 <div class="grid grid-cols-2 gap-3">
                     <div>
@@ -657,12 +657,12 @@
                     </div>
                     <div>
                         <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Email (Optional)</label>
-                        <input type="email" id="nu-email" placeholder="user@example.com">
+                        <input type="email" id="nu-email">
                     </div>
                 </div>
                 <div id="nu-college-wrap" class="hidden">
                     <label class="block text-xs font-bold uppercase text-slate-600 mb-1">6-Digit College ID (for Inst. Admin)</label>
-                    <input type="text" id="nu-college-id" maxlength="6" placeholder="e.g. 482910">
+                    <input type="text" id="nu-college-id" maxlength="6">
                 </div>
             </div>
 
@@ -930,7 +930,7 @@
             div.innerHTML = `
                 <div>
                     <label class="text-xs text-slate-500 block font-medium mb-1">Subject Name</label>
-                    <input type="text" class="sec-name-input font-bold text-slate-800" placeholder="e.g. DBMS, Python, Verbal" value="${name}">
+                    <input type="text" class="sec-name-input font-bold text-slate-800" value="${name}">
                 </div>
                 <div>
                     <label class="text-xs text-slate-500 block font-medium mb-1">Duration (min)</label>

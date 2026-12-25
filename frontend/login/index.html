@@ -80,14 +80,14 @@
           <label for="login-username" class="block text-xs font-medium text-gray-700 mb-1">
             Username <span class="text-gray-400 font-normal">(case-sensitive)</span>
           </label>
-          <input id="login-username" type="text" required autocomplete="username" placeholder="Enter student username" class="ch-input" />
+          <input id="login-username" type="text" required autocomplete="username" class="ch-input" />
           <p id="err-login-username" class="ch-field-error hidden"></p>
         </div>
 
         <div>
           <label for="login-password" class="block text-xs font-medium text-gray-700 mb-1">Password</label>
           <div class="relative">
-            <input id="login-password" type="password" required autocomplete="current-password" placeholder="Enter your password" class="ch-input pr-10" />
+            <input id="login-password" type="password" required autocomplete="current-password" class="ch-input pr-10" />
             <button type="button" onclick="togglePassword('login-password', this)" aria-label="Toggle password visibility"
               class="absolute right-2.5 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-700 p-1">
               <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
@@ -133,7 +133,7 @@
               6-Digit College ID <span class="text-red-600">*</span>
             </label>
             <div class="flex gap-2">
-              <input id="su-college-id" type="text" inputmode="numeric" maxlength="6" placeholder="e.g. 482910"
+              <input id="su-college-id" type="text" inputmode="numeric" maxlength="6"
                 oninput="onCollegeIdInput(this.value)" class="ch-input font-mono tracking-widest" />
               <button type="button" onclick="lookupInstitution()" class="ch-btn-secondary !px-3.5 shrink-0 text-xs">
                 Verify
@@ -152,14 +152,14 @@
           <label for="su-username" class="block text-xs font-medium text-gray-700 mb-1">
             Username <span class="text-red-600">*</span> <span class="text-gray-400 font-normal">(case-sensitive)</span>
           </label>
-          <input id="su-username" type="text" required autocomplete="username" placeholder="e.g. Aarav_2026" class="ch-input" />
+          <input id="su-username" type="text" required autocomplete="username" class="ch-input" />
           <p id="err-su-username" class="ch-field-error hidden"></p>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
             <label for="su-name" class="block text-xs font-medium text-gray-700 mb-1">Full Name <span class="text-red-600">*</span></label>
-            <input id="su-name" type="text" required placeholder="Your full name" class="ch-input" />
+            <input id="su-name" type="text" required class="ch-input" />
             <p id="err-su-name" class="ch-field-error hidden"></p>
           </div>
           <div>
@@ -177,14 +177,14 @@
 
         <div>
           <label for="su-email" class="block text-xs font-medium text-gray-700 mb-1">Email Address (Unique) <span class="text-red-600">*</span></label>
-          <input id="su-email" type="email" required autocomplete="email" placeholder="user@example.com" class="ch-input" />
+          <input id="su-email" type="email" required autocomplete="email" class="ch-input" />
           <p id="err-su-email" class="ch-field-error hidden"></p>
         </div>
 
         <div>
           <label for="su-password" class="block text-xs font-medium text-gray-700 mb-1">Password <span class="text-red-600">*</span></label>
           <div class="relative">
-            <input id="su-password" type="password" required minlength="6" autocomplete="new-password" placeholder="Minimum 6 characters" class="ch-input pr-10" />
+            <input id="su-password" type="password" required minlength="6" autocomplete="new-password" class="ch-input pr-10" />
             <button type="button" onclick="togglePassword('su-password', this)" aria-label="Toggle password visibility"
               class="absolute right-2.5 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-700 p-1">
               <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
@@ -221,7 +221,7 @@
 
         <div>
           <label for="otp-code" class="block text-xs font-medium text-gray-700 mb-1">6-Digit OTP Code</label>
-          <input id="otp-code" type="text" inputmode="numeric" maxlength="6" required placeholder="000000"
+          <input id="otp-code" type="text" inputmode="numeric" maxlength="6" required
             class="ch-input text-center font-mono text-xl font-semibold tracking-[0.4em] tabular-nums" />
           <p id="err-otp-code" class="ch-field-error hidden"></p>
         </div>
@@ -265,7 +265,7 @@
           <div>
             <label for="gc-college-id" class="block text-xs font-medium text-gray-700 mb-1">6-Digit College ID <span class="text-red-600">*</span></label>
             <div class="flex gap-2">
-              <input id="gc-college-id" type="text" inputmode="numeric" maxlength="6" placeholder="e.g. 482910"
+              <input id="gc-college-id" type="text" inputmode="numeric" maxlength="6"
                 oninput="onGcCollegeIdInput(this.value)" class="ch-input font-mono tracking-widest" />
               <button type="button" onclick="lookupGcInstitution()" class="ch-btn-secondary !px-3.5 shrink-0 text-xs">Verify</button>
             </div>
@@ -281,7 +281,7 @@
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
             <label for="gc-username" class="block text-xs font-medium text-gray-700 mb-1">Username <span class="text-red-600">*</span></label>
-            <input id="gc-username" type="text" required placeholder="e.g. Aarav_2026" class="ch-input" />
+            <input id="gc-username" type="text" required class="ch-input" />
             <p id="err-gc-username" class="ch-field-error hidden"></p>
           </div>
           <div>
@@ -311,39 +311,39 @@
 
         <div>
           <label for="inst-name" class="block text-xs font-medium text-gray-700 mb-1">Institution Name <span class="text-red-600">*</span></label>
-          <input id="inst-name" type="text" required placeholder="e.g. Vasavi College of Engineering" class="ch-input" />
+          <input id="inst-name" type="text" required class="ch-input" />
           <p id="err-inst-name" class="ch-field-error hidden"></p>
         </div>
 
         <div>
-          <label for="inst-depts" class="block text-xs font-medium text-gray-700 mb-1">Departments (comma-separated) <span class="text-red-600">*</span></label>
-          <input id="inst-depts" type="text" required value="CSE, ECE, IT, EEE, MECH" class="ch-input" />
+          <label for="inst-depts" class="block text-xs font-medium text-gray-700 mb-1">Departments <span class="text-gray-400 font-normal">(comma-separated)</span> <span class="text-red-600">*</span></label>
+          <input id="inst-depts" type="text" required class="ch-input" />
           <p id="err-inst-depts" class="ch-field-error hidden"></p>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
             <label for="inst-admin-name" class="block text-xs font-medium text-gray-700 mb-1">Admin Name <span class="text-red-600">*</span></label>
-            <input id="inst-admin-name" type="text" required placeholder="Placement Officer" class="ch-input" />
+            <input id="inst-admin-name" type="text" required class="ch-input" />
             <p id="err-inst-admin-name" class="ch-field-error hidden"></p>
           </div>
           <div>
             <label for="inst-admin-username" class="block text-xs font-medium text-gray-700 mb-1">Admin Username <span class="text-red-600">*</span></label>
-            <input id="inst-admin-username" type="text" required placeholder="e.g. tpo_vasavi" class="ch-input" />
+            <input id="inst-admin-username" type="text" required class="ch-input" />
             <p id="err-inst-admin-username" class="ch-field-error hidden"></p>
           </div>
         </div>
 
         <div>
           <label for="inst-admin-email" class="block text-xs font-medium text-gray-700 mb-1">Admin Email <span class="text-red-600">*</span></label>
-          <input id="inst-admin-email" type="email" required placeholder="tpo@college.edu" class="ch-input" />
+          <input id="inst-admin-email" type="email" required class="ch-input" />
           <p id="err-inst-admin-email" class="ch-field-error hidden"></p>
         </div>
 
         <div>
-          <label for="inst-admin-password" class="block text-xs font-medium text-gray-700 mb-1">Admin Password <span class="text-red-600">*</span></label>
+          <label for="inst-admin-password" class="block text-xs font-medium text-gray-700 mb-1">Admin Password <span class="text-gray-400 font-normal">(min 6 characters)</span> <span class="text-red-600">*</span></label>
           <div class="relative">
-            <input id="inst-admin-password" type="password" required minlength="6" placeholder="Minimum 6 characters" class="ch-input pr-10" />
+            <input id="inst-admin-password" type="password" required minlength="6" class="ch-input pr-10" />
             <button type="button" onclick="togglePassword('inst-admin-password', this)" aria-label="Toggle password visibility"
               class="absolute right-2.5 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-700 p-1">
               <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
@@ -374,17 +374,14 @@
     const ROLE_META = {
       candidate: {
         hint: 'Sign in as a Standalone or Institutional Student.',
-        placeholder: 'Enter student username',
         btnText: 'Sign In as Student',
       },
       inst_admin: {
         hint: 'Sign in as an Institutional Admin to manage your college students.',
-        placeholder: 'Enter institutional admin username',
         btnText: 'Sign In as Inst. Admin',
       },
       super_admin: {
         hint: 'Sign in as Super Admin to manage all institutions, exams & data.',
-        placeholder: 'Enter super admin username',
         btnText: 'Sign In as Super Admin',
       },
     };
@@ -401,7 +398,6 @@
       });
       const meta = ROLE_META[role] || ROLE_META.candidate;
       document.getElementById('login-role-hint').textContent = meta.hint;
-      document.getElementById('login-username').placeholder = meta.placeholder;
       document.getElementById('login-btn-text').textContent = meta.btnText;
     }
 

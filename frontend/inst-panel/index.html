@@ -231,12 +231,12 @@
       <form onsubmit="submitAddStudent(event)" class="space-y-3">
         <div>
           <label class="block text-[11px] font-bold uppercase text-slate-500 mb-1">Full Name *</label>
-          <input id="as-name" type="text" required class="ch-input" placeholder="Student full name" />
+          <input id="as-name" type="text" required class="ch-input" />
         </div>
         <div class="grid grid-cols-2 gap-3">
           <div>
-            <label class="block text-[11px] font-bold uppercase text-slate-500 mb-1">Username *</label>
-            <input id="as-username" type="text" required class="ch-input" placeholder="Case-sensitive" />
+            <label class="block text-[11px] font-bold uppercase text-slate-500 mb-1">Username * <span class="normal-case font-normal">(case-sensitive)</span></label>
+            <input id="as-username" type="text" required class="ch-input" />
           </div>
           <div>
             <label class="block text-[11px] font-bold uppercase text-slate-500 mb-1">Department</label>
@@ -245,11 +245,11 @@
         </div>
         <div>
           <label class="block text-[11px] font-bold uppercase text-slate-500 mb-1">Email</label>
-          <input id="as-email" type="email" class="ch-input" placeholder="student@college.edu" />
+          <input id="as-email" type="email" class="ch-input" />
         </div>
         <div>
-          <label class="block text-[11px] font-bold uppercase text-slate-500 mb-1">Password *</label>
-          <input id="as-password" type="password" required minlength="6" class="ch-input" placeholder="Min 6 chars" />
+          <label class="block text-[11px] font-bold uppercase text-slate-500 mb-1">Password * <span class="normal-case font-normal">(min 6 chars)</span></label>
+          <input id="as-password" type="password" required minlength="6" class="ch-input" />
         </div>
         <div class="flex justify-end gap-2 pt-2">
           <button type="button" onclick="closeAddStudentModal()" class="px-4 py-2 text-xs font-bold bg-slate-100 text-slate-700 rounded-xl">Cancel</button>

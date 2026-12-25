@@ -668,7 +668,7 @@
             document.getElementById('exam-date').innerText = new Date().toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
 
             if (!examId) {
-                renderMockReport();
+                renderEmptyReport('No assessment selected. Return to your dashboard to open a completed exam report.');
                 return;
             }
 
@@ -678,8 +678,7 @@
                 renderResultData(resultDataCache);
                 await fetchAnswerReview();
             } catch (err) {
-                console.warn("Could not fetch backend results, rendering standard fallback report", err);
-                renderMockReport();
+                renderEmptyReport(err.response?.data?.error || 'Could not load assessment results.');
             }
         }
 
@@ -856,41 +855,17 @@
             }).join('');
         }
 
-        function renderMockReport() {
-            const mockData = {
-                exam_title: "Full Stack Placement Diagnostic Mock",
-                total_score: 120,
-                total_max_score: 160,
-                rank: 1,
-                time_taken_seconds: 1455,
-                sections: [
-                    { section_type: "Arithmetic", question_count: 10, correct: 8, score: 32, max_score: 40 },
-                    { section_type: "Reasoning", question_count: 10, correct: 9, score: 36, max_score: 40 },
-                    { section_type: "Verbal", question_count: 10, correct: 7, score: 28, max_score: 40 },
-                    { section_type: "DBMS", question_count: 10, correct: 6, score: 24, max_score: 40 }
-                ]
-            };
-            renderResultData(mockData);
-
-            reviewDataCache = {
-                sections: mockData.sections.map(sec => ({
-                    section_type: sec.section_type,
-                    questions: Array.from({ length: 4 }).map((_, i) => ({
-                        text: `Sample diagnostic problem ${i + 1} for ${sec.section_type}?`,
-                        status: i % 2 === 0 ? 'correct' : 'wrong',
-                        explanation: `This is the detailed explanation for question ${i + 1} in section ${sec.section_type}.`,
-                        options: [
-                            { id: 1, text: "First option choice", is_correct: i % 2 === 0 },
-                            { id: 2, text: "Second option choice", is_correct: i % 2 !== 0 },
-                            { id: 3, text: "Third option choice", is_correct: false },
-                            { id: 4, text: "Fourth option choice", is_correct: false }
-                        ],
-                        user_option_id: i % 2 === 0 ? 1 : 3
-                    }))
-                }))
-            };
-            renderReviewTabs(reviewDataCache.sections);
-            renderReviewQuestions();
+        function renderEmptyReport(message) {
+            document.getElementById('exam-title').innerText = 'Assessment Report Unavailable';
+            document.getElementById('total-score').innerText = '—';
+            document.getElementById('total-max').innerText = '—';
+            document.getElementById('percentage-badge').innerText = '—%';
+            document.getElementById('rank-badge').innerText = '#—';
+            document.getElementById('time-taken').innerText = '—';
+            const reviewContainer = document.getElementById('review-questions-container');
+            if (reviewContainer) {
+                reviewContainer.innerHTML = `<div style="padding:2rem;text-align:center;color:#6b7280;font-size:0.875rem;">${message}</div>`;
+            }
         }
 
         /**

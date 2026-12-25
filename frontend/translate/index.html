@@ -497,12 +497,12 @@
 
     <!-- Hero -->
     <div class="hero">
-        <div class="hero-badge">🇮🇳 Tri-Lingual AI Translator &nbsp;·&nbsp; Gemini &amp; Sarvam AI</div>
-        <h1>Telugu ↔ Hindi ↔ English<br>Smart AI Translator</h1>
+        <div class="hero-badge">Tri-Lingual Translator</div>
+        <h1>Telugu &harr; Hindi &harr; English<br>Translator</h1>
         <p class="hero-telugu">తెలుగు • हिंदी • English</p>
-        <p>Purpose-built for Indian languages. Supports Native &amp; Phonetic Romanized typing (e.g. "ela unnaru", "aap kaise ho").</p>
+        <p>Supports native script and phonetic Romanized typing.</p>
         <div class="engine-badge" id="engine-badge">
-            <span>●</span> Gemini AI &amp; Sarvam AI · Multilingual Specialist
+            <span>●</span> Multilingual Translation
         </div>
     </div>
 
@@ -554,7 +554,6 @@
                 <textarea
                     class="input-area"
                     id="input-text"
-                    placeholder="ఇక్కడ తెలుగు లేదా ఇంగ్లీష్‌ అక్షరాల్లో టైప్ చేయండి (e.g. vellandi, ela unnaru, వెళ్ళండి)..."
                     oninput="onInputChange()"
                     onkeydown="onKeyDown(event)"
                 ></textarea>
@@ -581,7 +580,7 @@
             <button class="btn-icon btn-clear" onclick="clearAll()">✕ Clear</button>
             <div class="engine-info" id="engine-info">
                 <span class="engine-dot"></span>
-                <span id="engine-text">Sarvam AI Ready</span>
+                <span id="engine-text">Ready</span>
             </div>
         </div>
 
@@ -640,9 +639,9 @@
 
     // ── Language names map ────────────────────────────────────────────────
     const LANG_DISPLAY = {
-        'te-IN': { name: 'Telugu', local: 'తెలుగు', flag: '🧡', placeholder: 'ఇక్కడ తెలుగు లేదా ఇంగ్లీష్‌ టైప్ చేయండి (e.g. vellandi, ela unnaru)...' },
-        'hi-IN': { name: 'Hindi', local: 'हिंदी', flag: '🔴', placeholder: 'यहाँ हिंदी या अंग्रेजी में टाइप करें (e.g. aap kaise ho, namaste)...' },
-        'en-IN': { name: 'English', local: 'English', flag: '🇬🇧', placeholder: 'Type English text or speak here...' }
+        'te-IN': { name: 'Telugu', local: 'తెలుగు', flag: '', placeholder: '' },
+        'hi-IN': { name: 'Hindi', local: 'हिंदी', flag: '', placeholder: '' },
+        'en-IN': { name: 'English', local: 'English', flag: '', placeholder: '' }
     };
 
     // ── Quick phrases ──────────────────────────────────────────────────────
@@ -779,7 +778,7 @@
                 <div class="loading-dots">
                     <span></span><span></span><span></span>
                 </div>
-                <div style="font-size:0.8rem;color:var(--muted);">Sarvam AI is translating...</div>
+                <div style="font-size:0.8rem;color:var(--muted);">Translating...</div>
             </div>
         `;
         outEl.classList.add('loading');
@@ -795,13 +794,8 @@
             setOutputText(translated_text);
 
             // Update engine label
-            const engineLabels = {
-                'sarvam': '✦ Sarvam AI',
-                'mymemory': '✦ MyMemory',
-                'mymemory_fallback': '✦ MyMemory (fallback)',
-            };
-            document.getElementById('output-engine-label').textContent = engineLabels[engine] || engine;
-            document.getElementById('engine-text').textContent = engineLabels[engine] || 'AI Engine';
+            document.getElementById('output-engine-label').textContent = 'Translated';
+            document.getElementById('engine-text').textContent = 'Ready';
 
             // Save to history
             addToHistory(text, translated_text);
