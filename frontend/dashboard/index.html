@@ -261,6 +261,16 @@
     }
 
     async function init() {
+      const preUser = getUser();
+      const preToken = localStorage.getItem('access_token');
+      if (preToken && preUser.role === 'inst_admin') {
+        window.location.replace('/inst-panel/index.html');
+        return;
+      }
+      if (preToken && ['admin', 'super_admin'].includes(preUser.role)) {
+        window.location.replace('/panel/index.html');
+        return;
+      }
       renderHeaderAndHero();
       const token = localStorage.getItem('access_token');
       const user = getUser();
