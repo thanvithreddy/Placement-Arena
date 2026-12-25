@@ -1641,13 +1641,13 @@
                         <td class="p-3.5 text-slate-600">${(inst.departments || []).join(', ') || '—'}</td>
                         <td class="p-3.5 font-bold">${inst.student_count || 0} confirmed / <span class="text-amber-600">${inst.pending_count || 0} pending</span></td>
                         <td class="p-3.5">
-                            <span class="px-2.5 py-0.5 rounded-full text-xs font-bold ${inst.is_active ? 'bg-emerald-50 text-emerald-700' : 'bg-rose-50 text-rose-700'}">
-                                ${inst.is_active ? 'Active' : 'Inactive'}
+                            <span class="px-2.5 py-0.5 rounded-full text-xs font-bold ${inst.is_active ? 'bg-emerald-50 text-emerald-700' : 'bg-amber-50 text-amber-700'}">
+                                ${inst.is_active ? 'Approved & Active' : 'Pending Approval'}
                             </span>
                         </td>
                         <td class="p-3.5 text-right space-x-2">
-                            <button onclick="toggleInstitution(${inst.id}, ${!inst.is_active})" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700">
-                                ${inst.is_active ? 'Deactivate' : 'Activate'}
+                            <button onclick="toggleInstitution(${inst.id}, ${!inst.is_active})" class="px-2.5 py-1 rounded-lg text-xs font-bold ${inst.is_active ? 'bg-slate-100 hover:bg-slate-200 text-slate-700' : 'bg-emerald-600 hover:bg-emerald-700 text-white'}">
+                                ${inst.is_active ? 'Deactivate' : '✅ Approve College'}
                             </button>
                             <button onclick="deleteInstitution(${inst.id}, '${inst.name.replace(/'/g, "\\'")}')" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-rose-50 hover:bg-rose-100 text-rose-600">
                                 Delete

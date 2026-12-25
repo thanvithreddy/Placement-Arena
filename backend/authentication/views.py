@@ -430,7 +430,7 @@ class InstitutionRegisterView(APIView):
                 name=inst_name,
                 college_id=college_id,
                 departments=departments,
-                is_active=True,
+                is_active=False,
             )
             admin_user = User.objects.create_user(
                 username=admin_username,
@@ -440,12 +440,14 @@ class InstitutionRegisterView(APIView):
                 role='inst_admin',
                 user_type='institutional',
                 institution=institution,
-                status='confirmed',
+                status='pending',
+                is_email_verified=True,
             )
 
         return Response({
-            'message': f'Institution "{institution.name}" registered successfully! Share your 6-digit College ID ({college_id}) with students.',
+            'message': f'Institution "{institution.name}" submitted for Super Admin approval! Your 6-digit College ID is {college_id}.',
             'college_id': college_id,
+            'pending_approval': True,
             'institution': InstitutionSerializer(institution).data,
             'admin': UserSerializer(admin_user).data,
         }, status=status.HTTP_201_CREATED)
@@ -684,6 +686,8 @@ class AdminInstitutionDetailView(APIView):
         if 'departments' in request.data and isinstance(request.data['departments'], list):
             inst.departments = request.data['departments']
         inst.save()
+        if inst.is_active:
+            User.objects.filter(institution=inst, role='inst_admin', status='pending').update(status='confirmed')
         return Response(InstitutionSerializer(inst).data)
 
     def delete(self, request, id):

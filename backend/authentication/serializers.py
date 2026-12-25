@@ -61,6 +61,8 @@ class LoginSerializer(serializers.Serializer):
             raise serializers.ValidationError('Invalid credentials')
 
         if user.status == 'pending':
+            if user.role == 'inst_admin':
+                raise serializers.ValidationError('Your institution registration is pending Super Admin approval.')
             if not user.is_email_verified and user.role == 'candidate':
                 raise serializers.ValidationError('Please verify your email address with the 6-digit OTP first.')
             raise serializers.ValidationError('Your registration request is pending admin confirmation (valid for 24h).')

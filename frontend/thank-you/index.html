@@ -65,11 +65,12 @@
     const name = params.get('name');
 
     if (mode === 'institution' && collegeId) {
-      document.getElementById('ty-badge').textContent = 'Institution Registered';
-      document.getElementById('ty-title').textContent = `Welcome, ${instName || 'Partner Institution'}!`;
-      document.getElementById('ty-subtitle').textContent = 'Your Institutional Admin account is active immediately. Use the Admin Panel to approve students and track campus analytics.';
+      document.getElementById('ty-badge').textContent = 'Pending Super Admin Approval';
+      document.getElementById('ty-title').textContent = `Registration Submitted, ${instName || 'Partner Institution'}!`;
+      document.getElementById('ty-subtitle').textContent = 'Your college registration has been sent directly to the Super Admin for approval (no email OTP required). Once approved, your Institutional Admin account and 6-digit College ID will become active.';
       document.getElementById('ty-college-box').classList.remove('hidden');
       document.getElementById('ty-college-id').textContent = collegeId;
+      document.getElementById('ty-copy-msg').textContent = 'Save this 6-digit ID. Students can use it as soon as Super Admin approves your institution.';
     } else if (mode === 'institutional_student') {
       document.getElementById('ty-badge').textContent = 'Pending Institutional Approval';
       document.getElementById('ty-title').textContent = `Thank you, ${name || 'Student'}!`;
