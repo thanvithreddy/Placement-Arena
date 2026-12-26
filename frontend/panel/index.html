@@ -855,11 +855,14 @@
                                     <div class="text-xs text-slate-400">${e.date} &bull; <span class="${e.status === 'active' ? 'text-emerald-600' : 'text-slate-400'} font-semibold">${e.status.toUpperCase()}</span></div>
                                 </div>
                                 <div class="flex items-center gap-2">
+                                    <button onclick="toggleExamStatus(${e.id}, '${e.status}')" class="whitespace-nowrap text-xs font-bold ${e.status === 'active' ? 'bg-amber-50 hover:bg-amber-100 text-amber-700 border border-amber-200' : 'bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200'} px-3 py-1.5 rounded-lg transition">
+                                        ${e.status === 'active' ? 'Deactivate' : 'Activate'}
+                                    </button>
                                     <button onclick="syncExamCount(${e.id})" class="whitespace-nowrap text-xs font-bold bg-blue-50 hover:bg-blue-100 text-blue-600 border border-blue-200 px-3 py-1.5 rounded-lg transition" title="Sync question count from question bank">
-                                        🔄 Sync Count
+                                        Sync Count
                                     </button>
                                     <button onclick="deleteSingleExam(${e.id})" class="whitespace-nowrap text-xs font-bold bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-200 px-3 py-1.5 rounded-lg transition">
-                                        🗑️ Delete
+                                        Delete
                                     </button>
                                 </div>
                             </div>
@@ -884,6 +887,17 @@
                     todayBadge.innerText = 'No Exam Today';
                     todayBadge.className = 'px-3 py-1 rounded-full bg-amber-50 text-amber-600 text-xs font-bold border border-amber-200';
                 }
+            }
+        }
+
+        async function toggleExamStatus(id, currentStatus) {
+            const nextStatus = currentStatus === 'active' ? 'completed' : 'active';
+            try {
+                await axios.put(`${API}/admin-panel/exams/${id}/`, { status: nextStatus }, getHeaders());
+                showToast(`Exam marked as ${nextStatus}`, 'success');
+                loadDashboardStats();
+            } catch (e) {
+                showToast(e.response?.data?.error || 'Failed to update exam status', 'error');
             }
         }
 

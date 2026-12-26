@@ -11,8 +11,9 @@ class TodayExamView(APIView):
     permission_classes = [IsAuthenticated]
     
     def get(self, request):
+        today_local = timezone.localdate()
         exams = list(
-            Exam.objects.filter(date=date.today(), status='active')
+            Exam.objects.filter(date=today_local, status='active')
             .prefetch_related('sections')
             .order_by('id')
         )
@@ -479,10 +480,6 @@ class AdminExamListView(APIView):
 
         if not title:
             return Response({'error': 'Exam title is required'}, status=status.HTTP_400_BAD_REQUEST)
-
-        # Deactivate any existing active exam for the same date if status is active
-        if status_val == 'active':
-            Exam.objects.filter(date=date_val, status='active').update(status='completed')
 
         exam = Exam.objects.create(
             title=title,
