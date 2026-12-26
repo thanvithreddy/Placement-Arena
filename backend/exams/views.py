@@ -11,12 +11,28 @@ class TodayExamView(APIView):
     permission_classes = [IsAuthenticated]
     
     def get(self, request):
-        exam = Exam.objects.filter(date=date.today(), status='active').first()
-        attempt = ExamAttempt.objects.filter(user=request.user, exam=exam).first() if exam else None
+        exams = list(
+            Exam.objects.filter(date=date.today(), status='active')
+            .prefetch_related('sections')
+            .order_by('id')
+        )
+        attempts_map = {
+            a.exam_id: a
+            for a in ExamAttempt.objects.filter(user=request.user, exam__in=exams)
+        }
+        exams_payload = [
+            {
+                'exam': ExamSerializer(ex).data,
+                'attempt': ExamAttemptSerializer(attempts_map[ex.id]).data if ex.id in attempts_map else None,
+            }
+            for ex in exams
+        ]
+        first = exams_payload[0] if exams_payload else {'exam': None, 'attempt': None}
         data = {
-            'exam': ExamSerializer(exam).data if exam else None,
-            'attempt': ExamAttemptSerializer(attempt).data if attempt else None,
-            'message': 'Active exam today' if exam else 'No active exam today'
+            'exam': first['exam'],
+            'attempt': first['attempt'],
+            'exams': exams_payload,
+            'message': f'{len(exams_payload)} active exam(s) today' if exams_payload else 'No active exam today',
         }
         return Response(data, status=status.HTTP_200_OK)
 

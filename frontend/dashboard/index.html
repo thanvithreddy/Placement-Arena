@@ -78,6 +78,15 @@
       </div>
     </section>
 
+    <!-- Multi-Exam Selector (shown only when 2+ active exams exist today) -->
+    <section id="multi-exam-section" class="hidden ch-card divide-y divide-gray-100" aria-label="Today's scheduled exams">
+      <div class="px-5 py-3.5 flex items-center justify-between">
+        <h2 class="text-sm font-semibold text-gray-900">Today&apos;s Scheduled Exams</h2>
+        <span id="multi-exam-count" class="ch-badge ch-badge-neutral"></span>
+      </div>
+      <div id="multi-exam-list" class="divide-y divide-gray-100"></div>
+    </section>
+
     <!-- Metric Strip -->
     <section aria-label="Assessment metrics">
       <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
@@ -297,19 +306,14 @@
 
       try {
         const res = await axios.get(`${API}/exams/today/`, getHeaders());
-        const { exam, attempt } = res.data;
-        if (!exam) throw new Error('No exam');
-        updateExamStatus(exam, attempt);
-        const totalMinutes = (exam.sections || []).reduce((acc, s) => acc + (s.duration_minutes || 0), 0);
-        document.getElementById('total-duration').innerText = totalMinutes > 0 ? `${totalMinutes} mins` : '— mins';
+        const examsList = (res.data.exams && res.data.exams.length)
+          ? res.data.exams
+          : (res.data.exam ? [{ exam: res.data.exam, attempt: res.data.attempt }] : []);
+        if (!examsList.length) throw new Error('No exam');
 
-        try {
-          const lb = await axios.get(`${API}/leaderboard/daily/?exam_id=${exam.id}`, getHeaders());
-          const myEntry = lb.data.find(e => e.username === user.username);
-          document.getElementById('current-rank').innerText = myEntry ? `#${myEntry.rank}` : '#—';
-        } catch {
-          document.getElementById('current-rank').innerText = '#—';
-        }
+        window._todayExams = examsList;
+        renderExamList(examsList);
+        await selectExamByIndex(0);
       } catch {
         document.getElementById('exam-status-text').innerText = 'No Exam Today';
         document.getElementById('total-duration').innerText = '— mins';
@@ -329,6 +333,67 @@
         }
       } catch {
         document.getElementById('historyChart').parentElement.innerHTML = '<div class="h-full flex items-center justify-center text-gray-400 text-xs">Could not load analytics.</div>';
+      }
+    }
+
+    let selectedExamIdx = 0;
+
+    function renderExamList(examsList) {
+      const section = document.getElementById('multi-exam-section');
+      const listEl = document.getElementById('multi-exam-list');
+      const countEl = document.getElementById('multi-exam-count');
+      if (!examsList || examsList.length <= 1) {
+        section.classList.add('hidden');
+        return;
+      }
+      section.classList.remove('hidden');
+      countEl.textContent = `${examsList.length} exams`;
+      listEl.innerHTML = examsList.map((item, idx) => {
+        const ex = item.exam;
+        const att = item.attempt;
+        const mins = (ex.sections || []).reduce((acc, s) => acc + (s.duration_minutes || 0), 0);
+        const secsCount = (ex.sections || []).length;
+        const st = att?.status || 'not_started';
+        const badgeClass = st === 'completed' ? 'ch-badge-success' : (st === 'in_progress' ? 'ch-badge-warning' : 'ch-badge-neutral');
+        const badgeLabel = st === 'completed' ? 'Completed' : (st === 'in_progress' ? 'In Progress' : 'Not Started');
+        const isSelected = idx === selectedExamIdx;
+
+        return `
+          <div onclick="selectExamByIndex(${idx})"
+            class="px-5 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 cursor-pointer transition ${isSelected ? 'bg-teal-50/60' : 'hover:bg-gray-50'}">
+            <div class="min-w-0">
+              <div class="flex items-center gap-2">
+                <span class="text-sm font-semibold text-gray-900 truncate">${ex.title}</span>
+                <span class="ch-badge ${badgeClass}">${badgeLabel}</span>
+              </div>
+              <div class="text-xs text-gray-500 mt-0.5 tabular-nums">${secsCount} section(s) &middot; ${mins} mins</div>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <span class="text-xs font-medium ${isSelected ? 'text-teal-700' : 'text-gray-400'}">${isSelected ? 'Selected' : 'Select'}</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    async function selectExamByIndex(idx) {
+      const list = window._todayExams || [];
+      if (!list[idx]) return;
+      selectedExamIdx = idx;
+      renderExamList(list);
+
+      const { exam, attempt } = list[idx];
+      updateExamStatus(exam, attempt);
+      const totalMinutes = (exam.sections || []).reduce((acc, s) => acc + (s.duration_minutes || 0), 0);
+      document.getElementById('total-duration').innerText = totalMinutes > 0 ? `${totalMinutes} mins` : '— mins';
+
+      const user = getUser();
+      try {
+        const lb = await axios.get(`${API}/leaderboard/daily/?exam_id=${exam.id}`, getHeaders());
+        const myEntry = lb.data.find(e => e.username === user.username);
+        document.getElementById('current-rank').innerText = myEntry ? `#${myEntry.rank}` : '#—';
+      } catch {
+        document.getElementById('current-rank').innerText = '#—';
       }
     }
 
